@@ -213,9 +213,7 @@ export function Plot({
         }}
         onMouseLeave={() => setHover(null)}
       >
-        <title>
-          {yLabel} against {xLabel}
-        </title>
+        <title>{`${yLabel} against ${xLabel}`}</title>
         <defs>
           <clipPath id={clipId}>
             <rect x={pad.l} y={pad.t} width={iw} height={ih} />

@@ -1,0 +1,221 @@
+Kurt in the story is Kurt Gödel. The evening at the desk, the lamp, and the picture on the wall are invented. The mathematics is not, and this page is about the mathematics. It starts with one lemma of three lines, and almost everything after it is this lemma again in other clothes. A first course in logic is enough to read it.
+
+## 1. One lemma
+
+Let $A$ and $B$ be sets, and let $f\colon A\times A\to B$ be a function. Think of $f$ as a table: row $a$ is the function $f(a,\cdot)\colon A\to B$. We say that $f$ *lists* a function $g\colon A\to B$ if $g$ is one of the rows.
+
+**Theorem 1 (Lawvere, 1969, for sets).** *If $f\colon A\times A\to B$ lists every function from $A$ to $B$, then every function $t\colon B\to B$ has a fixed point.*
+
+*Proof.* Take $t\colon B\to B$ and put $g(x)=t(f(x,x))$. Since $f$ lists $g$, there is an $a\in A$ with $g(x)=f(a,x)$ for all $x$. Now take $x=a$:
+
+$$
+f(a,a)=g(a)=t(f(a,a)).
+$$
+
+So $f(a,a)$ is a fixed point of $t$. $\square$
+
+The theorem is used in two directions. If some $t$ has no fixed point, then no table lists everything. This is how one proves that things do not exist.
+
+**Corollary 2 (Cantor).** *There is no surjection from a set $A$ onto its power set.*
+
+*Proof.* A subset of $A$ is a function $A\to\{0,1\}$. The function $t(b)=1-b$ has no fixed point. By Theorem 1 no table $A\times A\to\{0,1\}$ has all these functions as rows. $\square$
+
+<Diagonal />
+
+<Cap n={1}>The proof as a table. The last line takes the diagonal and changes every entry, so it cannot be row k, because the two differ at place k. Click an entry to change it. The last line always escapes.</Cap>
+
+Russell’s paradox is the same table. Let $f(a,x)=1$ if $x\in a$ and $0$ otherwise. Naive set theory says that every property is the property of being in some set, which means that this table lists everything. Then “not” would have a fixed point, and it has none. The $g$ of the proof is the set of all sets that are not in themselves.
+
+In the other direction, if we have a table that does list enough, we can *build* a fixed point for every $t$ we like. Sections 3 to 6 do this, first with sentences and then with programs.
+
+## 2. The liar, and more than one sentence
+
+Suppose that we have sentences $s_1,\dots,s_n$, and each one says something about the truth values of the others or of itself. Write $1$ for true and $0$ for false. What sentence $s_i$ says is a function $F_i\colon\{0,1\}^n\to\{0,1\}$, and together they are one function $F\colon\{0,1\}^n\to\{0,1\}^n$. A sentence is true exactly when things are as it says, so the acceptable assignments are the solutions of
+
+$$
+x=F(x).
+$$
+
+The liar is $n=1$ and $F(x)=1-x$. There is no solution. The sentence “this sentence is true” is $F(x)=x$. There are two solutions, and nothing decides between them. So self-reference can fail in two ways: too few values, or too many.
+
+<Liar />
+
+<Cap n={2}>The liar, one step at a time. This is the iteration x, F(x), F(F(x)), and so on. It never stops, because F has no fixed point.</Cap>
+
+It does not help to forbid sentences that speak about themselves.
+
+**Proposition 3.** *Put $n\ge 1$ cards in a circle. Each card says about the next card either “it tells the truth” or “it lies”. Let $k$ be the number of cards that say “it lies”. If $k$ is even there are exactly two acceptable assignments. If $k$ is odd there are none.*
+
+*Proof.* Compute modulo $2$. Card $i$ gives the equation $x_i=x_{i+1}+c_i$, where $c_i=1$ if it says “it lies” and $c_i=0$ if not. If we choose $x_1$, the equations for $i=n,n-1,\dots,2$ determine $x_n,\dots,x_2$, and the equation for $i=1$ then says $x_1=x_1+k$. This holds for both choices of $x_1$ if $k$ is even, and for neither if $k$ is odd. $\square$
+
+<Cards />
+
+<Cap n={3}>The case n = 2, with k = 1, 0, and 2. No card is about itself. For n = 1 and k = 1 we have the liar again.</Cap>
+
+One could now say that the circle is the problem. But even the circle is not necessary.
+
+**Theorem 4 (Yablo, 1993).** *For every $i\in\mathbb N$ let $S_i$ be the sentence “for all $k>i,$ $S_k$ is false”. There is no acceptable assignment for $S_0,S_1,S_2,\dots$*
+
+*Proof.* Suppose that there is one, and that some $S_i$ is true. Then $S_k$ is false for all $k>i$. In particular $S_{i+1}$ is false, and $S_k$ is false for all $k>i+1$. But the second part is exactly what $S_{i+1}$ says, so $S_{i+1}$ is true, a contradiction. So every $S_i$ is false. Then everything that $S_0$ says is the case, and $S_0$ is true, a contradiction again. $\square$
+
+Every sentence here speaks only about later ones, and nothing ever comes back. (Whether there is a hidden circle in the way we describe the whole list is still disputed.) If we stop the list at any finite place, the paradox disappears: the last sentence is true because it says nothing, and all the others are false.
+
+### A third value
+
+Saul Kripke’s answer to the liar is to allow sentences without a value. Let $V=\{u,0,1\}$, where $u$ means “undefined”, and order $V$ by information: $u\le 0$ and $u\le 1$, while $0$ and $1$ are not comparable. Order $V^n$ coordinate by coordinate. The usual connectives extend to $V$ with $\neg u=u$, and “and” and “or” have a value whenever the known part already decides it. All these functions are monotone: more information in, more information out.
+
+**Theorem 5.** *Let $F\colon V^n\to V^n$ be monotone. Then $F$ has a least fixed point, and the sequence $\bot,F(\bot),F(F(\bot)),\dots$ with $\bot=(u,\dots,u)$ reaches it after at most $n$ steps.*
+
+*Proof.* We have $\bot\le F(\bot)$, and by monotonicity $F^k(\bot)\le F^{k+1}(\bot)$ for all $k$. When one of these steps is not an equality, at least one coordinate changes from $u$ to $0$ or $1$, and it can never change again. So there are at most $n$ such steps, and after them $F^{k+1}(\bot)=F^k(\bot)$. If $p$ is any fixed point, then $\bot\le p$, so $F^k(\bot)\le F^k(p)=p$. The one that we reached is the least. $\square$
+
+Now the cases separate. The liar has only the fixed point $u$. The sentence “this sentence is true” has $u$, $0$, and $1$, and the least is $u$. An ordinary sentence gets its value after finitely many steps from below, and Kripke calls such sentences *grounded*.
+
+The price is that the language cannot say everything that we have just said about it. Take “this sentence is not true”, where “not true” covers false and undefined. Its function is $t(u)=1$, $t(0)=1$, $t(1)=0$. It is not monotone, and it has no fixed point. The liar comes back as soon as the language can speak about its own gaps.
+
+## 3. A sentence that finds itself
+
+So far we *assumed* that a sentence can say “this sentence”. Arithmetic has no such word. It has $0$, successor, plus, times, and quantifiers over numbers. The great step of 1931 is that no such word is necessary.
+
+Fix a computable numbering of formulas. Write $\ulcorner\varphi\urcorner$ for the number of $\varphi$, and also for the numeral of this number. Let $Q$ be Robinson arithmetic, a very weak theory with finitely many axioms. We use one fact about it, which is a careful exercise in coding:
+
+> **Fact.** For every computable $h\colon\mathbb N\to\mathbb N$ there is a formula $H(x,y)$ such that, whenever $h(n)=m$, the theory $Q$ proves $\forall y\,(H(\bar n,y)\leftrightarrow y=\bar m)$. For every decidable relation there is a formula such that $Q$ proves each true instance and refutes each false one.
+
+**Lemma 6 (diagonal lemma).** *Let $\varphi(x)$ be a formula with one free variable. There is a sentence $G$ such that*
+
+$$
+Q\vdash G\leftrightarrow\varphi(\ulcorner G\urcorner).
+$$
+
+*Proof.* Let $d$ be the function that takes the number of a formula $\theta(x)$ and returns the number of the sentence $\theta(\ulcorner\theta\urcorner)$. (For other numbers let $d(n)=0.$) It only moves symbols, so it is computable. Let $D(x,y)$ be a formula for $d$ as in the Fact, and put
+
+$$
+\theta(x)\;:=\;\exists y\,\bigl(D(x,y)\wedge\varphi(y)\bigr),\qquad G\;:=\;\theta(\ulcorner\theta\urcorner).
+$$
+
+Then $d(\ulcorner\theta\urcorner)=\ulcorner G\urcorner$. By the Fact, $Q$ proves that $D(\ulcorner\theta\urcorner,y)$ holds exactly for $y=\ulcorner G\urcorner$. So $Q$ proves that $G$, which is $\exists y\,(D(\ulcorner\theta\urcorner,y)\wedge\varphi(y))$, is equivalent to $\varphi(\ulcorner G\urcorner)$. $\square$
+
+This is Theorem 1 with formulas in the rows. The entry at row $\theta$ and column $\psi$ is the sentence $\theta(\ulcorner\psi\urcorner)$, the function $d$ reads the diagonal, and $\varphi$ plays the part of $t$. In words, $\theta$ says: *take the formula with this number, put its own number into it, and the result has the property $\varphi$.* Applied to $\theta$ itself, the result is the sentence we are reading. Nothing says “this”.
+
+**Theorem 7 (Tarski).** *There is no formula $\mathrm{True}(x)$ of arithmetic such that for all sentences $S$ of arithmetic, $\mathbb N\models \mathrm{True}(\ulcorner S\urcorner)\leftrightarrow S$.*
+
+*Proof.* If there were one, take $G$ from Lemma 6 for $\varphi=\neg\mathrm{True}$. The theorems of $Q$ hold in $\mathbb N$, so $\mathbb N\models G\leftrightarrow\neg\mathrm{True}(\ulcorner G\urcorner)$. By assumption $\mathbb N\models \mathrm{True}(\ulcorner G\urcorner)\leftrightarrow G$. Together $\mathbb N\models G\leftrightarrow\neg G$, which is impossible. $\square$
+
+So the liar is not a sentence of arithmetic. This is why arithmetic survives it.
+
+## 4. One word is changed
+
+From now on, $T$ is a theory in the language of arithmetic with three properties: it contains $Q$, it is consistent, and there is an algorithm that decides whether a formula is an axiom of $T$. Then it is also decidable whether $y$ is the number of a proof in $T$ of the formula with number $x$. Let $\mathrm{Prf}(y,x)$ be a formula for this relation as in the Fact, and put
+
+$$
+\mathrm{Prov}(x)\;:=\;\exists y\,\mathrm{Prf}(y,x).
+$$
+
+Unlike truth, provability *can* be written down in arithmetic. So Lemma 6 gives a sentence $G$ with
+
+$$
+T\vdash G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner).
+$$
+
+**Theorem 8 (Gödel, 1931).** *(a) $T$ does not prove $G$. (b) If $T$ proves no false sentence of the form $\exists y\,\mathrm{Prf}(y,\bar n)$, then $T$ does not prove $\neg G$. (c) $G$ is true in $\mathbb N$.*
+
+*Proof.* (a) Suppose that $T\vdash G$, and let $p$ be the number of a proof. Then $Q$ proves $\mathrm{Prf}(\bar p,\ulcorner G\urcorner)$, so $T\vdash\mathrm{Prov}(\ulcorner G\urcorner)$, so $T\vdash\neg G$. This contradicts consistency.
+
+(b) Suppose that $T\vdash\neg G$. Then $T\vdash\mathrm{Prov}(\ulcorner G\urcorner)$. By assumption this sentence is true, so there is a proof of $G$ in $T$. Then $T$ proves $G$ and $\neg G$, a contradiction.
+
+(c) By (a) there is no proof of $G$, so $\neg\mathrm{Prov}(\ulcorner G\urcorner)$ is true, and it is equivalent to $G$ by an equivalence that $Q$ already proves. $\square$
+
+Note what happened to the liar. “This sentence is false” has no value. “This sentence cannot be proved” has one: it is true. The contradiction has become a gap between what is true and what $T$ proves.
+
+The extra assumption in (b) is a little annoying. Rosser removed it with a better sentence. It says: *for every proof of me, there is a proof of my negation that is not longer.* Let $\mathrm{Ref}(z,x)$ be a formula for “$z$ is the number of a proof in $T$ of the negation of the formula with number $x$”, and let
+
+$$
+Q\vdash R\leftrightarrow\forall y\,\bigl(\mathrm{Prf}(y,\ulcorner R\urcorner)\to\exists z\le y\;\mathrm{Ref}(z,\ulcorner R\urcorner)\bigr).
+$$
+
+**Theorem 9 (Rosser, 1936).** *$T$ proves neither $R$ nor $\neg R$.*
+
+*Proof.* Two facts about $Q$ are used, for every fixed number $n$. It proves that $y\le\bar n$ holds exactly for $y=\bar 0,\dots,\bar n$, and it proves $\forall y\,(y\le\bar n\vee\bar n\le y)$.
+
+Suppose that $T\vdash R$, by a proof with number $n$. Since $T$ is consistent, none of $0,\dots,n$ is the number of a proof of $\neg R$. So $Q$ proves $\mathrm{Prf}(\bar n,\ulcorner R\urcorner)$ and $\neg\exists z\le\bar n\;\mathrm{Ref}(z,\ulcorner R\urcorner)$. Together they refute the right side, so $T\vdash\neg R$, a contradiction.
+
+Suppose that $T\vdash\neg R$, by a proof with number $n$. Since $T$ is consistent, none of $0,\dots,n$ is the number of a proof of $R$. We argue in $Q$. Let $y$ be the number of a proof of $R$. Then $y\le\bar n$ is impossible, so $\bar n\le y$, and $z=\bar n$ is the number we need. So $Q$ proves the right side, and $T\vdash R$, a contradiction. $\square$
+
+## 5. A sentence with better manners
+
+What about the friendly twin of $G$, a sentence $H$ that says “I can be proved”? Lemma 6 gives one: $T\vdash H\leftrightarrow\mathrm{Prov}(\ulcorner H\urcorner)$. Leon Henkin asked in 1952 whether such a sentence is provable. It is not obvious. It looks like “this sentence is true”, where nothing decides.
+
+Write $\Box A$ for $\mathrm{Prov}(\ulcorner A\urcorner)$. If $T$ contains a little induction (Peano arithmetic is more than enough) and $\mathrm{Prov}$ is written in the natural way, then for all sentences $A$ and $B$:
+
+1. if $T\vdash A$, then $T\vdash\Box A$;
+2. $T\vdash\Box(A\to B)\to(\Box A\to\Box B)$;
+3. $T\vdash\Box A\to\Box\Box A$.
+
+The first is what we used in Theorem 8. The third is the hard one to check, because the first has to be proved *inside* $T$.
+
+**Theorem 10 (Löb, 1955).** *If $T\vdash\Box A\to A$, then $T\vdash A$.*
+
+*Proof.* By Lemma 6 there is a sentence $P$ with $T\vdash P\leftrightarrow(\Box P\to A)$. By 1 and 2,
+
+$$
+T\vdash\Box P\to\Box(\Box P\to A),\qquad\text{so}\qquad T\vdash\Box P\to(\Box\Box P\to\Box A).
+$$
+
+By 3 we can drop $\Box\Box P$, and $T\vdash\Box P\to\Box A$. With the hypothesis, $T\vdash\Box P\to A$. This is the right side of the equivalence for $P$, so $T\vdash P$. By 1, $T\vdash\Box P$. So $T\vdash A$. $\square$
+
+For Henkin’s sentence, $T\vdash\Box H\to H$ holds by construction, so $T\vdash H$. The sentence that says “I can be proved” is right.
+
+**Corollary 11 (Gödel’s second theorem).** *$T$ does not prove its own consistency $\neg\Box\bot$.*
+
+*Proof.* The sentence $\neg\Box\bot$ is $\Box\bot\to\bot$. If $T$ proved it, Theorem 10 with $A=\bot$ would give $T\vdash\bot$. $\square$
+
+There is something almost human in Theorem 10. A theory that says “if I can prove $A$, then $A$ is right” can say it only about the $A$ that it can prove anyway. It cannot trust itself in advance.
+
+## 6. A program that prints itself
+
+Programs are texts too, so the same construction works for them, and here nothing bad happens. Let $\varphi_e$ be the partial function that is computed by program number $e$. Write $\simeq$ for “both sides are undefined, or both are defined and equal”.
+
+**Theorem 12 (Kleene, 1938).** *For every total computable function $f$ there is a program $e$ with $\varphi_e\simeq\varphi_{f(e)}$.*
+
+*Proof.* Let $s$ be a total computable function such that program $s(x)$ does the following with input $y$: first run program $x$ on input $x$; if this stops with result $r$, run program $r$ on $y$. So $\varphi_{s(x)}(y)\simeq\varphi_{\varphi_x(x)}(y)$. The function $f\circ s$ is total and computable. Let $m$ be a program for it, and let $e=s(m)$. Then
+
+$$
+\varphi_e(y)=\varphi_{s(m)}(y)\simeq\varphi_{\varphi_m(m)}(y)=\varphi_{f(s(m))}(y)=\varphi_{f(e)}(y).\qquad\square
+$$
+
+**Corollary 13.** *There is a program that ignores its input and prints its own number.*
+
+*Proof.* Let $f(e)$ be a program that prints $e$ and stops. Such an $f$ is computable. Take $e$ from Theorem 12. $\square$
+
+Such a program is called a quine, after the logician W. V. Quine. The proof even tells us how to write one. In Lemma 6 the sentence is $\theta$ applied to the number of $\theta$. Here it is a text with a hole, and the hole is filled with a quoted copy of the text.
+
+<Quine />
+
+<Cap n={4}>A quine in JavaScript. It really runs in your browser. The text is used twice, once as instructions and once as data.</Cap>
+
+The double use is the whole secret. Before anybody knew the structure of DNA, John von Neumann saw that a machine that builds copies of itself needs the same thing: a description that is read once to build the machine, and copied once to be passed on.
+
+## 7. What was not proved
+
+These theorems are often asked to do more than they can. So here are the limits.
+
+* They do not say that some truths can never be proved. $T$ does not prove $G$, but $T$ together with $G$ as an axiom proves it in one line. That theory is consistent, and it has its own $G$. The theorems say that no *single* theory of this kind is enough.
+* They need all three assumptions. The set of all true sentences of arithmetic is a complete theory that contains $Q$, but no algorithm lists its axioms. Arithmetic with only addition is complete and decidable (Presburger, 1929), and it does not contain $Q$.
+* They do not show that we are better than machines. We know that $G$ is true only if we know that $T$ is consistent, and in the interesting cases this is the difficult part. What we can prove is “if $T$ is consistent, then $G$”, and $T$, if it satisfies the conditions of Section 5, can prove this too.
+* They do not show that self-reference is dangerous. In Section 6 it is a programming technique.
+
+A picture inside a picture, two hands that draw each other, a man at a desk who writes about the sentence that he is writing: these are not proofs. But they do what the proofs do. They let something be used and mentioned at the same time. (This sentence, too.)
+
+<Refs>
+
+1. F. W. Lawvere. “Diagonal arguments and cartesian closed categories.” *Lecture Notes in Mathematics* 92 (1969), 134–145. [doi:10.1007/BFb0080769](https://doi.org/10.1007/BFb0080769)
+2. N. S. Yanofsky. “A universal approach to self-referential paradoxes, incompleteness and fixed points.” *Bulletin of Symbolic Logic* 9 (2003), 362–386. The way of reading everything through Theorem 1 follows this paper. [doi:10.2178/bsl/1058448677](https://doi.org/10.2178/bsl/1058448677)
+3. S. Yablo. “Paradox without self-reference.” *Analysis* 53 (1993), 251–252. [doi:10.1093/analys/53.4.251](https://doi.org/10.1093/analys/53.4.251)
+4. S. Kripke. “Outline of a theory of truth.” *The Journal of Philosophy* 72 (1975), 690–716. [doi:10.2307/2024634](https://doi.org/10.2307/2024634)
+5. K. Gödel. “Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I.” *Monatshefte für Mathematik und Physik* 38 (1931), 173–198. [doi:10.1007/BF01700692](https://doi.org/10.1007/BF01700692)
+6. B. Rosser. “Extensions of some theorems of Gödel and Church.” *Journal of Symbolic Logic* 1 (1936), 87–91. [doi:10.2307/2269028](https://doi.org/10.2307/2269028)
+7. M. H. Löb. “Solution of a problem of Leon Henkin.” *Journal of Symbolic Logic* 20 (1955), 115–118. [doi:10.2307/2266895](https://doi.org/10.2307/2266895)
+8. S. C. Kleene. “On notation for ordinal numbers.” *Journal of Symbolic Logic* 3 (1938), 150–155. [doi:10.2307/2267778](https://doi.org/10.2307/2267778)
+9. “Gödel’s Incompleteness Theorems” and “Self-Reference.” *Stanford Encyclopedia of Philosophy*. [goedel-incompleteness](https://plato.stanford.edu/entries/goedel-incompleteness/), [self-reference](https://plato.stanford.edu/entries/self-reference/)
+10. On the walks with Einstein: “Kurt Gödel and the Institute.” [Institute for Advanced Study](https://www.ias.edu/kurt-g%C3%B6del-and-institute)
+
+</Refs>

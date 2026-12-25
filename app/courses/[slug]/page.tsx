@@ -2,31 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
+import { Hike } from "@/components/semester/Hike";
+import { Letter } from "@/components/letter/Letter";
 import { getAllSlugs, getContentBySlug } from "@/lib/content";
 import { mdxOptions } from "@/lib/mdx";
 import { courses } from "@/lib/site";
 import styles from "../../article.module.css";
-import nf from "../../not-found.module.css";
 
-// Courses without content yet show a joke 404.
-const placeholder404: Record<
-  string,
-  { lines: string[]; back: string }
-> = {
-  "iam572-rkhs": {
-    lines: [
-      "Am I so out of touch? No, it's the URL that is wrong.",
-      "The notes saw you coming and backed slowly into the hedge.",
-    ],
-    back: "← Nothing to see here",
-  },
-  "iam529-nonlinear-dynamics": {
-    lines: [
-      "These aren't the notes you're looking for.",
-      "Ah ah ah. You didn't say the magic word.",
-    ],
-    back: "← Move along",
-  },
+// Courses without content yet show the 404 letter, with their own middle part.
+const placeholder404: Record<string, string[]> = {
+  "iam572-rkhs": [
+    "The notes live in a space with infinitely many dimensions, and I am still looking for the door. (Nobody there has a map.)",
+    "They saw you coming and backed slowly into the hedge.",
+  ],
+  "iam529-nonlinear-dynamics": [
+    "The notes were almost ready. Then I changed one comma, and now they are completely different. (This is called chaos. It is on the syllabus.)",
+    "These are not the notes you are looking for. Not yet.",
+  ],
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -55,23 +47,17 @@ export default async function CourseDetailPage({ params }: Props) {
   const missing = placeholder404[slug];
   if (missing) {
     return (
-      <main className={`${nf.main} fade-up`}>
-        <p className="kicker">404</p>
-        <h1 className={nf.title}>Not found</h1>
-        {missing.lines.map((line) => (
-          <p key={line} className={nf.copy}>
-            {line}
-          </p>
+      <Letter
+        aside={missing.map((line) => (
+          <p key={line}>{line}</p>
         ))}
-        <p>
-          <Link href="/courses/">{missing.back}</Link>
-        </p>
-      </main>
+        back={{ href: "/courses/", label: "all courses" }}
+      />
     );
   }
 
-  return (
-    <main className={`${styles.main} ${styles.wide} fade-up`}>
+  const body = (
+    <>
       <header className={styles.header}>
         <p className="kicker">Courses</p>
         <h1 className={styles.title}>{course.title}</h1>
@@ -92,6 +78,9 @@ export default async function CourseDetailPage({ params }: Props) {
       <p className={styles.back}>
         <Link href="/courses/">← Back to courses</Link>
       </p>
-    </main>
+    </>
   );
+  // MATH 119 first asks: a walk through the semester, or only the information?
+  if (slug === "math-119") return <Hike title={course.title}>{body}</Hike>;
+  return <main className={`${styles.main} ${styles.wide} fade-up`}>{body}</main>;
 }

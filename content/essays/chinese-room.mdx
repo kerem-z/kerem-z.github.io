@@ -1,0 +1,168 @@
+The room is from John Searle’s paper “Minds, Brains, and Programs” of 1980, and in his version he sits in it himself. Li, the tea, and the winter are invented. Searle used Chinese, a language that he could not read. On this page the shapes come from an invented script, so that nobody can read them, and that includes me.
+
+People have argued about the room for more than forty years, often with words like “program”, “syntax”, and “just”. Some of these words have exact definitions. I want to see how far one can go with them, and where they stop.
+
+## 1. The rule book is a machine
+
+The man gets a slip, looks at the page where the book is open, writes a reply, and perhaps turns to another page. This is a known object.
+
+**Definition.** A *room* is a tuple $M=(Q,\Sigma,\Gamma,\delta,\lambda,q_0)$ with finite sets $Q$ (pages), $\Sigma$ (slips that can come in), and $\Gamma$ (slips that can go out), a function $\delta\colon Q\times\Sigma\to Q$ (the next page), a function $\lambda\colon Q\times\Sigma\to\Gamma$ (the reply), and a first page $q_0\in Q$.
+
+In computer science this is called a Mealy machine. A *history* is a finite sequence $w\in\Sigma^*$ of slips. Write $\delta^*(w)$ for the page that is open after the history $w$, starting from $q_0$. If the history $w$ is followed by the slip $a$, the reply is
+
+$$
+\beta(wa)=\lambda(\delta^*(w),a).
+$$
+
+The function $\beta$, from non-empty histories to replies, is the *behavior* of the room. It is everything that Li can ever find out from the corridor.
+
+Here is a small one, with two pages and seven rules. A dashed circle in a rule fits any single shape, and the same circle in the reply means “copy that shape here”. Use the first rule that fits.
+
+<RoomFigure />
+
+<Cap n={1}>You are the man. Click the rule that fits, and then write its reply from the tray. The checkbox shows what the shapes mean in the corridor. Turning it on changes nothing in the procedure.</Cap>
+
+The page is the only memory of the room. It is enough to say “hello” the first time and “hello again” the second time. And “yes, I understand you” comes out in the same way as “I do not understand”.
+
+## 2. What a room can and cannot do
+
+**Proposition 1.** *Let $M$ be a room with $n$ pages. Among any $n+1$ histories there are two, $u$ and $v$, after which the room behaves in the same way forever: $\beta(ux)=\beta(vx)$ for every non-empty $x\in\Sigma^*$.*
+
+*Proof.* There are only $n$ pages, so two of the histories lead to the same page. From there on, everything depends only on this page and on $x$. $\square$
+
+For example, no room can always answer the question “how many slips did I send you before this one?” Send the same slip $0,1,\dots,n$ times. Two of these histories are the same for the room, so it gives the same answer to both, and one answer is wrong.
+
+Before we feel superior: the same proof works for any system with finitely many states. If a brain has finitely many states that make a difference, it works for us. So this cannot be where the room and the reader differ. In the other direction, rooms can do a lot.
+
+**Proposition 2.** *Let $n\ge 1$, and let $f$ be any function that gives a reply to every history of length $1,\dots,n$. There is a room that replies as $f$ says for the first $n$ slips, and it needs at most $1+|\Sigma|+\dots+|\Sigma|^{n-1}$ pages.*
+
+*Proof.* Take one page for every history of length less than $n$, with the empty history as $q_0$. On page $w$ let $\lambda(w,a)=f(wa)$. Let $\delta(w,a)=wa$ if this is again a page, and $\delta(w,a)=q_0$ otherwise. $\square$
+
+So take the best Chinese speaker in the world, and let $f$ be what this person would answer. There is a room that answers in the same way for as long as you like. It does not think about anything. It looks up the whole conversation in a table. Ned Block used such a machine in 1981 to argue that intelligence cannot be only a matter of behavior.
+
+How large is the table? Say that a slip has 20 characters from a list of 3,000. Then
+
+$$
+|\Sigma|=3000^{20}\approx 10^{69.5},
+$$
+
+and for a conversation of ten slips we need about $10^{626}$ pages. The observable universe has about $10^{80}$ atoms. The table exists in the sense of mathematics and in no other sense.
+
+This matters for the argument. A book that can be carried into a room, and that works, is *not* a table. It must do with few pages what the table does with $10^{626}$, and it can do this only by using the order that is in the language and in the world. What goes on in such a book is a real question. “He only looks things up” describes the table, not the book.
+
+## 3. Behavior and what is behind it
+
+Two rooms with the same behavior can be very different inside. How different?
+
+For a history $w$ let $\beta_w$ be the behavior from then on: $\beta_w(x)=\beta(wx)$ for non-empty $x$. Let $M_\beta$ be the room whose pages are the different functions $\beta_w$, with first page $\beta_\varepsilon=\beta$, next page $\delta(\beta_w,a)=\beta_{wa}$, and reply $\lambda(\beta_w,a)=\beta_w(a)$. (If $\beta_w=\beta_v$, then also $\beta_{wa}=\beta_{va}$, so this makes sense.)
+
+**Theorem 3 (after Myhill and Nerode).** *Let $M$ be a room with behavior $\beta$, in which every page can be reached. There is exactly one map $h$ from the pages of $M$ onto the pages of $M_\beta$ that takes the first page to the first page and respects $\delta$ and $\lambda$. So $M_\beta$ has the smallest number of pages among all rooms with behavior $\beta$.*
+
+*Proof.* Every page of $M$ is $\delta^*(w)$ for some $w$. Put $h(\delta^*(w))=\beta_w$. This is well defined: if $\delta^*(w)=\delta^*(v)$, then $\beta(wx)=\beta(vx)$ for all non-empty $x$, as in Proposition 1. It is onto by the definition of $M_\beta$. It respects the next page, because $h(\delta(\delta^*(w),a))=h(\delta^*(wa))=\beta_{wa}=\delta(\beta_w,a)$. It respects the reply, because $\lambda(\delta^*(w),a)=\beta(wa)=\beta_w(a)$. Any map with these properties has to send $\delta^*(w)$ to $\beta_w$, by induction on the length of $w$, so there is only one. $\square$
+
+So behavior does tell us something about the inside: every room with this behavior contains the pattern of $M_\beta$, perhaps with many copies of the same page. But it does not tell us more than that. If understanding is a matter of behavior, then the table and the clever book understand equally well. If it is a matter of organization, they may differ, and Li cannot find out from the corridor. Searle’s claim is stronger than both: he says that *no* organization of this kind is enough.
+
+## 4. The shapes do not matter
+
+Why does he say this? His short version has three premises: programs are syntactic, minds have contents, and syntax is not sufficient for contents. The third premise has an exact core.
+
+**Theorem 4.** *Let $M$ be a room, and let $\pi\colon\Sigma\to\Sigma'$ and $\rho\colon\Gamma\to\Gamma'$ be bijections. Let $M'$ have the same pages and the same first page, with*
+
+$$
+\delta'(q,\pi(a))=\delta(q,a),\qquad \lambda'(q,\pi(a))=\rho(\lambda(q,a)).
+$$
+
+*If the slips $a_1,\dots,a_n$ go into $M$ and $\pi(a_1),\dots,\pi(a_n)$ go into $M'$, then both rooms go through the same pages, and the replies of $M'$ are the replies of $M$ with $\rho$ applied to them.*
+
+*Proof.* Both start on $q_0$. If both are on page $q$ before slip $i$, then the replies are $\lambda(q,a_i)$ and $\rho(\lambda(q,a_i))$, and both turn to $\delta(q,a_i)$. $\square$
+
+So the shapes can be replaced by any other shapes, and the man would not notice a difference that matters. We can also leave the shapes as they are and change what they *mean*. In the book of Figure 1, two of the shapes mean “lamp” and “window”. Look at the rules: neither of them appears in any rule. They only pass through the circle in rule 5. So exchange the two meanings, everywhere and at the same time. Every rule is exactly as good as before. If somebody asks where the window is, the room says that the window is here. Nothing in the book, in the pages, or in the work of the man decides which of the two shapes is about lamps.
+
+This is a real result about formal systems, and [the story of Mary](/blog/what-mary-had-not-seen/) has the same theorem about colors. But look at what it shows. It shows that the form *alone* does not fix the contents. It does not show that something with this form has no contents, and it says nothing about what happens when the form is connected to something. Put a camera on the room, so that one of the shapes comes in when there is a lamp in front of the door, and the symmetry between lamp and window is gone.
+
+## 5. The argument with quantifiers
+
+Write $I(x,p)$ for “$x$ runs the program $p$” and $U(x)$ for “$x$ understands Chinese”. Searle’s target, which he calls strong AI, says that running the right program is enough:
+
+$$
+\exists p\,\forall x\,\bigl(I(x,p)\to U(x)\bigr).\tag{1}
+$$
+
+To refute it one needs
+
+$$
+\forall p\,\exists x\,\bigl(I(x,p)\wedge\neg U(x)\bigr).\tag{2}
+$$
+
+The story does this uniformly. Let $p$ be any program. Let $m$ be the man, who does not know Chinese, and give him the book for $p$. Then $I(m,p)$ and $\neg U(m)$. This is valid. It is a good argument in the technical sense, and the discussion is only about its premises.
+
+**The systems reply** rejects $I(m,p)$. It is not the man who runs the program. The room $r$ does, with the man, the book, and the pages, so what we know is $I(r,p)$ and $\neg U(m)$. To get to (2) we need the step
+
+$$
+\neg U(m)\;\Longrightarrow\;\neg U(r).\tag{3}
+$$
+
+As a general rule about parts and wholes, (3) is false. No nerve cell of Li understands Chinese, and Li does. Searle’s answer is to remove the walls. Let the man learn the whole book by heart and work outside in a field. Now there is nothing in the system that is not in him, and he still understands nothing.
+
+**The virtual mind reply** says that this proves less than it seems. Inside one head there can be two sets of abilities that do not know about each other. The man says in English, and honestly, that he does not understand. If you ask in Chinese, the answer is, also in good Chinese, “of course I understand”. Which one is the witness? In the letters of (2): the body is one, but it is not obvious that $U$ is a property of the body.
+
+**The robot reply** accepts that the man in the closed room understands nothing, and says that the program was only a part. This gives up (1) as it is written, because now it is the program *and* its connection to the world. Section 6 is about this.
+
+<RepliesFigure />
+
+<Cap n={2}>The same room, seen six ways. The dashed box shows where each position looks for the understanding. The summaries are paraphrases. For the arguments in full see [1] and [2].</Cap>
+
+There is one more word in (1) that needs care, and it is “runs”.
+
+**Proposition 5 (after Putnam).** *Let $q_0,q_1,\dots,q_n$ be the sequence of states that a program without input goes through. Let a physical object be in the states $s_0,s_1,\dots,s_n$ at the times $0,1,\dots,n$, all different. Then there is a map $f$ from the states of the object to the states of the program such that $f(s_i)=q_i$ for all $i$. So under this map, the object goes through the program step by step.*
+
+*Proof.* The $s_i$ are different, so $f(s_i)=q_i$ defines a function. $\square$
+
+A stone that slowly gets warm in the sun is in a different state at every moment. If “runs a program” means only that such a map exists, then the stone runs every program of this kind, and with (1) it understands Chinese. This is bad for (1), but it is also bad for the word. A useful definition has to ask for more: the map must say what *would* happen with other input, and it must respect how the states are made of parts. Chalmers works this out, and then the stone runs almost nothing. After this repair, “syntax” is no longer something that anybody can read into anything. It is a fact about causes inside the object. This helps the other side, because causes are what Searle asked for.
+
+## 6. The dictionary
+
+The robot reply can also be made exact, at least for a small part of it. Stevan Harnad asks us to learn Chinese from a dictionary that is written only in Chinese. You look up a shape and find more shapes. When does this ever end?
+
+Let $G$ be a finite directed graph. The points are the words, and there is an arrow from $v$ to $w$ if $v$ is used in the definition of $w$. Let $K$ be the set of the words that you already know in some other way, for example because somebody pointed at things. You can learn a new word when you know every word in its definition.
+
+**Theorem 6.** *From $K$ you can learn all the words of the dictionary if and only if every directed cycle of $G$ contains a word of $K$.*
+
+*Proof.* Suppose that every cycle meets $K$. Then the graph without $K$ has no cycle and is finite, so its words can be put in an order in which every arrow goes forward. Learn them in this order. When you come to a word, every word in its definition is in $K$ or comes earlier.
+
+Now suppose that there is a cycle without a word of $K$, and that you learn all the words. One word $w$ of the cycle is the first that you learn. The word before it on the cycle is used in its definition, so you knew that word earlier, a contradiction. $\square$
+
+If every word has a definition that uses at least one word, and you know nothing at the start, then you learn nothing at all. There is no first word. This is the room. But the theorem also says how much help is needed: one word on each cycle. Real dictionaries have been studied in this way, and the smallest sufficient sets are surprisingly small, about one percent of the words (Vincent-Lamarre and others, 2016).
+
+This does not solve the problem of meaning. The theorem uses “know in some other way” as a black box, and everything that is hard is in the box. But it changes the question. It is not “can shapes ever get a meaning from other shapes?” They can, and most of our words did. It is “what are the first ones like?”
+
+## 7. How slow is the room?
+
+The story asks us to imagine a man who does what a computer does, and our feelings about him are made for people. So it is worth doing the arithmetic, with the assumptions stated.
+
+<Speed />
+
+Some critics say that this is the end of the argument: our intuition is asked about a case so far from every normal case that its answer is worth nothing. Others say that speed cannot matter, because a slow thought is still a thought. Both can be right. If speed does not matter, the slow room is not a counterexample to anything *because* it is slow, but we are still very bad at imagining it.
+
+## 8. What was shown
+
+* Behavior does not determine what is inside (Proposition 2 and Theorem 3). So the test in the corridor cannot settle the question.
+* Form alone does not determine meaning (Theorem 4). This is the true core of Searle’s third premise.
+* From this it does not follow that the room understands nothing. For that one needs (3), or a premise about what kind of causes make a mind. Searle has one: he thinks that brains have the right causes and that running a program does not give them. This may be so. But it is a claim about nature, and no story about a room can prove it.
+* It also does not follow that the room understands. Nobody has given a proof of $U(r)$ for any room, or a definition of $U$ that everybody accepts.
+
+I notice that I believe the man at once, and the room not at all, and that I have no theorem for either.
+
+<Refs>
+
+1. J. R. Searle. “Minds, Brains, and Programs.” *Behavioral and Brain Sciences* 3 (1980), 417–457, with the commentaries and Searle’s answers. [doi:10.1017/S0140525X00005756](https://doi.org/10.1017/S0140525X00005756)
+2. D. Cole. “The Chinese Room Argument.” [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/chinese-room/)
+3. N. Block. “Psychologism and Behaviorism.” *The Philosophical Review* 90 (1981), 5–43. [doi:10.2307/2184371](https://doi.org/10.2307/2184371)
+4. G. H. Mealy. “A Method for Synthesizing Sequential Circuits.” *Bell System Technical Journal* 34 (1955), 1045–1079. [doi:10.1002/j.1538-7305.1955.tb03788.x](https://doi.org/10.1002/j.1538-7305.1955.tb03788.x)
+5. A. Nerode. “Linear Automaton Transformations.” *Proceedings of the American Mathematical Society* 9 (1958), 541–544. [doi:10.1090/S0002-9939-1958-0135681-9](https://doi.org/10.1090/S0002-9939-1958-0135681-9)
+6. H. Putnam. *Representation and Reality*. MIT Press, 1988. The theorem about the stone is in the appendix, in a more careful form.
+7. D. J. Chalmers. “Does a rock implement every finite-state automaton?” *Synthese* 108 (1996), 309–333. [doi:10.1007/BF00413692](https://doi.org/10.1007/BF00413692)
+8. S. Harnad. “The Symbol Grounding Problem.” *Physica D* 42 (1990), 335–346. [arXiv:cs/9906002](https://arxiv.org/abs/cs/9906002)
+9. P. Vincent-Lamarre and others. “The Latent Structure of Dictionaries.” *Topics in Cognitive Science* 8 (2016), 625–659. [doi:10.1111/tops.12211](https://doi.org/10.1111/tops.12211)
+
+</Refs>

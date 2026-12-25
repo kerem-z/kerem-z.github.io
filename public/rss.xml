@@ -5,8 +5,28 @@
     <link>https://kerem-z.github.io/</link>
     <description>Essays and notes on type theory, explainable AI, category theory, cognitive science, and the philosophy of mind. Teaching assistant courses at METU IAM.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 09 Jul 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://kerem-z.github.io/rss.xml" rel="self" type="application/rss+xml" />
-
+    <item>
+      <title>A sentence that talks about itself</title>
+      <link>https://kerem-z.github.io/blog/a-sentence-that-talks-about-itself/</link>
+      <guid isPermaLink="true">https://kerem-z.github.io/blog/a-sentence-that-talks-about-itself/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Kurt writes a sentence at night, and the sentence looks back. A story about self-reference. (This one, too.)</description>
+    </item>
+    <item>
+      <title>Shapes under the door</title>
+      <link>https://kerem-z.github.io/blog/shapes-under-the-door/</link>
+      <guid isPermaLink="true">https://kerem-z.github.io/blog/shapes-under-the-door/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description>John answers letters in a language that he cannot read. A story about Searle&apos;s Chinese room. (There is tea.)</description>
+    </item>
+    <item>
+      <title>What Mary had not seen</title>
+      <link>https://kerem-z.github.io/blog/what-mary-had-not-seen/</link>
+      <guid isPermaLink="true">https://kerem-z.github.io/blog/what-mary-had-not-seen/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Mary knows every fact about red, and she has never seen it. A story with one color in it. (And a cat.)</description>
+    </item>
   </channel>
 </rss>

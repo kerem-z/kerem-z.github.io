@@ -1,0 +1,84 @@
+.box {
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--border-strong);
+  background: var(--widget-bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.box::backdrop {
+  background: rgba(20, 18, 14, 0.38);
+}
+
+.card {
+  width: min(22rem, 86vw);
+  padding: 1.6rem 1.8rem 1.7rem;
+}
+
+.ask {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin: 0.5rem 0 1.4rem;
+  color: var(--ink-muted);
+  font-size: 1.08rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.row a.yes,
+.gap,
+.no {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 5.6rem;
+  padding: 0.5rem 0;
+  border: 1px solid var(--ink);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.row a.yes {
+  z-index: 1;
+  background: var(--ink);
+  color: var(--bg);
+  animation: pop 0.28s var(--ease);
+}
+
+.gap {
+  height: 2.6rem;
+  border: 1px dashed var(--border-strong);
+}
+
+.no {
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row a.yes {
+    animation: none;
+  }
+}

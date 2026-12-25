@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { MailLink } from "./MailLink";
 import styles from "./FeedbackLinks.module.css";
 
 type Props = {
@@ -14,7 +15,7 @@ export function FeedbackLinks({ title, path }: Props) {
   return (
     <p className={styles.row}>
       <span className={styles.label}>Reply</span>
-      <a href={mail}>Email</a>
+      <MailLink href={mail}>Email</MailLink>
       <span className={styles.sep} aria-hidden>
         ·
       </span>

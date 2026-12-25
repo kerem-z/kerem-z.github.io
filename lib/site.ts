@@ -153,7 +153,41 @@ export const subcategoryTree: Record<string, string[]> = {
   ],
 };
 
-export const blogCards: BlogCard[] = [];
+export const blogCards: BlogCard[] = [
+  {
+    slug: "a-sentence-that-talks-about-itself",
+    title: "A sentence that talks about itself",
+    description:
+      "Kurt writes a sentence at night, and the sentence looks back. A story about self-reference. (This one, too.)",
+    href: "/blog/a-sentence-that-talks-about-itself/",
+    image: "/escher-drawing-hands.jpg",
+    date: "2026-12-26",
+    categories: ["Philosophy"],
+    subcategories: ["Philosophy of mind"],
+  },
+  {
+    slug: "shapes-under-the-door",
+    title: "Shapes under the door",
+    description:
+      "John answers letters in a language that he cannot read. A story about Searle's Chinese room. (There is tea.)",
+    href: "/blog/shapes-under-the-door/",
+    image: "/chinese-room.gif",
+    date: "2026-12-25",
+    categories: ["Philosophy"],
+    subcategories: ["Philosophy of AI"],
+  },
+  {
+    slug: "what-mary-had-not-seen",
+    title: "What Mary had not seen",
+    description:
+      "Mary knows every fact about red, and she has never seen it. A story with one color in it. (And a cat.)",
+    href: "/blog/what-mary-had-not-seen/",
+    image: "/mary-room.svg",
+    date: "2026-12-25",
+    categories: ["Philosophy"],
+    subcategories: ["Philosophy of mind"],
+  },
+];
 
 export type OnProgressItem = {
   title: string;
@@ -167,15 +201,5 @@ export const onProgress: OnProgressItem[] = [
     title: "Symbol Grounding Problem",
     image: "/symbol-grounding.gif",
     imageAlt: "Illustration of the symbol grounding problem",
-  },
-  {
-    title: "Chinese Room Argument",
-    image: "/chinese-room.gif",
-    imageAlt: "The Chinese room",
-  },
-  {
-    title: "On Self-Reference",
-    image: "/escher-drawing-hands.jpg",
-    imageAlt: "M. C. Escher, Drawing Hands",
   },
 ];

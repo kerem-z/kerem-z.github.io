@@ -1,17 +1,18 @@
-import Link from "next/link";
-import styles from "./not-found.module.css";
+import { Letter } from "@/components/letter/Letter";
 
 export default function NotFound() {
   return (
-    <main className={`${styles.main} fade-up`}>
-      <p className="kicker">404</p>
-      <h1 className={styles.title}>Not found</h1>
-      <p className={styles.copy}>
-        This page is not in the current structure of the site.
-      </p>
-      <p>
-        <Link href="/">Return home</Link>
-      </p>
-    </main>
+    <Letter
+      aside={
+        <>
+          <p>
+            I say “under construction” because it sounds better than “I do not know this address”. (Maybe it was here
+            once. Maybe it will be here next week. Maybe you typed it with cold hands.)
+          </p>
+          <p>In any case, you did nothing wrong.</p>
+        </>
+      }
+      back={{ href: "/", label: "the homepage" }}
+    />
   );
 }

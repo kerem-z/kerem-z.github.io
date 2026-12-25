@@ -1,0 +1,155 @@
+Mary comes from two short papers by Frank Jackson, from 1982 and 1986. The cat, the lamp, and the poppies are invented. Jackson’s question is serious: Mary knows every physical fact about color, she goes out, and she seems to learn something. If she does, then not every fact is physical. On this page I first write the argument so that each assumption is visible. Then I look at two pieces of real mathematics that belong to the story: what is in her notes, and what notes can say at all.
+
+## 1. The argument with nothing hidden
+
+Let $W$ be the set of possible worlds, and let $@\in W$ be the actual one. A *proposition* is a subset of $W$: the worlds in which it is true. Write $w\sim v$ if $w$ and $v$ agree in every physical respect. This is an equivalence relation, and $[@]$ is the class of the actual world.
+
+What somebody knows can also be written as a set. Let $K\subseteq W$ be the set of the worlds that are possible *as far as Mary knows*. She knows the proposition $p$ if $K\subseteq p$. Knowledge is true, so $@\in K$. The assumption that she knows all physical facts becomes
+
+$$
+K\subseteq[@].\tag{1}
+$$
+
+A minimal form of physicalism about a truth $T$ says that $T$ is fixed by the physical facts: no world is physically like ours and different in $T$,
+
+$$
+@\in T\;\Longrightarrow\;[@]\subseteq T.\tag{2}
+$$
+
+**Theorem 1 (the knowledge argument).** *Assume (1). If there is a proposition $T$ that is true, and that Mary does not know before she goes out, then (2) is false for $T$.*
+
+*Proof.* She does not know $T$, so there is a world $w\in K$ with $w\notin T$. By (1), $w\in[@]$. So $w$ is physically like the actual world, $T$ is true in the actual world, and $T$ is false in $w$. $\square$
+
+The proof has three short sentences, and there is nothing wrong with it. Whoever does not like the conclusion has to reject something in the hypotheses. I see three places to do it, and a fourth possibility is to accept the conclusion. Each of the four is a well known position.
+
+* *She did not know everything,* or she would know $T$ as well. If (1) really holds, then nothing surprises her (Dennett).
+* *There is no $T$.* Something happened to her, but it was not learning that a proposition is true. She got an ability (Nemirow, Lewis).
+* *One set $W$ is doing two jobs.* It is the set of worlds that are possible, and also the set of worlds that are possible as far as somebody knows. These can be different (Loar, and many others).
+* *Nothing is wrong,* and (2) is false (Jackson in 1982, and Chalmers).
+
+<Readings />
+
+<Cap n={1}>The four positions, in my own words and much shorter than the originals. The order is not a ranking.</Cap>
+
+The third place needs a word, because in it the mathematics itself changes. Before chemistry, people did not know that water is H₂O. So as far as they knew, there could be water without hydrogen. But if water *is* H₂O, there is no possible world with water and without hydrogen. What they could not exclude was not a real possibility.
+
+So take a larger set $E\supseteq W$ of *scenarios*, everything that cannot be excluded by thinking alone, and let $K\subseteq E$. Now run the proof again. It gives a scenario $w\in K$ that is physically like ours and in which $T$ is false. To contradict (2) we also need $w\in W$. This is the extra premise:
+
+$$
+\text{what cannot be excluded by thinking alone is possible.}\tag{3}
+$$
+
+For water it fails. The question is whether it also fails for red. Chalmers says that it does not: with water, there is a story about how the watery stuff could have been something else, and with pain and red there is no such story, because to seem red is already to be red. Loar says that we have two concepts for one property, one from the notes and one from the inside, and that we should not expect to see from the concepts alone that they meet. I do not know a neutral way to decide this, and I am a little suspicious of anybody who does.
+
+## 2. Knowing everything and still learning
+
+There is a clean case in which somebody knows every proposition and still learns something. It is due to David Lewis, after John Perry.
+
+Two gods live in one world. One sits on the tallest mountain and throws manna, the other on the coldest mountain and throws thunderbolts. Each god knows every true proposition, so for each of them $K=\{@\}$. Still, a god can fail to know *which of the two he is*.
+
+To describe this, replace worlds by pairs $(w,i)$, a world and somebody in it. A *centered* proposition is a set of such pairs. Every ordinary $p\subseteq W$ gives the centered proposition $\{(w,i):w\in p\}$.
+
+**Proposition 2.** *Let $K=\{(@,1),(@,2)\}$. Then $K$ knows every ordinary true proposition, and there is a true centered proposition that it does not know.*
+
+*Proof.* If $p$ is ordinary and true, then $@\in p$, so both pairs are in $\{(w,i):w\in p\}$. If the god is number $1$, then $\{(@,1)\}$ is true for him, and $K\not\subseteq\{(@,1)\}$. $\square$
+
+When a voice says “you are the one with the manna”, the god learns something. But the world does not get a new fact. So from
+
+> she learned something
+
+it does not follow that
+
+> there was a fact that was not in the notes.
+
+I do not claim that Mary’s case is like this. Color is not a place on a map. But the example shows that the step needs an argument, and it shows where the argument would have to go.
+
+## 3. What is in the notebook
+
+Now to the notes. What does physics say about the color of a light?
+
+A light is a function $s\colon I\to[0,\infty)$ on the interval $I=[380,730]$ of wavelengths in nanometers, where $s(\lambda)$ is the power at $\lambda$. For simplicity let all functions be continuous. The eye has three kinds of cone cells. Cells of kind $i$ have a sensitivity $r_i(\lambda)$, and to a good approximation their answer is a number that depends linearly on the light:
+
+$$
+c_i(s)=\int_I s(\lambda)\,r_i(\lambda)\,d\lambda,\qquad i\in\{S,M,L\}.
+$$
+
+After that, the brain has only the three numbers. The rest of the light is gone.
+
+<Notebook />
+
+<Cap n={2}>One page of the notebook, for a light of one single wavelength. The curves have about the right peaks, but they are drawn by hand. For measured ones see [7]. Open the door to see the color itself, or an approximation, because a screen cannot show a pure light.</Cap>
+
+**Theorem 3 (metamers).** *Let $s$ be a light with $s(\lambda)>0$ for all $\lambda\in I$. There are infinitely many lights $s'\ne s$ with the same three numbers. In fact, they form a set of infinite dimension.*
+
+*Proof.* Let $V$ be the vector space of continuous functions on $I$, and let $C\colon V\to\mathbb R^3$ be the linear map $C(s)=(c_S(s),c_M(s),c_L(s))$. Then $V/\ker C$ is isomorphic to the image of $C$, which has dimension at most $3$. Since $V$ has infinite dimension, $\ker C$ has infinite dimension too.
+
+A function in the kernel is not a light, because it has negative values. But $I$ is compact, so $s$ has a minimum $m>0$. Take $k\in\ker C$ with $k\ne0$. For every real number $\varepsilon\neq 0$ with $|\varepsilon|\cdot\max|k|<m$, the function $s+\varepsilon k$ is positive, it is different from $s$, and $C(s+\varepsilon k)=C(s)$. $\square$
+
+<Metamers />
+
+<Cap n={3}>Two lights that no cone cell can tell apart. The second is the first plus a function from the kernel. Move the slider: the curve changes, and the three numbers do not. The kernel is computed for the curves of Figure 2.</Cap>
+
+So “red is 700 nanometers” is wrong as a definition, and Mary would never write it. (The story does, a little. Stories are allowed to.) Many lights look exactly the same, and one light can look different next to other colors or after a minute in the dark. The physical side of color is not one number. It is a long chain from surfaces to lights to cells to the brain. Mary knows the whole chain. None of this uses a color word that she had to learn by looking.
+
+This cuts in both directions. It destroys the naive idea that the experience is just the wavelength. But it also shows how much of color *can* be written down: which lights look the same, which mixtures match, which pairs are hard to distinguish. The question is what is left when all of this is done.
+
+## 4. What notes can say
+
+Here is a way to make “what is left” precise. Suppose that the notes describe colors only by their relations: more similar than, opposite to, a mixture of. Then what they describe is a structure $\mathcal X=(X,R_1,\dots,R_m)$, a set with relations. An *automorphism* is a bijection $\sigma\colon X\to X$ that preserves all the relations in both directions.
+
+**Theorem 4.** *Let $\sigma$ be an automorphism of $\mathcal X$, and let $\varphi(x_1,\dots,x_n)$ be a formula of first-order logic in the relations of $\mathcal X$. Then for all $a_1,\dots,a_n\in X$*
+
+$$
+\mathcal X\models\varphi(a_1,\dots,a_n)\iff\mathcal X\models\varphi(\sigma a_1,\dots,\sigma a_n).
+$$
+
+*Proof.* By induction on $\varphi$. For $R_j(x_1,\dots,x_n)$ this is the definition of an automorphism, and for $x_1=x_2$ it holds because $\sigma$ is injective. For “not” and “and” it is immediate. For $\exists y\,\psi(x,y)$: if $b$ is a witness for $a$, then $\sigma b$ is a witness for $\sigma a$ by the induction hypothesis, and in the other direction use $\sigma^{-1}$. $\square$
+
+So if there is an automorphism that takes red to green, then every sentence in the notes that is true of red is true of green. No description by relations could tell Mary which is which. This is the exact form of an old idea, the inverted spectrum, which is already in Locke’s *Essay* of 1690.
+
+The converse is just as interesting.
+
+**Proposition 5.** *Suppose that $X$ is finite and that the only automorphism of $\mathcal X$ is the identity. Then for each $a\in X$ there is a formula $\delta_a(x)$ that is true of $a$ and of nothing else.*
+
+*Proof.* Let $a_1,\dots,a_n$ be the elements of $X$, with $a=a_1$. Let $\delta_a(x)$ say: there are $x_1,\dots,x_n$, all different, that are all the elements there are, with $x=x_1$, and for each relation $R_j$ and each choice of indices it holds between the $x$’s exactly when it holds between the $a$’s. This is one finite formula. It is true of $a$. If it is true of $b$, then $a_i\mapsto x_i$ is an automorphism that takes $a$ to $b$. It is the identity, so $b=a$. $\square$
+
+So everything depends on whether the space of colors has a symmetry. The simple color circle has many: turn it, or reflect it. The real space of human colors seems to have none, or almost none. There are more steps that we can distinguish between some hues than between others, yellow is at its strongest when it is light, and blue when it is dark. Stephen Palmer discusses this in detail. If the space has no symmetry, Mary can find the exact *place* of red in the space from her notes. When she sees a poppy, and then many other things, she could in principle work out which place it has.
+
+Is the place all there is to red? A theorem of M. H. A. Newman, from 1928, gives a reason for doubt. He used it against Bertrand Russell, who thought that physics gives us only the structure of the world.
+
+**Theorem 6 (Newman).** *Let $\mathcal X=(X,R_1,\dots,R_m)$ be a structure, and let $Y$ be any set with as many elements as $X$. Then there are relations $S_1,\dots,S_m$ on $Y$ such that $(Y,S_1,\dots,S_m)$ is isomorphic to $\mathcal X$.*
+
+*Proof.* Let $h\colon X\to Y$ be a bijection. Let $S_j$ hold for $h(x_1),\dots,h(x_n)$ exactly when $R_j$ holds for $x_1,\dots,x_n$. Then $h$ is an isomorphism. $\square$
+
+So to say “there are *some* relations with this structure” says nothing about a collection of things, except how many they are. A description has content only if we already know which relations it speaks about. Mary’s notes pass this test, because they are not only structure. They speak about particular cells and particular lights, and she can point to them. The friend of Jackson says: exactly, and there is one more thing that she has to be shown. The physicalist says: she was shown everything, but from one side only. The theorem does not decide between them. It tells both of them that “structure” is not the answer alone.
+
+## 5. The bicycle
+
+The second place in Section 1 deserves to be taken seriously. Lewis says that knowing what red is like is a group of abilities: to recognize it, to remember it, to imagine it. You can know all of mechanics and not be able to ride a bicycle, and nobody concludes that there are facts about bicycles outside of mechanics.
+
+The strong point of this answer is that the first half of the story stays true. She did have all the facts, and she did get something. The weak point is that what she got seems to have the form of knowledge. She can say “so *this* is what they see”, she can be wrong about it, and she can use it in an argument: *if this is what seeing red is like, then it is not like hearing a trumpet.* An ability does not stand after “if”. And some philosophers (Stanley and Williamson, 2001) think that even riding a bicycle is knowledge of a fact, only a fact that one has in a practical way. In that case the second place becomes the third.
+
+## 6. What I think was shown
+
+* The argument is valid. With coarse propositions and one set of worlds it is a theorem, and a short one.
+* So “she learns something” is not enough for the conclusion. It has to be a proposition, in the coarse sense, and (3) has to hold for it.
+* The notes contain much more than people expect. They contain the whole geometry of color, and perhaps enough to find red in it.
+* The notes, as pure structure, contain much less than people expect, by Theorem 6. Something has to connect them to the world.
+
+Jackson himself later gave the argument up, and now thinks that physicalism is true and that our feeling about Mary is an illusion that has to be explained. I find this the nicest part of the story. The person who built the room did not have to live in it.
+
+<Refs>
+
+1. F. Jackson. “Epiphenomenal Qualia.” *The Philosophical Quarterly* 32 (1982), 127–136. [doi:10.2307/2960077](https://doi.org/10.2307/2960077)
+2. F. Jackson. “What Mary Didn’t Know.” *The Journal of Philosophy* 83 (1986), 291–295. [doi:10.2307/2026143](https://doi.org/10.2307/2026143)
+3. D. Lewis. “What Experience Teaches.” 1988. Reprinted in *Papers in Metaphysics and Epistemology*, Cambridge University Press, 1999.
+4. D. Lewis. “Attitudes *De Dicto* and *De Se*.” *The Philosophical Review* 88 (1979), 513–543. The two gods are here. [doi:10.2307/2184843](https://doi.org/10.2307/2184843)
+5. B. Loar. “Phenomenal States.” *Philosophical Perspectives* 4 (1990), 81–108. [doi:10.2307/2214188](https://doi.org/10.2307/2214188)
+6. D. C. Dennett. *Consciousness Explained*. Little, Brown, 1991. D. J. Chalmers. *The Conscious Mind*. Oxford University Press, 1996.
+7. A. Stockman and L. T. Sharpe. “The spectral sensitivities of the middle- and long-wavelength-sensitive cones.” *Vision Research* 40 (2000), 1711–1737. [doi:10.1016/S0042-6989(00)00021-3](https://doi.org/10.1016/S0042-6989%2800%2900021-3)
+8. S. E. Palmer. “Color, consciousness, and the isomorphism constraint.” *Behavioral and Brain Sciences* 22 (1999), 923–943. [doi:10.1017/S0140525X99002216](https://doi.org/10.1017/S0140525X99002216)
+9. M. H. A. Newman. “Mr. Russell’s ‘Causal Theory of Perception’.” *Mind* 37 (1928), 137–148. [doi:10.1093/mind/XXXVII.146.137](https://doi.org/10.1093/mind/XXXVII.146.137)
+10. J. Stanley and T. Williamson. “Knowing How.” *The Journal of Philosophy* 98 (2001), 411–444.
+11. “Qualia: The Knowledge Argument.” [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/qualia-knowledge/). On Jackson’s change of mind: [Internet Encyclopedia of Philosophy](https://iep.utm.edu/know-arg/).
+
+</Refs>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { selectedWorks, site } from "@/lib/site";
+import { MailLink } from "@/components/MailLink";
 import { formatDate } from "@/lib/dates";
 import styles from "./page.module.css";
 
@@ -32,7 +33,7 @@ export default function HomePage() {
           <span className={styles.sep} aria-hidden>
             ·
           </span>
-          <a href={`mailto:${site.email}`}>Email</a>
+          <MailLink>Email</MailLink>
           <span className={styles.sep} aria-hidden>
             ·
           </span>

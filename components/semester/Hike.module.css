@@ -1,0 +1,334 @@
+.run {
+  height: calc(100vh - 3.8rem);
+  color: var(--hike-ink, #22302a);
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+}
+
+.run[data-mode="walk"] {
+  height: 2560vh;
+}
+
+.head {
+  position: sticky;
+  top: 6.2rem;
+  max-width: 34rem;
+}
+
+.head p {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.head h1 {
+  margin: 0.1em 0 0.2em;
+  font-size: clamp(2.1rem, 4.6vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.note {
+  font-style: italic;
+}
+
+.alert {
+  position: fixed;
+  left: 66%;
+  top: 21vh;
+  z-index: 2;
+  width: min(30rem, 88vw);
+  padding: 1.1rem 1.4rem 1.2rem;
+  background: #c3271b;
+  color: #fff;
+  text-align: center;
+  visibility: hidden;
+  box-shadow: 0 18px 60px rgba(60, 0, 0, 0.45);
+}
+
+.alert b {
+  display: block;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.3rem;
+}
+
+.choice button {
+  padding: 0.65rem 1.25rem;
+  border: 1.5px solid #1f2a26;
+  background: rgba(255, 253, 246, 0.78);
+  color: #1f2a26;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.choice button:first-child,
+.choice button:hover {
+  background: #1f2a26;
+  color: #fffdf6;
+}
+
+.choice button:first-child:hover {
+  background: #a5281c;
+  border-color: #a5281c;
+}
+
+.skip,
+.again button {
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.again {
+  margin: 1.6rem 0 0;
+}
+
+/* A real photograph of the campus */
+.photo {
+  position: fixed;
+  right: max(1.2rem, calc(50vw - 36rem));
+  top: 5.2rem;
+  z-index: 1;
+  width: 15.5rem;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.45rem;
+  background: #fffdf6;
+  color: #1f2a26;
+  box-shadow: 0 6px 22px rgba(20, 20, 20, 0.28);
+  rotate: 1.6deg;
+  animation: drop 0.5s ease-out;
+  transition: opacity 0.3s;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 9.6rem;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.photo a {
+  display: block;
+  color: rgba(31, 42, 38, 0.7);
+  font-size: 0.72rem;
+}
+
+.run[data-exam="true"] .photo,
+.run[data-inside="true"] .photo,
+.run[data-past] .photo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.run[data-inside="true"] .head {
+  visibility: hidden;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -1.2rem;
+  }
+}
+
+/* The calendar of the week, below the path */
+.plan {
+  position: sticky;
+  top: calc(100vh - 11.6rem);
+  display: grid;
+  grid-template-columns: 23rem minmax(0, 1fr);
+  gap: 1.6rem;
+  height: 10.4rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(255, 253, 246, 0.93);
+  color: #1f2a26;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.days li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 1px solid rgba(31, 42, 38, 0.2);
+  transition: background 0.25s;
+}
+
+.days span,
+.days i {
+  font-size: 0.72rem;
+  font-style: normal;
+  line-height: 1.15;
+}
+
+.days b {
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.days li[data-off] {
+  color: rgba(31, 42, 38, 0.5);
+}
+
+.days li[data-mark] {
+  border-color: #a5281c;
+  color: #a5281c;
+}
+
+.days li[data-today] {
+  background: #1f2a26;
+  border-color: #1f2a26;
+  color: #fffdf6;
+}
+
+.days li[data-today][data-mark] {
+  background: #a5281c;
+  border-color: #a5281c;
+}
+
+.problems {
+  columns: 2;
+  column-gap: 1.6rem;
+  overflow: auto;
+}
+
+.problems p {
+  margin: 0 0 0.45rem;
+  break-inside: avoid;
+  font-size: 0.86rem;
+  line-height: 1.28;
+}
+
+.problems b {
+  display: block;
+  font-weight: 600;
+}
+
+.problems span {
+  color: rgba(31, 42, 38, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.info {
+  max-width: 52rem;
+  padding-top: 4rem;
+}
+
+.info[data-mode="info"] {
+  padding-top: 1.4rem;
+}
+
+@media (max-width: 1000px) {
+  .alert {
+    left: 50%;
+    top: 34vh;
+  }
+}
+
+@media (max-width: 700px) {
+  .head {
+    top: 4.4rem;
+  }
+
+  .head p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    top: calc(100vh - 14.6rem);
+    height: 14rem;
+    margin: 0 -0.7rem;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .days li {
+    padding: 0.25rem 0;
+  }
+
+  .days b {
+    font-size: 1.2rem;
+  }
+
+  .days i,
+  .days span {
+    font-size: 0.6rem;
+  }
+
+  .problems {
+    columns: 1;
+  }
+
+  .problems p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .photo {
+    display: flex;
+    gap: 0.5rem;
+    align-items: end;
+    top: auto;
+    right: 0.7rem;
+    bottom: 15rem;
+    width: 12.5rem;
+    padding: 0.35rem;
+    rotate: none;
+  }
+
+  .photo img {
+    width: 5rem;
+    height: 3.9rem;
+    flex: none;
+  }
+
+  .photo figcaption {
+    margin: 0;
+    font-size: 0.68rem;
+  }
+
+  .photo a {
+    font-size: 0.6rem;
+  }
+}

@@ -1,0 +1,115 @@
+.run {
+  height: 330vh;
+}
+
+.view {
+  position: sticky;
+  top: 3.8rem;
+  height: calc(100vh - 3.8rem);
+  overflow: clip;
+  perspective: 1500px;
+}
+
+.sheet {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  font-size: clamp(13px, min(2.25vh, 4vw), 21px);
+  line-height: 1.42;
+  color: #26221c;
+  transform-style: preserve-3d;
+}
+
+.fold {
+  position: relative;
+  height: 21vh;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+}
+
+.fold > .fold {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  padding: 2.2vh 7%;
+  background: #f8f2e2;
+  backface-visibility: hidden;
+  box-shadow: 0 1px 0 rgba(90, 60, 30, 0.16);
+}
+
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #1a0d08;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: #e8dcc0;
+  transform: rotateX(180deg);
+  backface-visibility: hidden;
+}
+
+.front p {
+  margin: 0 0 0.45em;
+}
+
+.front a {
+  color: #8c3322;
+}
+
+.hello {
+  margin: 0;
+  font-size: 1.9em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.stamp {
+  float: right;
+  margin: 0 0 0 1em;
+  padding: 0.35em 0.6em;
+  border: 2px solid #8c3322;
+  color: #8c3322;
+  font-size: 0.85em;
+  line-height: 1.1;
+  transform: rotate(5deg);
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6vh;
+  margin: 0;
+  text-align: center;
+  color: var(--ink-muted);
+  transition: opacity 0.4s;
+}
+
+.hint span {
+  display: block;
+  animation: nod 1.6s ease-in-out infinite;
+}
+
+@keyframes nod {
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint span {
+    animation: none;
+  }
+}

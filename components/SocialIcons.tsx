@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { MailLink } from "./MailLink";
 import styles from "./SocialIcons.module.css";
 
 type Props = {
@@ -74,17 +75,22 @@ export function SocialIcons({ className, withSeparators = false }: Props) {
               ·
             </span>
           ) : null}
-          <a
-            href={item.href}
-            className={styles.iconLink}
-            aria-label={item.label}
-            title={item.label}
-            {...(item.external
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-          >
-            {item.icon}
-          </a>
+          {item.external ? (
+            <a
+              href={item.href}
+              className={styles.iconLink}
+              aria-label={item.label}
+              title={item.label}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.icon}
+            </a>
+          ) : (
+            <MailLink className={styles.iconLink} label={item.label}>
+              {item.icon}
+            </MailLink>
+          )}
         </span>
       ))}
     </span>
