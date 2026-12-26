@@ -1,0 +1,59 @@
+.slider {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 22rem;
+  margin: 1.2rem 0;
+  font-size: 1.05rem;
+}
+
+.slider span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider input {
+  width: 100%;
+  height: 1.6rem;
+  accent-color: var(--story-ink);
+  cursor: ew-resize;
+}
+
+.refs {
+  padding-left: 1.2em;
+  font-size: 1rem;
+}
+
+.refs li + li {
+  margin-top: 0.5em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 44rem;
+}
+
+.list li {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.list a,
+.list b {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.list p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-muted);
+}
+
+.head {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { selectedWorks, site } from "@/lib/site";
+import { Stairs } from "@/components/Stairs";
 import { MailLink } from "@/components/MailLink";
 import { formatDate } from "@/lib/dates";
 import styles from "./page.module.css";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main className={styles.main}>
+      <Stairs />
       <section className={`${styles.hero} fade-up`}>
         <h1 className={styles.name}>About me</h1>
         <p className={styles.lead}>{site.aboutLead}</p>

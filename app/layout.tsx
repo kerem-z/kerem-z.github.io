@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Count } from "@/components/Count";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/site";
@@ -82,6 +83,7 @@ export default function RootLayout({
         <SiteHeader />
         <div className="site-shell">{children}</div>
         <SiteFooter />
+        <Count />
       </body>
     </html>
   );

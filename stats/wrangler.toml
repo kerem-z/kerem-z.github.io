@@ -1,0 +1,23 @@
+name = "site-stats"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITES = "https://kerem-z.github.io"   # only pages of these origins are counted
+UTC_OFFSET_HOURS = "3"                # where a day begins; Türkiye has no summer time
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true               # so that every file gets the security headers
+
+[[d1_databases]]
+binding = "DB"
+database_name = "site-stats"
+database_id = "PASTE-THE-ID-HERE"     # printed by: npx wrangler d1 create site-stats
+
+[triggers]
+crons = ["17 1 * * *"]
+
+[observability]
+enabled = true

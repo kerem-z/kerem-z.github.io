@@ -1,0 +1,37 @@
+.figure { max-width: 44rem; margin: 2.2rem 0 2.4rem; }
+.view { padding: 1.2rem; background: var(--widget-bg); border: 1px solid var(--border); border-bottom: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.9rem 1.8rem; align-items: end; padding: 0.9rem 1.2rem 1.1rem; background: var(--widget-bg); border: 1px solid var(--border); }
+.figure figcaption { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.45; color: var(--ink-muted); }
+.range { flex: 1 1 11rem; font-size: 0.98rem; }
+.range span { display: flex; justify-content: space-between; gap: 1rem; }
+.range output { font-family: var(--font-mono); font-size: 0.85rem; }
+.range input { display: block; width: 100%; height: 1.7rem; accent-color: var(--accent); }
+.button { min-height: 2.6rem; padding: 0.4rem 1rem; border: 1px solid var(--border-strong); background: none; color: var(--ink); font: inherit; font-size: 0.98rem; cursor: pointer; }
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.bars { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.98rem; }
+.bars th:first-child { width: 27%; }
+.bars th:last-child { width: 21%; }
+.bars th { font-weight: 400; text-align: left; }
+.bars thead th { padding-bottom: 0.5rem; color: var(--ink-muted); }
+.bars tbody th, .bars td { padding: 0.55rem 0.6rem 0.55rem 0; border-top: 1px solid var(--border); }
+.bars td b { font: 400 0.85rem var(--font-mono); }
+.bar { position: relative; display: inline-block; width: calc(100% - 3.6rem); height: 0.95rem; margin-right: 0.5rem; vertical-align: -0.15rem; background: linear-gradient(90deg, transparent calc(50% - 0.5px), var(--border-strong) 0, var(--border-strong) calc(50% + 0.5px), transparent 0); }
+.bar i { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+.bar i[data-neg] { background: #b4502f; }
+.plot { display: block; width: 100%; height: auto; }
+.plot text { font-family: var(--font-serif); font-size: 15px; fill: var(--ink-muted); }
+.axis, .ghost, .line, .tangent, .dash { fill: none; stroke: var(--border-strong); stroke-width: 1.2; }
+.ghost { stroke: var(--border); stroke-width: 1.5; }
+.line { stroke: var(--accent); stroke-width: 2.8; }
+.tangent { stroke: #c0562f; stroke-width: 3.2; stroke-linecap: round; }
+.dash { stroke: #c0562f; stroke-dasharray: 5 5; }
+.dot { fill: var(--ink); }
+.read { display: flex; flex-wrap: wrap; gap: 0.4rem 2.2rem; margin: 0.6rem 0 0; }
+.read div { display: flex; gap: 0.6rem; align-items: baseline; }
+.read dt { color: var(--ink-muted); }
+.read dd { margin: 0; font-size: 1.2rem; }
+.read dd[data-warn] { color: #c0562f; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.trio canvas { display: block; width: 100%; image-rendering: pixelated; }
+.trio p { margin: 0.4rem 0 0; font-size: 0.95rem; color: var(--ink-muted); }
+@media (max-width: 34rem) { .view { padding: 0.8rem; } .bars { font-size: 0.86rem; } .bar { display: none; } .trio { gap: 0.5rem; } }
