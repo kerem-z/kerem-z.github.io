@@ -160,7 +160,7 @@ export const blogCards: BlogCard[] = [
     slug: "what-is-wrong-with-xai-today",
     title: "What is wrong with XAI today?",
     description:
-      "We have many ways to make an explanation, and few ways to find out that one is false. An essay with four small experiments that you can break yourself.",
+      "We have many ways to make an explanation, and few ways to find out that one is false. An essay with five small experiments that you can break yourself.",
     href: "/blog/what-is-wrong-with-xai-today/",
     image: "/thumbs/xai.webp",
     date: "2026-12-20",

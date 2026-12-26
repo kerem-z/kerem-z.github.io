@@ -50,8 +50,8 @@ export function walker() {
   };
   const known = new Map<string, number[][]>(), seeds = Object.entries(PARTS).map(([name, p]) => { const k = name.replace(/[LR]$/, ""); if (!known.has(k)) known.set(k, scatter(p)); return { name, p, at: known.get(k)! }; });
   const r = rand(5), ground = Array.from({ length: 210 }, () => [Math.sqrt(r()), r() * 6.2832, r()]);
-  /** s: how many stairs he has climbed. */
-  return (s: number, night: boolean) => {
+  /** s: how many stairs he has climbed. hang: 1 when both arms are up at a rope. pull: which hand is higher, from −1 to 1. */
+  return (s: number, night: boolean, hang = 0, pull = 0) => {
     // Two short steps for each stair. The foot on the ground stays where it is, and the other one goes from behind it to before it.
     const j = Math.floor(s * 2), f = s * 2 - j, spot = (n: number) => { const q = n / 2 + 0.25, a = smooth(q + 0.2, 0.05), b = smooth(q - 0.2, 0.05); return { at: mid(q), z: Math.floor(q + 0.5) * RISE, turn: norm([a[0] - b[0], a[1] - b[1], 0]) }; };
     const S = spot(j), B = spot(j - 1), F = spot(j + 1), go = ease(clamp((f - 0.08) / 0.84)), lift = Math.sin(Math.PI * clamp((f - 0.08) / 0.84));
@@ -68,7 +68,7 @@ export function walker() {
       const knee: P3 = [hip[0] + v[0] / 2 + out[0] * bend, hip[1] + v[1] / 2 + out[1] * bend, hip[2] + v[2] / 2 + out[2] * bend];
       bones["thigh" + k] = [hip, knee]; bones["shin" + k] = [knee, ankle]; bones["shoe" + k] = [[ankle[0] - t[0] * 0.012 * TALL, ankle[1] - t[1] * 0.012 * TALL, ankle[2] - 0.026 * TALL], [foot[0] + t[0] * 0.066 * TALL, foot[1] + t[1] * 0.066 * TALL, foot[2] + (0.018 + (i ? tip * 0.4 : 0)) * TALL]];
       // The arm goes with the other leg.
-      const ahead = ((q[0] - p[0]) * fw[0] + (q[1] - p[1]) * fw[1]) / 0.5, w = -ahead * 0.42 + 0.04, e = w + 0.32 + 0.22 * Math.max(0, -ahead), shoulder = to(0.002, side * 0.104, 0.772), elbow = add(shoulder, Math.sin(w) * 0.165, side * 0.026, -Math.cos(w) * 0.165), wrist = add(elbow, Math.sin(e) * 0.145, -side * 0.004, -Math.cos(e) * 0.145);
+      const ahead = ((q[0] - p[0]) * fw[0] + (q[1] - p[1]) * fw[1]) / 0.5, w0 = -ahead * 0.42 + 0.04, e0 = w0 + 0.32 + 0.22 * Math.max(0, -ahead), w = w0 + (2.55 + side * pull * 0.32 - w0) * hang, e = e0 + (3.3 - side * pull * 0.2 - e0) * hang, shoulder = to(0.002, side * 0.104, 0.772), elbow = add(shoulder, Math.sin(w) * 0.165, side * (0.026 - 0.075 * hang), -Math.cos(w) * 0.165), wrist = add(elbow, Math.sin(e) * 0.145, -side * (0.004 + 0.045 * hang), -Math.cos(e) * 0.145);
       bones["arm" + k] = [shoulder, elbow]; bones["cuff" + k] = [elbow, wrist]; bones["hand" + k] = [wrist, add(wrist, Math.sin(e + 0.15) * 0.036, 0, -Math.cos(e + 0.15) * 0.036)];
     });
     const K = U * Math.sqrt(1.5) * TALL; // an isometric picture shows a ball a little larger than a unit of the axes
@@ -89,6 +89,7 @@ export function walker() {
       }
     });
     const shadow: Dots = []; for (const [q, w, th] of ground) { const side = Math.sin(w) * q * 0.17, along = Math.cos(w) * q * 0.3, x = p[0] + fw[0] * along + left[0] * side + 0.05, y = p[1] + fw[1] * along + left[1] * side - 0.08; if (th < (1 - q) * 1.3 && !night) { const [sx, sy] = project(x, y, Math.floor(s + along + 0.5) * RISE); shadow.push(sx, sy, DOT); } }
-    return { dots: out, shadow, body: front.map((o) => [o.ax, o.ay, o.ax + o.bx, o.ay + o.by, (o.r0 + o.r1) * 1.06 + 1.6] as const) };
+    const hl = project(...bones.handL[1]), hr = project(...bones.handR[1]);
+    return { dots: out, shadow, hands: [(hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2] as const, feet: project(p[0], p[1], z), body: front.map((o) => [o.ax, o.ay, o.ax + o.bx, o.ay + o.by, (o.r0 + o.r1) * 1.06 + 1.6] as const) };
   };
 }

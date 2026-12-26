@@ -21,7 +21,11 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <SelfStory>
-      <Essay name="self-reference" />
+      <Essay
+        name="self-reference"
+        title="One lemma in many coats"
+        deck="Cantor, the liar, Gödel, Löb, and a program that prints itself are the same three lines. This page wears them one after the other, and ends with two players who trust nobody and cooperate anyway."
+      />
     </SelfStory>
   );
 }

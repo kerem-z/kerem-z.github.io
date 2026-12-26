@@ -21,7 +21,11 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ChineseRoomStory>
-      <Essay name="chinese-room" />
+      <Essay
+        name="chinese-room"
+        title="What the man in the room can prove"
+        deck="Searle’s room is a machine with a definition, so some of the shouting can be replaced by theorems. The rest cannot, and I try to mark the border."
+      />
     </ChineseRoomStory>
   );
 }

@@ -1,4 +1,6 @@
-Kurt in the story is Kurt Gödel. The evening at the desk, the lamp, and the picture on the wall are invented. The mathematics is not, and this page is about the mathematics. It starts with one lemma of three lines, and almost everything after it is this lemma again in other clothes. A first course in logic is enough to read it.
+In September 1930, on the last day of a meeting in Königsberg, a quiet man of twenty-four said one sentence in a discussion. It meant that the plan of the greatest mathematician of the time could not work. Almost nobody noticed. On the next day, in the same city, that mathematician gave a famous speech and ended it with “We must know. We will know.” It was recorded. You can still listen to him being wrong.<Side>John von Neumann noticed. He took Gödel aside after the session, and a few weeks later he had found the second theorem for himself. Gödel already had it. This must have been an unpleasant letter to open.</Side>
+
+People who meet this theorem usually meet it as a mystery about minds, or God, or the limits of reason. I think that this hides the best thing about it, which is how *little* is going on. There is one lemma, it has three lines, and nearly everything below is this lemma again in another coat. What changes is only what happens when the coat does not fit. A first course in logic is enough to read it. The evening at the desk, the lamp, and the picture on the wall are invented.
 
 ## 1. One lemma
 
@@ -14,11 +16,15 @@ $$
 
 So $f(a,a)$ is a fixed point of $t$. $\square$
 
+<Stamp name="lawvere">The same statement. The table takes its two arguments one after the other.</Stamp>
+
 The theorem is used in two directions. If some $t$ has no fixed point, then no table lists everything. This is how one proves that things do not exist.
 
 **Corollary 2 (Cantor).** *There is no surjection from a set $A$ onto its power set.*
 
 *Proof.* A subset of $A$ is a function $A\to\{0,1\}$. The function $t(b)=1-b$ has no fixed point. By Theorem 1 no table $A\times A\to\{0,1\}$ has all these functions as rows. $\square$
+
+<Stamp name="cantor">A subset is here a function to the two values true and false, as in the proof above.</Stamp>
 
 <Diagonal />
 
@@ -26,7 +32,7 @@ The theorem is used in two directions. If some $t$ has no fixed point, then no t
 
 Russell’s paradox is the same table. Let $f(a,x)=1$ if $x\in a$ and $0$ otherwise. Naive set theory says that every property is the property of being in some set, which means that this table lists everything. Then “not” would have a fixed point, and it has none. The $g$ of the proof is the set of all sets that are not in themselves.
 
-In the other direction, if we have a table that does list enough, we can *build* a fixed point for every $t$ we like. Sections 3 to 6 do this, first with sentences and then with programs.
+In the other direction, if we have a table that does list enough, we can *build* a fixed point for every $t$ we like. Sections 3 to 7 do this, first with sentences and then with programs.
 
 ## 2. The liar, and more than one sentence
 
@@ -57,6 +63,8 @@ One could now say that the circle is the problem. But even the circle is not nec
 **Theorem 4 (Yablo, 1993).** *For every $i\in\mathbb N$ let $S_i$ be the sentence “for all $k>i,$ $S_k$ is false”. There is no acceptable assignment for $S_0,S_1,S_2,\dots$*
 
 *Proof.* Suppose that there is one, and that some $S_i$ is true. Then $S_k$ is false for all $k>i$. In particular $S_{i+1}$ is false, and $S_k$ is false for all $k>i+1$. But the second part is exactly what $S_{i+1}$ says, so $S_{i+1}$ is true, a contradiction. So every $S_i$ is false. Then everything that $S_0$ says is the case, and $S_0$ is true, a contradiction again. $\square$
+
+<Stamp name="yablo">“Acceptable assignment” has become a list of propositions, each of which holds exactly when all later ones fail.</Stamp>
 
 Every sentence here speaks only about later ones, and nothing ever comes back. (Whether there is a hidden circle in the way we describe the whole list is still disputed.) If we stop the list at any finite place, the paradox disappears: the last sentence is true because it says nothing, and all the others are false.
 
@@ -162,19 +170,45 @@ $$
 
 By 3 we can drop $\Box\Box P$, and $T\vdash\Box P\to\Box A$. With the hypothesis, $T\vdash\Box P\to A$. This is the right side of the equivalence for $P$, so $T\vdash P$. By 1, $T\vdash\Box P$. So $T\vdash A$. $\square$
 
+<Stamp name="lob">This is the abstract version. The rules 1 to 3 and the sentence of Lemma 6 are assumptions here, bundled as a Theory. That a real theory of arithmetic satisfies them was not checked, and that is the long part.</Stamp>
+
 For Henkin’s sentence, $T\vdash\Box H\to H$ holds by construction, so $T\vdash H$. The sentence that says “I can be proved” is right.
 
 **Corollary 11 (Gödel’s second theorem).** *$T$ does not prove its own consistency $\neg\Box\bot$.*
 
 *Proof.* The sentence $\neg\Box\bot$ is $\Box\bot\to\bot$. If $T$ proved it, Theorem 10 with $A=\bot$ would give $T\vdash\bot$. $\square$
 
-There is something almost human in Theorem 10. A theory that says “if I can prove $A$, then $A$ is right” can say it only about the $A$ that it can prove anyway. It cannot trust itself in advance.
+There is something almost human in Theorem 10. A theory that says “if I can prove $A$, then $A$ is right” can say it only about the $A$ that it can prove anyway. It cannot trust itself in advance. A person who could say “everything that I am sure of is true” and mean it would be, by this theorem, sure of everything. We have all met him. He is often on television.
 
-## 6. A program that prints itself
+## 6. Two players who trust nobody
+
+So far the theorem looks like bad news. Here is a place where it does something kind.
+
+Two players each choose to cooperate or to defect. Whatever the other one does, defecting pays a little more, and if both do it, both lose. This is the prisoner’s dilemma, and the textbook answer is that reasonable people end up in the bad corner, holding a proof that they were right to go there.
+
+Now let the players be programs, and let each of them read the source of the other before it moves. One could cooperate with exact copies of oneself. This works, and it breaks when somebody changes a comment. Mihály Bárász, Patrick LaVictoire, and others found something better. Call it FairBot: *search for a proof that the other one cooperates with me. If you find one, cooperate. If not, defect.*
+
+What happens when FairBot meets FairBot? Each one waits for a proof about the other, who is waiting for a proof about the first. It looks like two polite people in front of a door, forever.
+
+**Theorem 12.** *Two FairBots cooperate.*
+
+*Proof.* Idealize the search: let $A$ and $B$ be the sentences “the first cooperates” and “the second cooperates”, with $T\vdash A\leftrightarrow\Box B$ and $T\vdash B\leftrightarrow\Box A$. (Lemma 6 for two sentences at once gives such a pair.) Let $C$ be $A\wedge B$. From $\Box C$ we get $\Box A$ and $\Box B$ by 1 and 2, so $T\vdash\Box C\to C$. By Theorem 10, $T\vdash C$. So the proofs exist, both find them, and both cooperate. $\square$
+
+<Stamp name="fairbot">The two players are sentences, as in the idealized proof. No program searches for anything here, and as before the rules for □ are assumed.</Stamp>
+
+Nobody assumed that the other one is nice. Nobody even assumed that the other one is *consistent*. The circle that destroyed the liar carries weight here: each cooperation is supported only by the other one, and it stands.
+
+<Bots />
+
+<Cap n={4}>PrudentBot also checks that the other one would defect against somebody who always defects, so it does not waste kindness on those who are kind to everybody. The table computes the truth of each sentence in a chain of worlds, where □P holds in world n if P holds in all earlier ones. After a few worlds nothing changes, and the last column is what happens.</Cap>
+
+I do not want to sell this as a theory of peace. The players read each other completely, they cannot lie, and they search through all proofs, which takes a while. But it is the only place I know where Gödel’s work makes two strangers behave better.
+
+## 7. A program that prints itself
 
 Programs are texts too, so the same construction works for them, and here nothing bad happens. Let $\varphi_e$ be the partial function that is computed by program number $e$. Write $\simeq$ for “both sides are undefined, or both are defined and equal”.
 
-**Theorem 12 (Kleene, 1938).** *For every total computable function $f$ there is a program $e$ with $\varphi_e\simeq\varphi_{f(e)}$.*
+**Theorem 13 (Kleene, 1938).** *For every total computable function $f$ there is a program $e$ with $\varphi_e\simeq\varphi_{f(e)}$.*
 
 *Proof.* Let $s$ be a total computable function such that program $s(x)$ does the following with input $y$: first run program $x$ on input $x$; if this stops with result $r$, run program $r$ on $y$. So $\varphi_{s(x)}(y)\simeq\varphi_{\varphi_x(x)}(y)$. The function $f\circ s$ is total and computable. Let $m$ be a program for it, and let $e=s(m)$. Then
 
@@ -182,28 +216,50 @@ $$
 \varphi_e(y)=\varphi_{s(m)}(y)\simeq\varphi_{\varphi_m(m)}(y)=\varphi_{f(s(m))}(y)=\varphi_{f(e)}(y).\qquad\square
 $$
 
-**Corollary 13.** *There is a program that ignores its input and prints its own number.*
+**Corollary 14.** *There is a program that ignores its input and prints its own number.*
 
-*Proof.* Let $f(e)$ be a program that prints $e$ and stops. Such an $f$ is computable. Take $e$ from Theorem 12. $\square$
+*Proof.* Let $f(e)$ be a program that prints $e$ and stops. Such an $f$ is computable. Take $e$ from Theorem 13. $\square$
 
 Such a program is called a quine, after the logician W. V. Quine. The proof even tells us how to write one. In Lemma 6 the sentence is $\theta$ applied to the number of $\theta$. Here it is a text with a hole, and the hole is filled with a quoted copy of the text.
 
 <Quine />
 
-<Cap n={4}>A quine in JavaScript. It really runs in your browser. The text is used twice, once as instructions and once as data.</Cap>
+<Cap n={5}>A quine in JavaScript. It really runs in your browser. The text is used twice, once as instructions and once as data.</Cap>
 
 The double use is the whole secret. Before anybody knew the structure of DNA, John von Neumann saw that a machine that builds copies of itself needs the same thing: a description that is read once to build the machine, and copied once to be passed on.
 
-## 7. What was not proved
+## 8. Almost everything is random, and you cannot prove it
+
+One could still think that Gödel’s sentence is a freak, a two-headed calf that one has to build on purpose. The next theorem removes this comfort. It starts from an old joke: *the smallest number that cannot be described in fewer than twelve words*. (Count them.)
+
+Fix a programming language. Let $K(x)$ be the length of the shortest program that prints the number $x$ and stops. A number with large $K$ has no pattern that is worth mentioning. Since there are only finitely many programs of length at most $c$, we have $K(x)>c$ for all $x$ with finitely many exceptions.
+
+**Theorem 15 (Chaitin, 1974).** *There is a number $c$ such that $T$ does not prove $K(\bar x)>\bar c$ for any $x$ at all.*
+
+*Proof.* For each $c$ let $P_c$ be the program that goes through all proofs of $T$, stops at the first one that proves a sentence of the form $K(\bar x)>\bar c$, and prints this $x$. The programs $P_c$ differ only in the number $c$, so the length of $P_c$ is at most $a+b\log c$ for constants $a$ and $b$. Choose $c$ larger than this. Suppose that $T$ proves such a sentence. Then $P_c$ finds one and prints its $x$, so in fact $K(x)\le c$. This is a fact about one finite computation, so $T$ proves it as well, and $T$ is not consistent. $\square$
+
+So nearly every number is complicated, and there is a fixed height above which $T$ cannot show this for a single one. Throw a coin ten thousand times and write down the result. It is almost certainly a true and unprovable mathematical fact, and you made it with your thumb.
+
+## 9. What was not proved
 
 These theorems are often asked to do more than they can. So here are the limits.
 
 * They do not say that some truths can never be proved. $T$ does not prove $G$, but $T$ together with $G$ as an axiom proves it in one line. That theory is consistent, and it has its own $G$. The theorems say that no *single* theory of this kind is enough.
 * They need all three assumptions. The set of all true sentences of arithmetic is a complete theory that contains $Q$, but no algorithm lists its axioms. Arithmetic with only addition is complete and decidable (Presburger, 1929), and it does not contain $Q$.
 * They do not show that we are better than machines. We know that $G$ is true only if we know that $T$ is consistent, and in the interesting cases this is the difficult part. What we can prove is “if $T$ is consistent, then $G$”, and $T$, if it satisfies the conditions of Section 5, can prove this too.
-* They do not show that self-reference is dangerous. In Section 6 it is a programming technique.
+* They do not show that self-reference is dangerous. In Section 6 it is a contract, and in Section 7 a programming technique.
 
 A picture inside a picture, two hands that draw each other, a man at a desk who writes about the sentence that he is writing: these are not proofs. But they do what the proofs do. They let something be used and mentioned at the same time. (This sentence, too.)
+
+## 10. The man
+
+It would be pleasant to end there. But the story showed him walking home with Einstein, and I should say how it goes on.
+
+He looked for holes in everything. Before his hearing for American citizenship he studied the Constitution and found, he told his friends, a way in which it would legally allow a dictatorship. Oskar Morgenstern told him not to worry about it and not to bring it up. On the day itself Morgenstern drove, and Einstein turned around in the car and asked whether he was really well prepared. This upset him tremendously, as it was meant to. Then the judge asked a friendly question about dictatorships. Gödel began to explain. The judge, who was a wise man, changed the subject. Nobody wrote down the exact argument, and I would feel better if somebody had.
+
+Einstein died in 1955. Gödel became more and more afraid that somebody would poison him, and he ate only what his wife Adele had tried first. Late in 1977 she was in the hospital for a long time, and he stopped eating. He died on 14 January 1978 and weighed about thirty kilograms. The death certificate names malnutrition, caused by “personality disturbance”.
+
+People like to connect this with the theorem, and I think that they should not. A man was ill, and the person who knew how to keep him alive was ill too. But there is one thing that I cannot read past. He had shown that no system of this kind can certify itself from the inside. It needs something outside of it that it has no proof for. He had such a thing for almost forty years. She was not a logician. She tasted the soup.
 
 The two faces in the story are pencil versions of old photographs, and a small program drew them. Kurt Gödel, about 1925, [photographer unknown](https://commons.wikimedia.org/wiki/File:Young_Kurt_G%C3%B6del_as_a_student_in_1925.jpg), public domain. Albert Einstein, about 1931, by [Doris Ulmann](https://commons.wikimedia.org/wiki/File:Einstein.jpg), public domain.
 
@@ -216,8 +272,11 @@ The two faces in the story are pencil versions of old photographs, and a small p
 5. K. Gödel. “Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I.” *Monatshefte für Mathematik und Physik* 38 (1931), 173–198. [doi:10.1007/BF01700692](https://doi.org/10.1007/BF01700692)
 6. B. Rosser. “Extensions of some theorems of Gödel and Church.” *Journal of Symbolic Logic* 1 (1936), 87–91. [doi:10.2307/2269028](https://doi.org/10.2307/2269028)
 7. M. H. Löb. “Solution of a problem of Leon Henkin.” *Journal of Symbolic Logic* 20 (1955), 115–118. [doi:10.2307/2266895](https://doi.org/10.2307/2266895)
-8. S. C. Kleene. “On notation for ordinal numbers.” *Journal of Symbolic Logic* 3 (1938), 150–155. [doi:10.2307/2267778](https://doi.org/10.2307/2267778)
-9. “Gödel’s Incompleteness Theorems” and “Self-Reference.” *Stanford Encyclopedia of Philosophy*. [goedel-incompleteness](https://plato.stanford.edu/entries/goedel-incompleteness/), [self-reference](https://plato.stanford.edu/entries/self-reference/)
-10. On the walks with Einstein: “Kurt Gödel and the Institute.” [Institute for Advanced Study](https://www.ias.edu/kurt-g%C3%B6del-and-institute)
+8. M. Bárász and others. “Robust Cooperation in the Prisoner’s Dilemma: Program Equilibrium via Provability Logic.” 2014. [arXiv:1401.5577](https://arxiv.org/abs/1401.5577)
+9. G. J. Chaitin. “Information-Theoretic Limitations of Formal Systems.” *Journal of the ACM* 21 (1974), 403–424. [doi:10.1145/321832.321839](https://doi.org/10.1145/321832.321839)
+10. S. C. Kleene. “On notation for ordinal numbers.” *Journal of Symbolic Logic* 3 (1938), 150–155. [doi:10.2307/2267778](https://doi.org/10.2307/2267778)
+11. “Gödel’s Incompleteness Theorems” and “Self-Reference.” *Stanford Encyclopedia of Philosophy*. [goedel-incompleteness](https://plato.stanford.edu/entries/goedel-incompleteness/), [self-reference](https://plato.stanford.edu/entries/self-reference/)
+12. J. W. Dawson. *Logical Dilemmas: The Life and Work of Kurt Gödel*. A K Peters, 1997. The hearing is told by [Morgenstern himself](https://mathshistory.st-andrews.ac.uk/Extras/Godel_naturalisation/). On his death see also the [MacTutor biography](https://mathshistory.st-andrews.ac.uk/Biographies/Godel/).
+13. On the walks with Einstein: “Kurt Gödel and the Institute.” [Institute for Advanced Study](https://www.ias.edu/kurt-g%C3%B6del-and-institute)
 
 </Refs>

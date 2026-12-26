@@ -1,6 +1,6 @@
-The room is from John Searle’s paper “Minds, Brains, and Programs” of 1980, and in his version he sits in it himself. Li, the tea, and the winter are invented. Searle used Chinese, a language that he could not read. On this page the shapes come from an invented script, so that nobody can read them, and that includes me.
+John Searle put himself into the room in 1980, in a paper that was printed together with twenty-seven replies, almost all of them hostile. He answered every one. People have been going in and out ever since, and the room is by now the best visited place in philosophy where nothing happens.<Side>Li, the tea, and the winter are invented. On this page the shapes come from an invented script, so that nobody can read them, and that includes me.</Side>
 
-People have argued about the room for more than forty years, often with words like “program”, “syntax”, and “just”. Some of these words have exact definitions. I want to see how far one can go with them, and where they stop.
+Most of the fight is carried by four words: “program”, “syntax”, “runs”, and “just”. The first three have definitions. The fourth is where people put the conclusion when they think that nobody is looking. So here is the plan. I take the definitions seriously, prove what can be proved about a man with a book, and watch at which point each side has to stop proving and start insisting. This happens to both of them, and not at the place that they advertise.
 
 ## 1. The rule book is a machine
 
@@ -32,13 +32,13 @@ The page is the only memory of the room. It is enough to say “hello” the fir
 
 For example, no room can always answer the question “how many slips did I send you before this one?” Send the same slip $0,1,\dots,n$ times. Two of these histories are the same for the room, so it gives the same answer to both, and one answer is wrong.
 
-Before we feel superior: the same proof works for any system with finitely many states. If a brain has finitely many states that make a difference, it works for us. So this cannot be where the room and the reader differ. In the other direction, rooms can do a lot.
+Before we feel superior: the same proof works for any system with finitely many states. If a brain has finitely many states that make a difference, there are two different lives after which you would answer everything in the same way. You will not notice which one you had. So this cannot be where the room and the reader differ. In the other direction, rooms can do a lot.
 
 **Proposition 2.** *Let $n\ge 1$, and let $f$ be any function that gives a reply to every history of length $1,\dots,n$. There is a room that replies as $f$ says for the first $n$ slips, and it needs at most $1+|\Sigma|+\dots+|\Sigma|^{n-1}$ pages.*
 
 *Proof.* Take one page for every history of length less than $n$, with the empty history as $q_0$. On page $w$ let $\lambda(w,a)=f(wa)$. Let $\delta(w,a)=wa$ if this is again a page, and $\delta(w,a)=q_0$ otherwise. $\square$
 
-So take the best Chinese speaker in the world, and let $f$ be what this person would answer. There is a room that answers in the same way for as long as you like. It does not think about anything. It looks up the whole conversation in a table. Ned Block used such a machine in 1981 to argue that intelligence cannot be only a matter of behavior.
+So take the best Chinese speaker in the world, and let $f$ be what this person would answer. There is a room that answers in the same way for as long as you like. It does not think about anything. It looks up the whole conversation in a table. Its warm words about your mother were written before you had one. Ned Block used such a machine in 1981 to argue that intelligence cannot be only a matter of behavior.
 
 How large is the table? Say that a slip has 20 characters from a list of 3,000. Then
 
@@ -118,6 +118,8 @@ There is one more word in (1) that needs care, and it is “runs”.
 
 *Proof.* The $s_i$ are different, so $f(s_i)=q_i$ defines a function. $\square$
 
+<Stamp name="putnam">The same statement. The map f is found with the axiom of choice, because Lean cannot look at a stone and say which time it is.</Stamp>
+
 A stone that slowly gets warm in the sun is in a different state at every moment. If “runs a program” means only that such a map exists, then the stone runs every program of this kind, and with (1) it understands Chinese. This is bad for (1), but it is also bad for the word. A useful definition has to ask for more: the map must say what *would* happen with other input, and it must respect how the states are made of parts. Chalmers works this out, and then the stone runs almost nothing. After this repair, “syntax” is no longer something that anybody can read into anything. It is a fact about causes inside the object. This helps the other side, because causes are what Searle asked for.
 
 ## 6. The dictionary
@@ -136,7 +138,49 @@ If every word has a definition that uses at least one word, and you know nothing
 
 This does not solve the problem of meaning. The theorem uses “know in some other way” as a black box, and everything that is hard is in the box. But it changes the question. It is not “can shapes ever get a meaning from other shapes?” They can, and most of our words did. It is “what are the first ones like?”
 
-## 7. How slow is the room?
+## 7. The storm in the computer
+
+Searle’s best sentence is not about Chinese. It says that nobody gets wet from the simulation of a storm. Why, then, should anybody understand from the simulation of an understanding?
+
+It is a good question, and it is not an argument yet, because it does not work for everything. A simulated storm is not a storm. But a simulated addition is an addition, a simulated chess game is a chess game, and a simulated proof, if every step is right, is a proof. So there are two kinds of things: those that are lost when we copy only the pattern, and those that *are* the pattern. We can say what the difference is.
+
+Say that two systems have the *same pattern* if their states, inputs, and outputs can be matched one to one so that the steps of one become the steps of the other, as in Theorem 4. This is more than the same behavior: the table and the clever book of Section 2 do not have the same pattern. Call a property *organizational* if two systems with the same pattern always both have it or both do not.
+
+**Proposition 7.** *If a property is organizational, then every faithful simulation of a thing that has it has it too. If it is not, then there are two systems with the same pattern of which only one has it.*
+
+*Proof.* Both halves are the definition. $\square$
+
+I admit that this is a small theorem. I state it because it shows how little is left to fight about, and that the little is everything. “Adds two numbers” is organizational. “Is wet” is not. *Which kind is “understands”?* Whoever says “of course the simulation understands” has put it with the additions. Whoever says “it is only a simulation” has put it with the rain. Neither side has done anything else, and for forty years both have acted as if the other one could not read.
+
+My own suspicion is that the word covers both kinds. When I say that a student understands induction, I would give up nothing if the student were made of beer cans, as long as the beer cans could prove the next theorem. When I say that a friend understands what I am going through, I mean something else, and I would like the beer cans to leave.
+
+## 8. The book has been written
+
+In 1980 the rule book was a joke with a serious face. Today it exists. It was not written by programmers who know Chinese. It was squeezed out of a large part of everything that people have typed, and nobody can read it, including the people who sell it. How does one squeeze?
+
+The simplest way is Claude Shannon’s. In 1948 he made English by chance: look at the last $k$ letters, find the places in a book where they occur, and take the letter that follows at one of them. The man in the room can do it, and here is a book for him. It is this page.
+
+<Parrot />
+
+<Cap n={3}>Shannon’s procedure on the text of this essay, with nothing else inside. With one letter it is noise, with four it has a voice, and with twelve it only remembers. There is no setting at which it knows what a room is.</Cap>
+
+This little machine is a room in our sense, up to the dice: one page for each piece of $k$ letters. So we know exactly where it ends.
+
+**Proposition 8.** *Let two histories end in the same $k$ letters. Then the machine continues them with the same probabilities, whatever came before.*
+
+*Proof.* The next letter depends on the last $k$ letters only, and then so do all later ones, by induction. $\square$
+
+A murder on page one and a wedding on page one lead to the same page ninety. If the large models were large versions of *this*, the discussion would be short. They are not. A model with fifty thousand words and a memory of a thousand words would need a table with $50000^{1000}$ rows, so whatever is in there, it is not the table (Section 2). It was forced to find something shorter than the text that produces the text. The question is what one has found when one has found that.
+
+There are two well known stories about it, and they were written to disagree.
+
+*The octopus.* Emily Bender and Alexander Koller imagine a very clever octopus that listens to the cable between two people on two islands. It learns the statistics so well that it can take the place of one of them. Then the other one is attacked by a bear and asks how to build a weapon from sticks. The octopus has never seen a stick. Form alone, they say, does not contain meaning, and our Theorem 4 is on their side.
+
+*The board.* Kenneth Li and others trained a network on nothing but lists of legal moves in the game Othello, written as symbols. Nobody told it that there is a board. Then they looked inside and found that the state of the board could be read off from its inner activity, and when they changed this inner board by hand, the next moves changed accordingly. So a machine that saw only form had built the thing that the form was about, because this was the shortest way to continue the form.
+
+Both are right, and Theorem 4 says how. The Othello network has the board *up to symmetry*. Exchange black and white everywhere, or turn the board, and no list of moves knows the difference. The form fixes the structure. It does not fix which side of the structure is the one with the bear. For a game this hardly matters, because a game *is* its structure. For a bear it matters a great deal. So the interesting question about the new rooms is not whether they “just” predict. It is which parts of our lives are Othello.
+
+## 9. How slow is the room?
 
 The story asks us to imagine a man who does what a computer does, and our feelings about him are made for people. So it is worth doing the arithmetic, with the assumptions stated.
 
@@ -144,14 +188,17 @@ The story asks us to imagine a man who does what a computer does, and our feelin
 
 Some critics say that this is the end of the argument: our intuition is asked about a case so far from every normal case that its answer is worth nothing. Others say that speed cannot matter, because a slow thought is still a thought. Both can be right. If speed does not matter, the slow room is not a counterexample to anything *because* it is slow, but we are still very bad at imagining it.
 
-## 8. What was shown
+## 10. What was shown
 
 * Behavior does not determine what is inside (Proposition 2 and Theorem 3). So the test in the corridor cannot settle the question.
 * Form alone does not determine meaning (Theorem 4). This is the true core of Searle’s third premise.
 * From this it does not follow that the room understands nothing. For that one needs (3), or a premise about what kind of causes make a mind. Searle has one: he thinks that brains have the right causes and that running a program does not give them. This may be so. But it is a claim about nature, and no story about a room can prove it.
 * It also does not follow that the room understands. Nobody has given a proof of $U(r)$ for any room, or a definition of $U$ that everybody accepts.
+* Learning from form alone gives more than Searle expected and less than the advertisements say: the structure, up to its symmetries (Section 8).
 
 I notice that I believe the man at once, and the room not at all, and that I have no theorem for either.
+
+And there is Li. In all these papers she stands in the corridor and is used as a test. She was not testing anything. She told somebody things that she does not tell other people, and somebody answered, all winter. Whatever the room is, that was real on her side of the door. We used to think of this as a very strange situation.
 
 The face of John in the story is a pencil version of a photograph of John Searle by [Matthew Breindel](https://commons.wikimedia.org/wiki/File:John_searle2_%28cropped%29.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). A small program drew it, and my version has the same licence.
 
@@ -165,6 +212,9 @@ The face of John in the story is a pencil version of a photograph of John Searle
 6. H. Putnam. *Representation and Reality*. MIT Press, 1988. The theorem about the stone is in the appendix, in a more careful form.
 7. D. J. Chalmers. “Does a rock implement every finite-state automaton?” *Synthese* 108 (1996), 309–333. [doi:10.1007/BF00413692](https://doi.org/10.1007/BF00413692)
 8. S. Harnad. “The Symbol Grounding Problem.” *Physica D* 42 (1990), 335–346. [arXiv:cs/9906002](https://arxiv.org/abs/cs/9906002)
-9. P. Vincent-Lamarre and others. “The Latent Structure of Dictionaries.” *Topics in Cognitive Science* 8 (2016), 625–659. [doi:10.1111/tops.12211](https://doi.org/10.1111/tops.12211)
+9. C. E. Shannon. “A Mathematical Theory of Communication.” *Bell System Technical Journal* 27 (1948), 379–423. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)
+10. E. M. Bender and A. Koller. “Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data.” *ACL* 2020, 5185–5198. [doi:10.18653/v1/2020.acl-main.463](https://doi.org/10.18653/v1/2020.acl-main.463)
+11. K. Li and others. “Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task.” 2022. [arXiv:2210.13382](https://arxiv.org/abs/2210.13382)
+12. P. Vincent-Lamarre and others. “The Latent Structure of Dictionaries.” *Topics in Cognitive Science* 8 (2016), 625–659. [doi:10.1111/tops.12211](https://doi.org/10.1111/tops.12211)
 
 </Refs>

@@ -1,5 +1,6 @@
 "use client";
 
+import { glasses, wheel } from "./extra";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cat, clamp, closeUp, dot, ease, film, line, mix, near, pen, person, rect, rnd, seg, veil, type G, type Look } from "./art";
 import { Story, Tell, type Step } from "./Story";
@@ -339,7 +340,8 @@ const STEPS: Step[] = [
   { body: <Tell>So Mary reads. She reads that there is a light with a wavelength of about 700 nanometers, and that people outside call it red. (She writes the word down. It is a short word. It looks like all the other words.)</Tell> },
   { body: <Tell note={<>The peaks are near 420, 530, and 560 nanometers. So the third kind is called “red”, but it likes yellow-green most.</>}>She reads about the eye. It has three kinds of cells for color, and each kind likes some light more than other light. (She can draw the curves from memory. She is proud of the third one. (The cat is not interested.))</Tell> },
   { body: <Tell>She reads about people. They stop their cars for red. They give it to each other in February. They say that it is warm. (It is not warm. She looked it up.)</Tell> },
-  { body: <Tell>And one evening there is nothing left to read. Mary knows every fact about red: the light, the eye, the brain, the cars. (Every single one. You have to give me this part. (I know. It is a big part.))</Tell> },
+  { scene: wheel, body: <Tell note={<>If the space of colors has a symmetry, then no list of relations can say which color is which. The real one is probably uneven enough. You can try it under the story.</>}>One night she has a bad thought. Her notes say how the colors stand to each other: nearer, farther, opposite. What if one turned the whole circle? Every line in the notebook would still be true. (She measures again, and finds that the circle is a little uneven. (She sleeps better. She should not.))</Tell> },
+  { body: <Tell>And one evening there is nothing left to read. Mary knows every fact about red: the light, the eye, the brain, the cars. (Every single one. You have to give me this part. (I know. It is a big part. Most of the argument is hiding in it.))</Tell> },
   { kind: "quote", body: <p>If it can be written down, Mary knows it.</p> },
   { body: <Tell>Then the door makes a small sound. Mary stands up. The cat stands up. She puts her hand on the handle and thinks: I already know what is out there. (And she could write you the whole list.)</Tell> },
   { kind: "blank" },
@@ -347,6 +349,7 @@ const STEPS: Step[] = [
   { panel: true, body: <Tell>That is all she says. (The cat says nothing. Cats do not see red very well, so for the cat this is a normal Tuesday.)</Tell> },
   { panel: true, body: <Question /> },
   { panel: true, body: <Tell note={<>He came to think that the physical story is the whole story, and that the feeling of learning something new misleads us.</>}>Many years later, Frank changed his mind about his own story. (Really. He still found it beautiful. He just thought that it had to be wrong somewhere. (He did not ask Mary.))</Tell> },
+  { scene: glasses, body: <Tell note={<>Knut Nordby, “Vision in a complete achromat: a personal account”, 1990. The sentence is his, and I shortened it. The whole one is under the story.</>}>And there was a real one. Knut studied the eye, and he knew the physics of colors as well as anybody. He never saw one. He was born that way, and daylight hurt him. He wrote that nothing of all this could help him to understand what colors are. (He was not an argument. (He was a man with very dark glasses, and people kept asking him what red is.))</Tell> },
   { panel: true, body: <Tell>Mary did not go back to her books that day. But she left the door open. (For the cat.)</Tell> },
 ];
 

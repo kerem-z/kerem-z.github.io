@@ -1,5 +1,6 @@
 "use client";
 
+import { doors, soup } from "./extra";
 import { useCallback, useRef, useState } from "react";
 import { clamp, closeUp, dot, ease, film, hand, line, mix, near, pen, person, rect, rnd, seg, tube, veil, type G, type Look } from "./art";
 import { Story, Tell, type Step } from "./Story";
@@ -369,16 +370,20 @@ export function SelfStory({ children }: { children: React.ReactNode }) {
     { body: <Tell note={<>He is Kurt Gödel. In 1930 he was 24 years old, and he had just found something big.</>}>Vienna, 1930. This is Kurt. He sits at his desk at night, and he writes sentences. (Some people go dancing. (He did that too, but it is not in this story.))</Tell> },
     { body: <Tell>Most sentences look out of the window. They talk about the rain, the tram, or the price of bread. They are quiet, and they give no trouble. (We like them.)</Tell> },
     { body: <Tell>Then he writes one that looks at itself. You can count the words. (I counted them twice. (You did it too, just now.))</Tell> },
-    { body: <Tell>It is true, and it needed no window. Kurt likes that. So he tries another one, and this one is shorter. (Shorter is not always easier.)</Tell> },
+    { body: <Tell>It is true, and it needed no window. Kurt likes that. So he tries another one, and this one is shorter. (Shorter is not always easier. (Ask anybody who was left by telegram.))</Tell> },
     { body: <Question onPick={onPick} /> },
     { kind: "quote", body: <Tell>True sends you to false. False sends you back. (Poor lamp.)</Tell> },
     { body: <Tell>Maybe a sentence should not talk about itself. So he takes two sheets, and each one talks only about the other. (Very polite.) It does not help. (Try it. I will wait.)</Tell> },
     { body: <Tell note={<>In the real proof, the sentence is about numbers, and it is built with great care. “Proved” means: proved inside one fixed system of arithmetic.</>}>Then he has the good idea. He changes one word. Not “is false”. He writes “cannot be proved”. (One word. (All right, three words. Kurt was more careful than me.))</Tell> },
     { body: <Tell>Read it slowly. If you can prove it, then you proved something wrong, and a good system never does that. So you cannot prove it. But this is exactly what it says! (So it is true. (And in that system, nobody will ever prove it.))</Tell> },
+    { hold: true, body: <Tell>Look at what happened. The liar was a sentence with no value. One word later we have a sentence with a value and no proof. The contradiction has not gone away. It has moved, and now it stands between what is true and what we can show. (It has stood there since 1930. (People walk around it.))</Tell> },
+    { hold: true, body: <Tell note={<>This is his second theorem. It holds for consistent systems that contain enough arithmetic. A stronger system can prove it, and then the same question comes back for the stronger one.</>}>And there is a small addition at the end of the paper. No such system can prove that it is itself free of contradictions. If it ever tells you so, it is lying, and it can then prove that it is not. (Be careful with people who tell you that they are very honest.)</Tell> },
+    { scene: doors, body: <Tell note={<>This follows from Löb’s theorem of 1955. The players are programs that read each other and look for proofs. The argument is under the story, and you can let them play.</>}>It is not all bad. Take two players who trust nobody. Each one says: I will be kind if I can prove that you will be kind. It looks as if they must wait forever. They do not. There is a theorem that says that both proofs exist, and they shake hands. (Nobody went first. (I know marriages like this.))</Tell> },
     { body: <Tell note={<>M. C. Escher, <i>Drawing Hands</i>, 1948. The hands here are mine, and they are worse.</>}>Later, an artist in the Netherlands made a picture of this feeling. One hand draws another hand, and that hand draws the first one. (Which one was first? (Please do not ask the hands. They are busy.))</Tell> },
     { body: <Tell>On Kurt’s wall there is a picture. In the picture, a man sits at a desk. (Go closer.) On his wall there is a picture, too. (You can stop at any time. (He cannot.))</Tell> },
     { kind: "blank" },
     { body: <Tell note={<>This is Albert Einstein. The remark is reported by their friend Oskar Morgenstern; the exact words are different in different books.</>}>Twenty years later, Kurt lives in America, and he walks home with a friend. The friend is called Albert. He says that he only goes to the office to walk home with Kurt. (This part is true. (At least, somebody wrote it down.))</Tell> },
+    { scene: soup, body: <Tell note={<>His wife was Adele Gödel. She was in the hospital for a long time in 1977. He died on 14 January 1978.</>}>Then Albert dies, and Kurt gets old, and he is afraid that his food is poisoned. He eats only what Adele has tasted first. It is not a proof, but it is enough, for almost forty years. One winter she is in the hospital. (He had shown that a system cannot vouch for itself. It needs somebody from outside.)</Tell> },
     { body: <Tell>This is the last sentence of the story. (No, this one is.)</Tell> },
   ];
   return (

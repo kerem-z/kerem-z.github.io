@@ -172,11 +172,17 @@
   min-height: 9em;
 }
 
+/* The empty place in which the drawing goes away */
+.outro {
+  height: 62vh;
+  pointer-events: none;
+}
+
 .notes {
   position: relative;
   max-width: var(--prose);
   margin: 0;
-  padding: 6rem 0 0;
+  padding: 0;
 }
 
 .notes h2 {

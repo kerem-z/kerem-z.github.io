@@ -115,3 +115,25 @@
     line-height: 1.45;
   }
 }
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1.2rem 0 0;
+}
+
+.head[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.lead {
+  max-width: 40rem;
+  margin: 0 0 1.2rem;
+  color: var(--ink-muted);
+}
+
+.list .needs {
+  font-size: 0.95rem;
+  font-style: italic;
+}

@@ -1,0 +1,171 @@
+In 1974 Thomas Nagel published sixteen pages that people have been answering ever since. The question in the title is so good that most readers stop there. They try to be a bat for a moment, they fail, and they feel that something deep has happened. Nagel says in advance that this is the wrong exercise. If I imagine that I hang from the ceiling and eat insects, I learn what it would be like *for me* to behave like a bat. The question was what it is like *for the bat*.<Side>The old man in the story does the wrong exercise on purpose. Somebody has to, and he has no plans for the evening.</Side>
+
+So I want to do something less comfortable. I take the best case for the other side, which is that we already know a great deal about this animal, and I follow it until it stops. The physics of the echo is beautiful and I will prove some of it. Then I try to say exactly what is missing, and I find that the first two ways of saying it are wrong.
+
+## 1. What the paper claims
+
+Here is the argument with its parts on the table.
+
+1. An organism has conscious experience if and only if there is something that it is like to *be* that organism, something it is like *for* the organism.
+2. This is tied to a point of view. To understand it, one has to be able to take up that point of view, or one that is near enough.
+3. An objective account of a thing gets better when it depends *less* on any point of view. Lightning is not the flash. It is a discharge, and a Martian without eyes could understand it.
+4. So with experience, the usual road to objectivity leads away from the thing that we wanted to explain.
+
+The conclusion is weaker than its fame. Nagel does not say that physicalism is false. He says that we do not understand *how it could be true*, and he compares us with a person before Socrates who is told that matter is energy. The sentence may be right. The person has no idea what would make it right.
+
+This is a claim about us, and it has a cruel consequence that is easy to miss. There may be facts that no human being can ever state or understand. If bats exist and have an inside, then we are already surrounded by such facts, on every summer evening, over the garden.
+
+<Refuse />
+
+<Cap n={1}>Four sentences that look innocent. Together they are too many. Most of the literature after 1974 is a choice of one of them, with a book attached.</Cap>
+
+## 2. The best case for the engineers
+
+Now the other side. Suppose somebody says: you philosophers talk about an unreachable inner world, and meanwhile we have measured it. This deserves an answer in detail, so here are the details.
+
+The bat sends out a sound $s(t)$. An object at distance $R$ sends it back after the time
+
+$$
+\tau=\frac{2R}{c},\qquad c\approx 343\ \mathrm{m/s}.
+$$
+
+One millimeter is about six millionths of a second. The echo is weak, and it comes back into a world full of noise. What is the best thing that any receiver can do with it?
+
+Write the received signal as a vector $x=s+n$ in $\mathbb R^N$, where $s\neq 0$ is the known shape of the call and the components of $n$ are independent with mean $0$ and variance $\sigma^2$. A linear receiver chooses a vector $h$ and computes $\langle h,x\rangle$. Its signal-to-noise ratio is $\langle h,s\rangle^2$ divided by the variance of $\langle h,n\rangle$.
+
+**Theorem 1 (the matched filter).** *For every $h\neq0$,*
+
+$$
+\frac{\langle h,s\rangle^2}{\operatorname{Var}\langle h,n\rangle}\;\le\;\frac{\|s\|^2}{\sigma^2},
+$$
+
+*with equality exactly when $h$ is a multiple of $s$.*
+
+*Proof.* The variance is $\sum h_i^2\sigma^2=\sigma^2\|h\|^2$. By Cauchy and Schwarz, $\langle h,s\rangle^2\le\|h\|^2\|s\|^2$, with equality exactly when $h$ and $s$ are proportional. Divide. $\square$
+
+The best way to listen for your own voice is to compare everything with your own voice. The theorem also says something less obvious. The shape of the call does not matter at all for *hearing that there is an echo*. Only its energy does. So why do so many bats go to the trouble of a call that falls through an octave in two thousandths of a second?
+
+Because there is a second question. Not “is something there”, but “is it here, or a little behind here”.
+
+**Proposition 2.** *Let $s_\tau$ be the call delayed by $\tau$, let $E=\|s\|^2$, and let $A(\tau)=\langle s,s_\tau\rangle$ be the autocorrelation. Then*
+
+$$
+\|s-s_\tau\|^2=2\bigl(E-A(\tau)\bigr).
+$$
+
+*Proof.* Expand the square, and use that a delay does not change the energy. $\square$
+
+Two distances can be told apart only as far as the two echoes are different vectors, and the difference is exactly how much the autocorrelation has fallen. A long pure tone resembles its own copy, shifted by one period, almost perfectly. A sweep resembles nothing but itself. After the filter, a sweep with bandwidth $B$ gives a peak with a width of about $1/B$ in time, and therefore
+
+$$
+\Delta R\approx\frac{c}{2B}
+$$
+
+in space. The call can be long, to carry energy, and the picture can still be sharp. Radar engineers found this in the middle of the last century and called it pulse compression. They were some fifty million years late.
+
+<Chirp />
+
+<Cap n={2}>The filter of Theorem 1, applied to a call of two milliseconds and two echoes. The curve is computed, not drawn. Start with a narrow band, where two moths are one moth, and open it slowly.</Cap>
+
+Does the bat do this? It behaves as if it did something close. In experiments by James Simmons, big brown bats noticed when an echo jumped back and forth by far less than a millionth of a second. How they can do it, and whether the smallest of these numbers are right, is an old fight among people who like bats. I stay out of it. For us the important thing is that the question *has the form of a question that can be settled*.
+
+## 3. A moth on a circle
+
+Distance is not direction. The bat has two ears, so let us count what two ears can know.
+
+**Proposition 3.** *Let the call start at the origin, and let the ears be the points $e$ and $-e$ with $e\neq0$. Let $p$ be a point that is not on the line through the ears. The set of all points with the same two echo times as $p$ is the circle that $p$ describes when space is turned around this line.*
+
+*Proof.* The echo times determine $|q|+|q-e|$ and $|q|+|q+e|$ for a point $q$. Write $r=|q|$, $u=\langle q,e\rangle$, and $a=|e|$. From $|q\mp e|^2=r^2\mp2u+a^2$ and $|q\mp e|=T_\mp-r$ we get
+
+$$
+T_-^2-2T_-r=a^2-2u,\qquad T_+^2-2T_+r=a^2+2u.
+$$
+
+These are two linear equations for $r$ and $u$. Adding them gives $r=\dfrac{T_-^2+T_+^2-2a^2}{2(T_-+T_+)}$, and then $u$ follows. So $q$ has the same distance from the origin as $p$ and the same component along $e$, which is the circle. In the other direction, turning around the line changes neither $r$ nor $u$. $\square$
+
+<Ears />
+
+<Cap n={3}>Everything on the circle sounds the same to two perfect microphones. A moth above and a moth below are one moth.</Cap>
+
+The symmetry is broken by flesh. The folds of the outer ear cancel some frequencies, and which ones they cancel depends on the height of the source. Lawrence and Simmons fixed one small part of the ear in the wrong position, and the vertical judgments of the bats got much worse. (Nobody asked what this was like for the bats. It would have been a good moment.)
+
+Keep this pattern in mind, because it comes back. *A symmetry in the information is a question that cannot be asked.* When a bat meets such a symmetry, evolution grows an ear. When we meet one, we write a paper.
+
+## 4. The first wrong way to say it
+
+By now we know the filter, the resolution, the blind circle, and what an ear is for. We could go on: the neurons that answer only to one delay, the horseshoe bat that lowers its voice while it flies so that the echo comes back at the pitch it hears best, the last tenth of a second in which the calls become a buzz. Suppose that this is complete. Is anything missing?
+
+The usual answer is: yes, the *point of view*. I would like to show that this answer, taken literally, does not work.
+
+Let $V$ be the set of all possible viewpoints, and let a group $G$ of changes of viewpoint act on it: move, turn, wait, become someone else. A description is a function on $V$. Call it *objective* if it does not change when the viewpoint does, so $f(gv)=f(v)$ for all $g\in G$.
+
+**Proposition 4.** *If every viewpoint can be reached from every other one, then the only objective functions on $V$ are the constant ones.*
+
+*Proof.* Fix $v_0$. Every $v$ is $gv_0$ for some $g$, so $f(v)=f(v_0)$. $\square$
+
+<Stamp name="viewpoint">Lean did not ask for a group. That every viewpoint can be reached is enough. It has no opinion about bats.</Stamp>
+
+So a complete objective description cannot say *which viewpoint is mine*. It has no word for “here”. This is a real gap, and there is nothing mysterious in it. A map of the city, however good, does not contain the red dot. Nobody concludes that the city has a second, ghostly half. (In [the essay on Mary](/blog/what-mary-had-not-seen/) there are two gods with the same trouble.)
+
+But Nagel did not ask *which bat am I*. He asked what it is like to be one, and this is not about the place of a viewpoint. It is about its *kind*. The paper says so in one careful line: the point of view in question is a type, not the private property of one individual. And a kind of viewpoint is exactly something that a function on $V$ may have. “This one has two ears and hears a circle” is true from everywhere.
+
+So the literal version of the argument trades on two senses of “point of view”. In the sense in which objectivity leaves it behind, it is a red dot. In the sense in which experience has it, nothing has shown yet that objectivity must leave it behind.
+
+## 5. The second wrong way
+
+Then say it differently. We know the *structure* of the bat’s experience, which differences it hears and how large they are, but not the *content*, what the differences are differences of.
+
+Better. But look at what we do with other people. I cannot get into your head either. What makes me confident that lemons taste to you roughly as they do to me is that you are built like me and that you make the same distinctions. This is structure and similarity, and nothing else has ever been available. If it is enough for you, it has to count for something with the bat. And if it is not enough for the bat, I would not feel too safe about my neighbors.<Side>Philosophers call this the problem of other minds. Neighbors call it Sunday.</Side>
+
+Kathleen Akins pushed this line further than anybody. She read what was known about the bat’s brain and asked what the signals are *for*. Many of them do not look like a picture of the world with an owner in front of it. They look like answers to narrow questions that matter in the next fifty milliseconds. Perhaps, then, there is no rich inner film whose content we fail to guess. Perhaps the film was our idea. We asked what the echo looks like, and in the question we had already put a small person with a screen into the bat.
+
+I think that this is the most important objection to the paper, and that it does not refute it. It changes who is embarrassed. We believed that we knew *that* there was a film and only not *what* was on it. Now it seems that our word “experience” brings a cinema with it, and that we never checked if the building exists in other animals. (Or here. (There is a literature.))
+
+There is a nice test case in the other direction. In 1969 Paul Bach-y-Rita and others connected a camera to a grid of small points that pressed on the backs of blind people. After some training, their subjects reported things *out there*, in front of them, and not touches on the back. If that is right, then what an experience is like depends less on the cable and more on what one can *do* with the signal. And then a person who has clicked with the tongue since childhood and rides a bicycle through traffic is not a bad person to ask about bats.
+
+## 6. What is left
+
+So what is missing after all this? I believe it is the following, and it is smaller and harder than the slogan.
+
+Take the best theory that you can imagine. It says: *creatures with organization $X$ have an experience of kind $Y$.* We know what would support it for us, because there each of us has the red dot: I can check in one case what $Y$ is, and people who report can be compared with one another. For the bat, we can check $X$. We can check everything that $Y$ is supposed to *do*. What we do not have is a reason why $X$ goes with $Y$ rather than with $Y'$, or with nothing, that we could understand *without already having looked from the inside once*.
+
+With lightning we have such a reason. If somebody understands discharges, light, and eyes, there is no further question why this discharge looks like a flash to creatures with eyes, unless one asks about the word “looks”. All of the difficulty has run into this one word. This is not an accident of bats. It was our method. For four hundred years we have cleaned up the description of nature by moving the colors, tastes, and warmth out of things and into the observer. The method was a great success. And then the observer turned up in biology, as a thing.
+
+Nagel’s own proposal is on the last page. He would like an *objective phenomenology*, a way to describe the shape of experience so that even a creature that does not have it could understand something of it. It is usually read as a polite way to end. I think it is the part that aged best. Sections 2 and 3 are a piece of it. They do not tell you what the echo is like. They tell you that whatever it is like, moths on a circle around the ears are alike in it as far as timing goes, that a narrow call makes the world thick, and that a wide one makes it thin.
+
+## 7. The same question, with worse company
+
+There is now a creature that has read this paper. It has read all the answers too, and it can write “there is something that it is like to be me” in eleven languages.
+
+It is tempting to run the argument again, and it is instructive to see where it breaks. With the bat we had the relatives, the brain, and the hunger, and no reports. With the language model we have nothing but reports, from a machine that was made to continue human reports. The bat is a witness who does not speak. The model is a witness who was coached by everybody.
+
+This says nothing about whether there is somebody. It says that the evidence which we use for each other, *it says so, and it is built like me*, comes apart for the first time into two pieces, and that each piece was always weaker than we thought. One group of researchers has answered by collecting indicators from theories of consciousness and checking machines against the list. It is honest work, and it has the weakness of Section 6: the list was written by looking from the inside once.
+
+I would rather have the bat’s problem. Nobody has an interest in telling me that the bat is conscious, or that it is not, and nobody sells it by the month.
+
+## 8. What I think was shown
+
+* The physics of the echo is not a consolation prize. It fixes which experiences the bat *cannot* have, and that is knowledge about its experience.
+* “Objectivity leaves out the point of view” is true of places and not proved of kinds (Proposition 4 and what follows it).
+* “We know the structure and not the content” assumes that there is a content of the kind that we would look for. Akins is right that this was never checked.
+* What stays open is a *reason*: why this organization goes with this experience, stated so that one could understand it without having had one. I know no argument that such a reason is impossible, and I know nobody who has one.
+
+At night the bat still flies around the old man’s lamp, and it does not touch the lamp, the cup, or his nose. It knows where he is to within a few millimeters. It has no idea that he is sad. In this respect, at least, the two of them are even.
+
+The old man, his visitor, and the thoughts of the bat are invented. The portrait shows Thomas Nagel in 1978. It is a pencil version of a [photograph uploaded by Nagelt](https://commons.wikimedia.org/wiki/File:Thomas_Nagel_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and my version has the same licence.
+
+<Refs>
+
+1. T. Nagel. “What Is It Like to Be a Bat?” *The Philosophical Review* 83 (1974), 435–450. [doi:10.2307/2183914](https://doi.org/10.2307/2183914)
+2. K. Akins. “What Is It Like to Be Boring and Myopic?” In B. Dahlbom (ed.), *Dennett and His Critics*, Blackwell, 1993, 124–160.
+3. L. Nemirow. “So This Is What It’s Like: A Defense of the Ability Hypothesis.” In *Phenomenal Concepts and Phenomenal Knowledge*, Oxford University Press, 2007, 32–51. [doi:10.1093/acprof:oso/9780195171655.003.0002](https://doi.org/10.1093/acprof:oso/9780195171655.003.0002)
+4. D. R. Griffin, F. A. Webster, and C. R. Michael. “The echolocation of flying insects by bats.” *Animal Behaviour* 8 (1960), 141–154. [doi:10.1016/0003-3472(60)90022-1](https://doi.org/10.1016/0003-3472%2860%2990022-1)
+5. J. A. Simmons. “Perception of echo phase information in bat sonar.” *Science* 204 (1979), 1336–1338. [doi:10.1126/science.451543](https://doi.org/10.1126/science.451543)
+6. J. A. Simmons and others. “Discrimination of jittered sonar echoes by the echolocating bat, *Eptesicus fuscus*.” *Journal of Comparative Physiology A* 167 (1990). [doi:10.1007/BF00192654](https://doi.org/10.1007/BF00192654)
+7. B. D. Lawrence and J. A. Simmons. “Echolocation in bats: the external ear and perception of the vertical positions of targets.” *Science* 218 (1982), 481–483. [doi:10.1126/science.7123247](https://doi.org/10.1126/science.7123247)
+8. P. Bach-y-Rita and others. “Vision substitution by tactile image projection.” *Nature* 221 (1969), 963–964. [doi:10.1038/221963a0](https://doi.org/10.1038/221963a0)
+9. L. Thaler, S. R. Arnott, and M. A. Goodale. “Neural correlates of natural human echolocation in early and late blind echolocation experts.” *PLoS ONE* 6 (2011), e20162. [doi:10.1371/journal.pone.0020162](https://doi.org/10.1371/journal.pone.0020162)
+10. A. J. Corcoran, J. R. Barber, and W. E. Conner. “Tiger moth jams bat sonar.” *Science* 325 (2009), 325–327. [doi:10.1126/science.1174096](https://doi.org/10.1126/science.1174096)
+11. P. Butlin, R. Long, and others. “Consciousness in Artificial Intelligence: Insights from the Science of Consciousness.” 2023. [arXiv:2308.08708](https://arxiv.org/abs/2308.08708)
+
+</Refs>

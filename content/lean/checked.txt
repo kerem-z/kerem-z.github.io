@@ -1,0 +1,15 @@
+sha256 c8c1b8fde6665714d6591827092aaa89e260a3b5212ea7f9d40b4b597d36259a
+lean 4.34.1
+'lawvere' does not depend on any axioms
+'cantor' does not depend on any axioms
+'yablo' does not depend on any axioms
+'lob' does not depend on any axioms
+'fairbot' does not depend on any axioms
+'frege' does not depend on any axioms
+'selfapp' depends on axioms: [propext, Quot.sound]
+'interpreter' depends on axioms: [propext, Quot.sound]
+'viewpoint' does not depend on any axioms
+'putnam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'newman' depends on axioms: [propext]
+'sumaxiom' does not depend on any axioms
+'represents' depends on axioms: [propext, Classical.choice, Quot.sound]

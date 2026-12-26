@@ -210,3 +210,381 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- the first page after a story ---------- */
+.opening {
+  margin-bottom: 3.4rem;
+}
+
+.opening svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-bottom: 3.2rem;
+}
+
+.opening path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+@supports (animation-timeline: view()) {
+  .opening path {
+    stroke-dasharray: 1;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.page .kicker {
+  margin: 0 0 0.6rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.page .opening h2 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.deck {
+  font-size: 1.32rem;
+  line-height: 1.45;
+}
+
+.opening nav {
+  margin-top: 2.2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.page .opening ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  columns: 2;
+  column-gap: 2.4rem;
+  font-size: 1rem;
+}
+
+.opening li {
+  break-inside: avoid;
+}
+
+.page .opening a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page .opening a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.page .time {
+  margin: 1.1rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.page h2 {
+  scroll-margin-top: 5.5rem;
+}
+
+.page figure {
+  clear: both;
+}
+
+/* ---------- remarks in the margin ---------- */
+.side {
+  float: right;
+  clear: right;
+  width: 14.5rem;
+  margin: 0.2rem -18rem 1.2rem 0;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 1180px) {
+  .side {
+    float: none;
+    display: block;
+    width: auto;
+    margin: 0.9rem 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--border-strong);
+  }
+}
+
+/* ---------- controls ---------- */
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.8rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.sliders label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 1rem;
+}
+
+.sliders b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.sliders input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.8rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.page .claims {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.claims li {
+  transition: opacity 0.3s;
+}
+
+.claims li span {
+  margin-right: 0.8rem;
+}
+
+.claims [data-out] {
+  opacity: 0.5;
+}
+
+.claims [data-out] span {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.claims button,
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.term {
+  width: 100%;
+  margin-bottom: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-style: normal;
+}
+
+.checks {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.checks label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.checks input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+}
+
+.checks i {
+  color: var(--ink-muted);
+}
+
+.page .parrot {
+  min-height: 11.5em;
+  margin: 0 0 1rem;
+  font-size: 1.08rem;
+}
+
+.parrot mark {
+  background: var(--accent-soft);
+  color: inherit;
+}
+
+.who {
+  align-self: center;
+  min-width: 4rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.steps p {
+  margin: 0 0 0.5rem !important;
+  font-size: 1rem;
+}
+
+.steps div {
+  display: grid;
+  grid-template-columns: 1fr 2rem 1.6rem 2rem;
+  align-items: center;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.steps span {
+  text-align: left;
+}
+
+.steps b {
+  font-weight: 500;
+}
+
+.steps button {
+  height: 2rem;
+  border: 1px solid var(--border-strong);
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lab {
+  margin-bottom: 1rem;
+}
+
+.lab td {
+  padding: 0 1.1rem;
+}
+
+.lab td button {
+  width: 100%;
+  min-width: 2.6rem;
+}
+
+.lab thead th {
+  padding: 0 0.6rem 0.3rem;
+  text-align: center;
+  white-space: normal;
+}
+
+@media (max-width: 700px) {
+  .page .opening ol {
+    columns: 1;
+  }
+
+  .lab td {
+    padding: 0 0.3rem;
+  }
+}
+
+/* The sentence below a machine or a table */
+.row + div,
+.grid + div {
+  margin-top: 1rem;
+}
+
+/* ---------- a theorem that Lean has checked ---------- */
+.stamp {
+  margin: -0.4rem 0 1.6rem;
+}
+
+.stamp summary {
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+}
+
+.stamp summary::-webkit-details-marker {
+  display: none;
+}
+
+.stamp summary span {
+  display: inline-block;
+  padding: 0.16rem 0.6rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 0.88rem;
+  transform: rotate(-1.2deg);
+  transition: transform 0.25s var(--ease);
+}
+
+.stamp summary:hover span,
+.stamp[open] summary span {
+  transform: none;
+}
+
+.stamp summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.stamp pre {
+  margin-top: 0.9rem;
+}
+
+/* ---------- where was I? ---------- */
+.resume {
+  position: fixed;
+  z-index: 20;
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.55rem 0.5rem 0.55rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1rem;
+  transform: translateX(-50%);
+}
+
+.resume a {
+  color: var(--accent);
+}
+
+.resume button {
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}

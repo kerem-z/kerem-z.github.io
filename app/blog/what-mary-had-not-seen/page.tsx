@@ -21,7 +21,11 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MaryStory>
-      <Essay name="mary" />
+      <Essay
+        name="mary"
+        title="What was in the notebook"
+        deck="The argument is valid, and it is three lines long. So the question is not whether Mary learns something. It is what kind of thing can be learned."
+      />
     </MaryStory>
   );
 }

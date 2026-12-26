@@ -1,5 +1,6 @@
 "use client";
 
+import { press, storm } from "./extra";
 import { useCallback, useRef, useState } from "react";
 import { clamp, closeUp, dot, ease, film, line, mix, near, pen, person, rect, rnd, seg, veil, type G, type Look } from "./art";
 import { Story, Tell, type Step } from "./Story";
@@ -312,12 +313,16 @@ export function ChineseRoomStory({ children }: { children: React.ReactNode }) {
     { body: <Tell>On the desk there is a book. It is big. (Bigger. (No, bigger than that.))</Tell> },
     { body: <Tell note={<>For Searle, the book is the program, and John is the computer. That is the whole trick of the story.</>}>The book is in English, and it only has rules. If you see this shape and then that shape, draw these two. It never says why. (I once had a teacher like this.)</Tell> },
     { body: <Tell>So John looks, and finds, and draws, and pushes the paper back under the door. (He gets fast. After some months he does not even put down his tea.)</Tell> },
+    { hold: true, body: <Tell>He is never wrong, because there is nothing that he could be wrong about. He can only copy badly. (Think about this for a moment. It is a great relief. (Whole offices are built on it.))</Tell> },
     { body: <Tell>On the other side stands a woman. Her name is Li. She reads the answer, and she smiles. (It was a good answer. It even had a small joke in it. (John does not know that he made a joke.))</Tell> },
     { body: <Tell>She writes again, and he answers again. Winter comes. (Only on her side. John has no window.) She tells him things that she does not tell other people.</Tell> },
+    { hold: true, body: <Tell>One paper says that her mother has died. John finds the page. It is a good page. Somebody thought about it for a long time, years ago, and did not know for whom. He copies it without a mistake. (She keeps it. (He has soup.))</Tell> },
     { body: <Tell>One night she asks him: do you understand Chinese? John opens the book, finds the page, and copies the shapes with care. (The shapes say: of course I do.)</Tell> },
     { kind: "quote", body: <Tell>The room said yes. (John did not know that it was a question.)</Tell> },
     { body: <Question onPick={onPick} /> },
     { body: <Tell note={<>This is close to an old answer to Searle, the brain simulator reply. He did not accept it.</>}>But do not laugh too fast. In your head there are billions of small cells, and not one of them understands Chinese. (Or English. (Or you.)) And still, somebody is reading this.</Tell> },
+    { scene: storm, body: <Tell note={<>The point about the storm is Searle’s own. The reply about adding is an old one, and it is discussed under the story.</>}>John has an answer. A storm in a computer makes nobody wet. So why should an understanding in a computer understand anything? It sounds final. But a sum in a computer is a sum. (So is understanding more like rain, or more like adding? (That is the whole question. Everything else is furniture.))</Tell> },
+    { scene: press, body: <Tell>In 1980 the book was a joke. Nobody could write such a book. Then somebody took almost everything that people have ever typed, and pressed it until only the rules were left. Now it exists, and nobody can read it, not even the people who sell it. (It answers in good Chinese. (It also says that it understands. It learned this from us. We say it all the time.))</Tell> },
     { body: <Tell>Li still writes. Last week she asked him if he was happy. John looked for the page for a long time. (I will not tell you what the paper said. (John would also like to know.))</Tell> },
   ];
 

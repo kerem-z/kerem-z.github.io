@@ -1,0 +1,201 @@
+The story in the pictures is the one that we like to tell: a hole, a repair, a better repair, a machine. It is true in the way in which family stories are true. This page is about what the story leaves out. Each repair had a price, the price was always the same kind of thing, and we are still paying it.
+
+The dates and the works are real, and so are four of the faces. The student is invented, so she has no face. If she had one it would be tired.
+
+## 1. The letter, and the repair that nobody mentions
+
+Frege’s system had one law that he never quite liked. It says that every concept has an extension, a thing that collects what falls under it, and that two concepts have the same extension exactly when the same things fall under them. In symbols, for concepts $F$ and $G$,
+
+$$
+\varepsilon F=\varepsilon G\;\leftrightarrow\;\forall x\,(Fx\leftrightarrow Gx).\tag{V}
+$$
+
+It looks like bookkeeping. It says that the map $\varepsilon$ from concepts to things is one-to-one. And that is already the whole catastrophe.
+
+**Theorem 1.** *Let $D$ be a set. There is no one-to-one map from the subsets of $D$ to $D$.*
+
+*Proof.* Let $\varepsilon$ be such a map, and let $R=\{\varepsilon(X): X\subseteq D,\ \varepsilon(X)\notin X\}$. Put $r=\varepsilon(R)$. If $r\in R$, then $r=\varepsilon(X)$ for some $X$ with $\varepsilon(X)\notin X$. Since $\varepsilon$ is one-to-one, $X=R$, so $r\notin R$. If $r\notin R$, then $r=\varepsilon(R)$ with $\varepsilon(R)\notin R$, so $r\in R$. $\square$
+
+<Stamp name="frege">A subset is a property here. The set R of the proof is in the proof term.</Stamp>
+
+Russell had been reading Cantor when he found this, and it shows. The paradox is Cantor’s theorem, looked at by somebody who had just promised that it was false.
+
+Everybody knows the next scene. The letter arrives in June 1902, while the second volume is being printed. Frege writes back, and he writes an appendix. What people do not mention is that the appendix contains a *repair*. He weakens (V) by one small exception: two concepts have the same extension when the same things fall under them, *not counting the extension itself*. He thought that the main results would survive.
+
+It does avoid Russell’s contradiction. Leśniewski, and after him Quine in 1955, looked at what else it does. The patched system proves that there is at most one object. As a foundation for arithmetic this has a certain modesty. You can count to one.<Side>This could hang next to every desk as a description of the quick fix. The error message is gone. So is the universe.</Side>
+
+The lesson is not that Frege was careless. He was the most careful man in the building. The lesson is that a local repair of a circle can leave the global damage in place and only make it quiet.
+
+## 2. Floors, and what they cost
+
+Church’s version of 1940 is the clean one. There are base types, and with $\sigma$ and $\tau$ there is a type $\sigma\to\tau$. Terms are variables, applications, and $\lambda x.\,t$. A context $\Gamma$ says which variable has which type, and there are three rules:
+
+$$
+\frac{(x:\sigma)\in\Gamma}{\Gamma\vdash x:\sigma}\qquad
+\frac{\Gamma,\,x:\sigma\vdash t:\tau}{\Gamma\vdash\lambda x.\,t:\sigma\to\tau}\qquad
+\frac{\Gamma\vdash f:\sigma\to\tau\quad\Gamma\vdash a:\sigma}{\Gamma\vdash f\,a:\tau}
+$$
+
+**Proposition 2.** *No context gives a type to $x\,x$.*
+
+*Proof.* The last rule of such a derivation is the third one, so $x:\sigma\to\tau$ and $x:\sigma$ for some $\sigma,\tau$. A context gives one type to $x$, so $\sigma=\sigma\to\tau$. But $\sigma\to\tau$ has more symbols than $\sigma$. $\square$
+
+<Stamp name="selfapp">The three typing rules are written out, so this one is about the real system. Variables are numbers.</Stamp>
+
+There it is, the box that was in itself, and it is stopped by counting symbols. Nothing was decided about it. The question lost its grammar.
+
+<Infer />
+
+<Cap n={1}>A real type checker, about thirty lines long. Write your own term: a backslash becomes λ, and application is a space. It finds the most general type, or an equation that has no finite solution.</Cap>
+
+The reward is large.
+
+**Theorem 3 (Turing, Tait).** *Every reduction of a typed term stops.*
+
+I do not prove it here. Turing had a proof for one strategy in unpublished notes, and Tait’s method from 1967 is the one that everybody learns: one shows something stronger by induction on types, because the statement itself is too weak to be carried through the induction. (This happens to people, too.)
+
+But now the price. A language in which everything stops is missing something, and we can say what.
+
+**Theorem 4.** *Let $L$ be a language in which every program computes a total function $\mathbb N\to\mathbb N$, with a numbering $p_0,p_1,p_2,\dots$ of its programs. Suppose that $L$ is closed under $f\mapsto(n\mapsto f(n)+1)$. Then the function $e(n)=p_n(n)$ is not computed by any program of $L$. In particular, $L$ cannot run an interpreter for $L$.*
+
+*Proof.* If $e$ were in $L$, then so would be $n\mapsto e(n)+1$, and it would be $p_k$ for some $k$. Then $p_k(k)=e(k)+1=p_k(k)+1$. $\square$
+
+<Stamp name="interpreter">The language is only a list of total functions here. What a program looks like plays no role in the proof, so it does not appear.</Stamp>
+
+The diagonal that destroyed Frege is still here. We only moved it to the place where we keep the things that we cannot do. Every safe language has such a place. Whoever tells you that their language is safe *and* can do everything has either made a discovery or is selling it.
+
+## 3. The laws that nobody put there
+
+Take the three rules above and delete the terms. What stays is
+
+$$
+\frac{\sigma\in\Gamma}{\Gamma\vdash\sigma}\qquad\frac{\Gamma,\sigma\vdash\tau}{\Gamma\vdash\sigma\to\tau}\qquad\frac{\Gamma\vdash\sigma\to\tau\quad\Gamma\vdash\sigma}{\Gamma\vdash\tau}
+$$
+
+and this is logic: assume, discharge an assumption, use an implication. Gentzen had written it down in the thirties for other reasons.
+
+**Proposition 5.** *There is a closed term of type $\tau$ if and only if $\tau$ is provable in the implicational fragment of intuitionistic logic.*
+
+*Proof.* A typing derivation becomes a proof when the terms are deleted. In the other direction, go through the proof and write a term next to every line, as the three rules say. $\square$
+
+It would be a coincidence if it stopped there. What makes it a discovery is the other half: *computing is also something in logic*. The step $(\lambda x.\,t)\,a\rightsquigarrow t[a/x]$ takes a proof that first proves a lemma and then uses it, and puts the proof of the lemma in the place of the use. Logicians had known this step for decades. They called it the removal of a detour, and they did it because a proof without detours can be read. So running a program is what a proof does when it calms down.
+
+**Corollary 6.** *There is no closed term of a base type.*
+
+*Proof.* If there were one, then by Theorem 3 there would be one that cannot be reduced, and the type of a term does not change when it is reduced. A closed term that cannot be reduced and is not a $\lambda$ would have to be an application with something at its head. The head is not a $\lambda$, because then we could reduce, and it is not a variable, because the term is closed. So the term is a $\lambda$, and its type is an arrow. $\square$
+
+Read the base type as a statement with nothing behind it, like *false*. Then this is a proof that the logic is consistent, and it was found by watching programs stop. I know few arguments in which so much falls out of so little.
+
+There is a limit that is usually left out of the enthusiastic version. The logic is intuitionistic. You cannot write a term of type $((p\to q)\to p)\to p$, although every truth table likes it. For a long time this was seen as the line where programs end. Then in 1990 Timothy Griffin noticed that this type *is* the type of a known operator. It is the one that jumps out of the middle of a computation and takes the future with it. Classical logic had a program all along. It was `goto`.
+
+## 4. A type that knows a number
+
+Martin-Löf lets types depend on values. A list with exactly $n$ entries is not a list together with a promise. The $n$ is part of its type:
+
+```
+inductive Vec (α : Type) : Nat → Type where
+  | nil : Vec α 0
+  | cons {n : Nat} : α → Vec α n → Vec α (n + 1)
+
+def Vec.head {α : Type} {n : Nat} : Vec α (n + 1) → α
+  | .cons a _ => a
+```
+
+To ask for the first entry of the empty list is now not an error that happens at night on somebody’s server. It cannot be written.
+
+The price appears two lines later. If types contain values, then to compare types we have to compare values, and there are two ways to be equal. Lean accepts this without a word:
+
+```
+example (n : Nat) : n + 0 = n := rfl
+```
+
+and it refuses this:
+
+```
+example (n : Nat) : 0 + n = n := rfl
+```
+
+Addition was defined by recursion on its second argument. So the first equation is *computed*, and the second has to be *proved*, by induction, although a child would not see the difference. One equality holds because the two sides are the same after some work. The other holds because we have a reason. A `Vec α (0 + n)` is not a `Vec α n`. It is a `Vec α n` with a letter of recommendation.
+
+It is easy to laugh, and everybody who has used such a system has also cried a little. But this is a real philosophical question that got a compiler: *when are two things the same, and when do we only have a good argument?* One can decide that every proof of equality may be used silently. Then checking a proof becomes undecidable, because the checker would have to find the argument itself. We wanted a machine that is never tired, and a machine can only be never tired about things that it can compute.
+
+## 5. The type of all types
+
+Then he added one more rule, because it was beautiful. If types are things, there should be a type of all types, and it should be one of them: $\mathsf{Type}:\mathsf{Type}$.
+
+**Theorem 7 (Girard, 1972).** *In type theory with $\Pi$-types and $\mathsf{Type}:\mathsf{Type}$, every type has a closed term.*
+
+So everything is provable, and the logic says yes to all questions, like a person who wants to go home. The proof is not short, and I will not pretend. It codes the order of all well-founded orders inside the system, following Burali-Forti rather than Russell, and Hurkens found a very small version in 1995. The term that results has no normal form. If you run it, it unfolds forever. In Section 3 a proof was something that calms down. This one does not, and that is exactly what is wrong with it.
+
+I find it moving that this happened in 1971. Everybody knew the story of the box. Martin-Löf knew it better than most. The circle still came back, in new clothes, to people who were looking for it.
+
+The repair is Russell’s: $\mathsf{Type}_0:\mathsf{Type}_1:\mathsf{Type}_2:\cdots$. But nobody wants to write the numbers, so the machine is asked to find them. It collects conditions of the form $u+c\le v$, with $c$ equal to $0$ or $1$, and it only has to know if they can be satisfied.
+
+**Proposition 8.** *Let finitely many conditions $u_i+c_{ij}\le u_j$ with $c_{ij}\in\{0,1\}$ be given, and draw an arrow of weight $c_{ij}$ from $u_i$ to $u_j$ for each of them. There are natural numbers that satisfy all conditions if and only if no directed cycle has positive weight.*
+
+*Proof.* If the numbers exist, add the conditions along a cycle. The variables cancel, and what remains is that the weight of the cycle is at most $0$. In the other direction, suppose that every cycle has weight $0$. Let $u_j$ be the largest weight of a path that ends in $j$. This is finite, because cutting a cycle out of a path does not change its weight, so paths without repetition are enough. For an arrow from $i$ to $j$, a best path to $i$ followed by the arrow is a path to $j$, so $u_i+c_{ij}\le u_j$. $\square$
+
+<Floors />
+
+<Cap n={2}>Proposition 8 as a machine. Turn on the third rule, then the fourth. No type here is an element of itself, and it still collapses. The circle does not have to be short.</Cap>
+
+So the whole difference between mathematics and nonsense is, in this one place, a search for a loop in a graph. Russell would have liked it. He spent a good part of a decade on the same loop, by hand, and said that afterwards his mind never quite recovered.
+
+## 6. What does the machine know?
+
+Now the machine says *no goals*. What do we know? The honest answer has three layers.
+
+**The checker.** De Bruijn’s principle was that the part we have to trust should be small. The tactics, the search, and lately the language model may be as clever and as drunk as they like. In the end there is a term, and a small program checks it. Mario Carneiro has written such a checker for Lean in Lean and is proving things about it. This work has already found one hole in the big one that could have been used to prove false. It was repaired. It was not where anybody had looked, which is where holes are.
+
+**The logic.** By Gödel’s second theorem the system does not prove its own consistency, if it is consistent. One can compare it with another system. Carneiro shows in his thesis that Lean’s theory is consistent if set theory with finitely many inaccessible cardinals is, for every finite number of them. So our certainty about the proof of a small lemma rests, on paper, on cardinals that are too large to be reached from below. In practice it rests on the fact that nobody has found the hole yet. Frege had that fact, too.
+
+**The statement.** This is the layer with the bodies. The machine checks that the term has the type. It does not check that the type says what you meant.
+
+<Spec />
+
+<Cap n={3}>Four theorems. I ran all four in Lean 4.34.1, and it accepted every one. Decide what was proved before you look.</Cap>
+
+None of these is a bug. Each of them is a true theorem about something. The old problem was that a proof could be wrong and nobody noticed. The new problem is that the proof is certainly right and nobody notices *what it is a proof of*. We did not remove trust. We moved it from ten thousand lines to ten, which is an enormous progress, and then we stopped reading the ten, because the machine had said yes.
+
+There is no theorem that closes this gap, and I do not think that there can be one. A statement can be compared with another statement. What it is supposed to mean is not a file.
+
+## 7. The Liquid Tensor Experiment, read slowly
+
+In December 2020 Peter Scholze asked for help with a proof of his own. He wrote that he had spent much of a year on it, that he thought it was right, that he was not completely sure, and that he feared nobody else had checked it in detail. This is an extraordinary thing to say with a Fields Medal, and it describes the normal state of a large part of mathematics.
+
+Johan Commelin and others did it in about one and a half years. The usual summary is “the computer confirmed the theorem”. I think that two other things are more interesting.
+
+The first is that the critical part was finished after half a year, and by then Scholze wrote that he had learned what makes the argument work. The machine does not understand anything. But it is a listener who never nods to be polite, and it turns out that explaining something to such a listener is a way to understand it. (Compare [John](/blog/shapes-under-the-door/), who is the opposite: he always nods.)
+
+The second is how they dealt with Section 6. They knew that a formal proof of a wrong statement is worth nothing, so they spent effort on *the statement*. They showed that the definitions behave as they should on known examples, so that a doubting reader could look at a small number of files. This part is less famous. It is the part that I would copy.
+
+## 8. What was shown
+
+* The paradox is a theorem of Cantor’s with a wrong hope attached (Theorem 1). It never went away. It marks the edge of every system that is good enough (Theorem 4).
+* A repair is not finished when the contradiction has gone. Frege’s was consistent enough to look fine and allowed one object.
+* Proofs and programs are the same thing, seen by two departments. The consistency of the logic is the fact that the programs stop.
+* What the machine removes is doubt about the steps. Doubt about the question stays with us, and it is now most of the work.
+
+It is two in the night, and the student has one line left. When it turns green she will feel that she was right. What she will know is that a term has a type. The distance between these two is where everything on this page happened, and she should go to bed.
+
+**What is missing here.** Much: Ramsey, Heyting, Kolmogorov, Milner and LCF, Isabelle, Nuprl, Agda, and homotopy type theory, which gives a completely different answer to the question of Section 4. For Church and Curry I found no photograph that is free to use, so in the story you see something that they wrote.
+
+**The portraits** are pencil versions of photographs, made by a small program. Bertrand Russell, 1907, [photographer unknown](https://commons.wikimedia.org/wiki/File:Russell1907-2.jpg), public domain. Gottlob Frege, about 1905, by [Emil Tesch](https://commons.wikimedia.org/wiki/File:Gottlob_Frege_(Emil_Tesch).png), public domain. N. G. de Bruijn, 1947, from the [almanac of the students in Delft](https://commons.wikimedia.org/wiki/File:Prof._dr._N._G._de_Bruyn,_1947.jpg), listed as public domain. Per Martin-Löf, 2007, by [Andrej Bauer](https://commons.wikimedia.org/wiki/File:Per_Martin-Lof_May_2007_(cropped).jpg), [CC BY-SA 2.5 SI](https://creativecommons.org/licenses/by-sa/2.5/si/deed.en); my version has the same licence.
+
+<Refs>
+
+1. J. van Heijenoort (ed.). *From Frege to Gödel*. Harvard University Press, 1967. It contains the two letters of June 1902.
+2. W. V. Quine. “On Frege’s Way Out.” *Mind* 64 (1955), 145–159. [doi:10.1093/mind/LXIV.254.145](https://doi.org/10.1093/mind/LXIV.254.145)
+3. B. Russell. “Mathematical Logic as Based on the Theory of Types.” *American Journal of Mathematics* 30 (1908), 222–262.
+4. A. Church. “A Formulation of the Simple Theory of Types.” *Journal of Symbolic Logic* 5 (1940), 56–68.
+5. W. W. Tait. “Intensional interpretations of functionals of finite type I.” *Journal of Symbolic Logic* 32 (1967), 198–212. [doi:10.2307/2271658](https://doi.org/10.2307/2271658)
+6. W. A. Howard. “The Formulae-as-Types Notion of Construction.” In *To H. B. Curry*, 1980, 479–490.
+7. T. G. Griffin. “A Formulae-as-Types Notion of Control.” *POPL* 1990, 47–58. [doi:10.1145/96709.96714](https://doi.org/10.1145/96709.96714)
+8. A. J. C. Hurkens. “A Simplification of Girard’s Paradox.” *TLCA* 1995, 266–278. [doi:10.1007/BFb0014058](https://doi.org/10.1007/BFb0014058)
+9. R. Harper and R. Pollack. “Type checking with universes.” *Theoretical Computer Science* 89 (1991), 107–136. [doi:10.1016/0304-3975(90)90108-T](https://doi.org/10.1016/0304-3975%2890%2990108-T)
+10. L. S. van Benthem Jutting. *Checking Landau’s “Grundlagen” in the Automath System*. [Mathematical Centre Tracts 83](https://ir.cwi.nl/pub/13104), 1979.
+11. M. Carneiro. *The Type Theory of Lean*. Master’s thesis, Carnegie Mellon University, 2019. And “Lean4Lean: Verifying a Typechecker for Lean, in Lean”, 2024. [arXiv:2403.14064](https://arxiv.org/abs/2403.14064)
+12. P. Wadler. “Propositions as Types.” [*Communications of the ACM* 58 (12)](https://cacm.acm.org/research/propositions-as-types/), 2015.
+13. The Lean community. [Completion of the Liquid Tensor Experiment](https://leanprover-community.github.io/blog/posts/lte-final), 2022. Scholze’s question is [“Liquid tensor experiment”](https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/), 2020.
+
+</Refs>
