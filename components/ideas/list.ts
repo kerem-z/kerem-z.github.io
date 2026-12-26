@@ -19,6 +19,9 @@ export const IDEAS: Idea[] = [
   { slug: "the-better-hospital", image: "/thumbs/hospital.webp", title: "The better hospital", description: "It is better for the light cases, better for the serious ones, and worse for everybody. You carry the patients, and nobody gets healthier.", claude: "2026-12-27" },
   { slug: "what-everybody-knew-already", image: "/thumbs/island.webp", title: "What everybody knew already", description: "A visitor says what everybody can see. Some nights later everything is different. You are the visitor.", claude: "2026-12-27" },
   { slug: "the-lake-that-did-not-come-back", image: "/thumbs/lake.webp", title: "The lake that did not come back", description: "A little more changes nothing, until it does. Then a little less does not help. You have the dirt and the stones.", claude: "2026-12-27" },
+  { slug: "who-scored-the-goal", image: "/thumbs/goal.webp", title: "Who scored the goal", description: "Eleven players, one goal, and a fair way to share the fame. You send them off the field, and then you let chance send them on.", claude: "2026-12-27" },
+  { slug: "the-village-with-one-opinion", image: "/thumbs/village.webp", title: "The village with one opinion", description: "Everybody goes to the middle of what he hears. After some evenings there are three villages. You decide how far one can hear.", claude: "2026-12-27" },
+  { slug: "two-stones-one-bottle", image: "/thumbs/stones.webp", title: "Two stones, one bottle", description: "She broke it, and without her it would have been broken, too. You change the afternoon until it is her fault again.", claude: "2026-12-27" },
 ];
 
 /** Not written yet. */
@@ -29,7 +32,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
       { title: "Two hundred good models", description: "A bank has two hundred models that are equally good, and each one says no to you for another reason. The reader picks the model, so the reader picks the reason. (Breiman called this the Rashomon effect.)", tool: "small decision trees that are trained in the page" },
       { title: "The neuron with four jobs", description: "One neuron works for a cat, a car, a comma, and the word “because”, and it is tired. A story about superposition, with more ideas than places to put them.", tool: "a toy autoencoder that learns while you scroll, in WebGPU" },
       { title: "The smallest change", description: "“You would have got the loan if you were two years younger.” What is the nearest world in which the answer is yes, and who measures how near it is? With David Lewis at the counter.", tool: "a map of possible applicants that can be dragged" },
-      { title: "Who scored the goal", description: "Eleven players, one goal, and a fair way to share the fame. The reader sends players off the field, one by one, until Shapley’s formula has built itself.", tool: "a pencil football match and 2,048 coalitions" },
       { title: "The clock that could add", description: "A small network learns to add on a clock, after a very long time in which it learns nothing. Inside there are circles. A story about grokking, and about how one finds out what a machine has understood.", tool: "a trained network in the browser, with its weights as a drawing" },
       { title: "The map as large as the country", description: "Borges tells of a map that is as big as the empire. An explanation that leaves nothing out is the model again. The reader folds the map and sees what is lost with every fold.", tool: "a pencil map that folds, in WebGL" },
       { title: "The witness who was always sure", description: "A model says 99% to everything, also to noise. A trial in pencil, with a cat as the judge, about confidence and being right.", tool: "a calibration curve that the reader bends" },
@@ -53,7 +55,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
       { title: "The same water", description: "Twin Earth on two halves of the screen. Everything is equal, down to the pixels, and the story asks what is different.", tool: "the View Transitions API between the two worlds" },
       { title: "Two boxes", description: "Newcomb’s problem with a small predictor that runs in the browser. It watches how the reader scrolls, makes its guess, closes the box, and only then asks.", tool: "a small model on the device, with no data sent" },
       { title: "The examination that could not happen", description: "The teacher says: one day next week, and you will not expect it. The class proves that this is impossible, with great care. It is on Wednesday, and nobody expected it.", tool: "a week that the reader crosses out from the end" },
-      { title: "Two stones, one bottle", description: "Two children throw. The first stone breaks the bottle, and the second one flies through the place where the bottle was. Without the first stone it would have broken anyway. So what did the first stone do?", tool: "a throw in slow pencil, and a diagram whose arrows can be cut" },
       { title: "The room that has just appeared", description: "If one waits long enough, chance makes everything, also a brain that remembers a childhood and this page. It is much cheaper than a universe. A short story, for obvious reasons.", tool: "noise that is, for one moment, a room" },
     ],
   },
@@ -72,7 +73,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
   {
     group: "Many things at once",
     items: [
-      { title: "The village with one opinion", description: "Everybody listens only to people who think nearly the same. After some evenings there are two villages, or five, or one. The reader sets how near is near.", tool: "a hundred dots, one slider, and a coffee house" },
     ],
   },
 ];
