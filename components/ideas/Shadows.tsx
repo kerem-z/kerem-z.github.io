@@ -206,8 +206,8 @@ export function ShadowsStory({ children }: { children: React.ReactNode }) {
       ),
     },
     { body: <Tell>In a dark room, something hangs in the air. You are not allowed to see it. (I took it out of the picture. (It is still there. I promise.)) But you may use the lamps.</Tell> },
-    { body: <Tell>The first lamp is yellow. A woman looks at the wall behind the thing and writes: it is a ball. (She drew a very good circle. Nobody can say anything against this circle.)</Tell> },
-    { body: <Tell>The second lamp is blue, and it shines from the side. A man writes: it is a box. (He measured all four corners. He has never been so sure of something.)</Tell> },
+    { body: <Tell>The first lamp stands in front. A woman looks at the wall behind the thing and writes: it is a ball. (She drew a very good circle. Nobody can say anything against this circle.)</Tell> },
+    { body: <Tell>The second lamp shines from the side. A man writes: it is a box. (He measured all four corners. He has never been so sure of something.)</Tell> },
     { body: <Tell>The third lamp hangs above. A child looks at the floor and says: it is a tent. (Nobody asked the child. (The child is also right.))</Tell> },
     { body: <Tell>So they argue. Ball, box, tent. Each of them can take you to the wall and show you. (This is the terrible thing about it. Nobody is lying.)</Tell> },
     {
@@ -235,7 +235,7 @@ export function ShadowsStory({ children }: { children: React.ReactNode }) {
     { body: <Tell>So when somebody shows you a shadow, do not ask if it is true. Ask where the lamp stood. (And then ask for one more lamp. (There is always one more side.))</Tell> },
   ];
   return (
-    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#efeadd", "--story-back": "#15161c", "--story-panel": "rgba(21,22,28,.84)" } as React.CSSProperties}>
+    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#eaeaea", "--story-back": "#161616", "--story-panel": "rgba(22,22,22,.84)" } as React.CSSProperties}>
       {children}
     </Story>
   );

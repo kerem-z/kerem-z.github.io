@@ -123,7 +123,7 @@ export function ShovelStory({ children }: { children: React.ReactNode }) {
   const steps: Step[] = [
     { kind: "title", body: <><h1>The shovel and the chicken</h1><Tell>A story about very good reasons. (Please scroll. You can use either hand.)</Tell></> },
     { body: <Choose v={chosen} set={(i) => { play.current.chosen = i; play.current.told = null; setChosen(i); }} /> },
-    { body: <Tell note={<>The operation is a last help against severe epilepsy. In the reports the patient of this story is called P.S.</>}>In the 1970s, a young man takes part in an experiment. Doctors have cut the bridge between the two halves of his brain, because of his epilepsy. (He feels like one person. (So do you.))</Tell> },
+    { body: <Tell note={<>The operation is a last help against severe epilepsy. In the reports the patient of this story is called P.S.</>}>In the 1970s, a patient takes part in an experiment. Doctors have cut the bridge between the two halves of his brain, because of his epilepsy. (He feels like one person. (So do you.))</Tell> },
     { body: <Tell>He looks at the dot. Two pictures appear for a very short time. What is on the right goes to the left half of the brain, and this half can speak. What is on the left goes to the other half. (That one sees everything and says nothing. (I know people like this.))</Tell> },
     { body: <Tell>Then he points at the cards that fit. His right hand takes the chicken. His left hand takes the shovel. (Both hands are right. (Think of the snow.))</Tell> },
     { body: <Tell>They ask him why. The half that answers has seen only the claw. It does not know about any snow, and it does not say that it does not know. It has a reason, at once. (He is not lying. (This is the problem.))</Tell> },
@@ -132,5 +132,5 @@ export function ShovelStory({ children }: { children: React.ReactNode }) {
     { body: <Push set={(b) => { play.current.push = b; }} /> },
     { body: <Tell>So I ask why, and I get a sentence. Or I change one thing, look at what happens, and get a fact. Sometimes the two agree, and then the sentence was an explanation. (Why did I write this page? (I have a very good reason.))</Tell> },
   ];
-  return <Story steps={steps} draw={scene} theme={{ "--story-ink": INK, "--story-back": "#f1efe9", "--story-panel": "rgba(236,234,227,.92)" } as React.CSSProperties}>{children}</Story>;
+  return <Story steps={steps} draw={scene} theme={{ "--story-ink": INK, "--story-back": "#efefef", "--story-panel": "rgba(234,234,234,.92)" } as React.CSSProperties}>{children}</Story>;
 }

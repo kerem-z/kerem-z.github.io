@@ -399,7 +399,7 @@ export function NeedleStory({ children }: { children: React.ReactNode }) {
     { panel: true, body: <Tell>In the morning the sea is flat, her brother is asleep in a chair, and the sun is shining. The needle says fair. (It would be nice to stop here. (But somebody should take a look at that needle.))</Tell> },
   ];
   return (
-    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#1f2428", "--story-back": "#f8f1df", "--story-panel": "rgba(248,241,223,.9)" } as React.CSSProperties}>
+    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#232323", "--story-back": "#f1f1f1", "--story-panel": "rgba(241,241,241,.9)" } as React.CSSProperties}>
       {children}
     </Story>
   );

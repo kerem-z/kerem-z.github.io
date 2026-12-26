@@ -2,7 +2,7 @@
 // again a few times in a second, so the picture is a little alive.
 import { mix, rnd, type G } from "./art";
 
-export const PENCIL = "#232326", LEAD = "rgba(35,35,38,.5)", PAPER = "#e8e6df", SCARF = "#a8322a";
+export const PENCIL = "#232326", LEAD = "rgba(35,35,38,.5)", PAPER = "#e8e6df", SCARF = "#77767a";
 let boil = 0, count = 0;
 /** Which of the four drawings is on the screen now. */
 export const beat = () => boil;
@@ -36,21 +36,38 @@ export function hatch(g: G, pts: number[][], o: { gap?: number; angle?: number; 
 export function write(g: G, s: string, x: number, y: number, size: number, c = PENCIL, a: CanvasTextAlign = "center") { g.fillStyle = c; g.textAlign = a; g.font = `italic ${size}px Georgia, serif`; g.fillText(s, x + shake(3) * 0.7, y + shake(4) * 0.7); }
 
 export type Way = { walk?: number; amp?: number; look?: number; arm?: number; far?: number; face?: number; fall?: number; t?: number; sit?: boolean };
-/** A long thin man with a coat and a scarf. He stands at (x, y) and is about 150 high. */
+/**
+ * An old man in a tweed suit, with a short beard and hair that stands up. He is tired, and he is not in a hurry.
+ * He stands at (x, y) and is about 150 high. His head is large, like in a cartoon.
+ */
 export function man(g: G, x: number, y: number, k = 1, o: Way = {}) {
   const { walk = 0, amp = 0, look = 0, arm = 0.25, far = -0.2, face = 1, fall = 0, t = 0, sit = false } = o; g.save(); g.translate(x, y); g.scale(k * face, k); g.rotate(fall * 0.35);
-  const hip = sit ? -22 : -56 + Math.abs(Math.sin(walk)) * 2.5 * amp, leg = (s: number, c: string) => { if (sit) { rough(g, [[s * 3, hip], [30, hip - 4 + s * 2], [34 + s * 3, 0], [44 + s * 3, 0]], { w: 3, c }); return; } const a = Math.sin(walk + (s > 0 ? 0 : Math.PI)) * 0.62 * amp + s * 0.09 + fall * s * 0.5, b = Math.max(0, Math.cos(walk + (s > 0 ? 0 : Math.PI))) * 0.95 * amp + fall * 0.5, kx = Math.sin(a) * 29, ky = hip + Math.cos(a) * 29, fx = kx + Math.sin(a - b) * 28, fy = ky + Math.cos(a - b) * 28; rough(g, [[s * 3, hip], [kx, ky], [fx, fy], [fx + 11, fy + 0.5 - b * 5]], { w: 3, c }); };
-  leg(-1, "#55555a"); const sway = Math.sin(walk * 2) * 2 * amp, flap = Math.sin(t * 2.1) * 1.5 + amp * 5 + fall * 12;
-  const sleeve = (a: number, c: string, s: number) => { const e = [Math.sin(a) * 25 + s, -96 + Math.cos(a) * 25], h = [e[0] + Math.sin(a + 0.45) * 24, e[1] + Math.cos(a + 0.45) * 24]; rough(g, [[s, -97], e, h], { w: 5.6, c }); rough(g, [h, [h[0] + Math.sin(a + 0.6) * 6, h[1] + Math.cos(a + 0.6) * 6]], { w: 2.2 }); };
-  sleeve(far - Math.sin(walk) * 0.5 * amp, "#77777c", 2);
-  // The coat is too long for him
-  const low = sit ? -14 : -34, coat = [[-6, -104], [8, -104], [13, -78], [15 + sway, low], [-17 - flap, low + 4], [-12, -76]]; rough(g, coat, { close: true, fill: "#c9c7c1", w: 2 }); hatch(g, coat, { gap: 4.4, angle: 1.2 }); rough(g, [[5, -101], [6, -70], [5 + sway, low + 2]], { w: 1.2 }); for (const b of [-88, -74, -60]) rough(g, oval(9, b, 1.2, 1.2, 5), { w: 1.2, r: 0.4 });
-  leg(1, PENCIL); sleeve(arm + Math.sin(walk) * 0.5 * amp, "#3c3c41", 1);
-  g.save(); g.translate(2, -108); g.rotate(look * 0.35);
-  const skull = [[-9, -4], [-19, -18], [-17, -36], [-3, -45], [12, -41], [18, -28], [16, -21], [28, -15], [17, -12], [14, -3], [4, 2]]; rough(g, skull, { close: true, fill: PAPER, w: 1.9 }); hatch(g, [[-9, -4], [-19, -18], [-17, -36], [-9, -41], [-8, -14], [2, 1]], { gap: 4, angle: 0.9 });
-  for (let i = 0; i < 6; i++) rough(g, [[-12 + i * 4, -42 - Math.sin(i) * 2], [-19 + i * 5, -52 - rnd(i) * 8]], { w: 1.4 }); // six hairs
-  if (t % 4.1 < 0.15 && t) rough(g, [[8, -27], [13, -27]], { w: 1.6 }); else { g.fillStyle = PENCIL; g.beginPath(); g.ellipse(10.5, -27, 1.7, 2.5, 0, 0, 7); g.fill(); } rough(g, [[6, -33], [14, -34 + fall * -4]], { w: 1.5 }); rough(g, fall > 0.3 ? oval(12, -7, 2.4, 3, 6) : [[9, -7], [14, -7.6]], { w: 1.3 }); g.restore();
-  rough(g, [[-9, -109], [3, -103], [13, -108]], { w: 6.5, c: SCARF, r: 1 }); const v = Math.sin(t * 2.6) * 4 - amp * 6; rough(g, [[-7, -107], [-22, -101 + v - fall * 24], [-37, -104 - v - fall * 40]], { w: 5.4, c: SCARF, r: 1 }); g.restore();
+  const hip = sit ? -22 : -50 + Math.abs(Math.sin(walk)) * 2.2 * amp, bow = sit ? 0.1 : 0.07; // the back is not straight any more
+  const limb = (pts: number[][], w: number[], fill: string, gap = 3.6) => { // a sleeve or a leg of the trousers: an outline with cloth in it
+    const l: number[][] = [], r: number[][] = []; pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d; l.push([p[0] + nx * w[i], p[1] + ny * w[i]]); r.unshift([p[0] - nx * w[i], p[1] - ny * w[i]]); });
+    const q = [...l, ...r]; rough(g, q, { close: true, fill, w: 1.7, r: 1.1 }); hatch(g, q, { gap, angle: 0.9, w: 0.8 });
+  };
+  const leg = (s: number, c: string) => {
+    let kx, ky, fx, fy; if (sit) { kx = 27 + s * 2; ky = hip - 9 + s; fx = 40 + s * 4; fy = -5; } else { const p = walk + (s > 0 ? 0 : Math.PI), a = Math.sin(p) * 0.55 * amp + s * 0.08 + fall * s * 0.5, b = Math.max(0, Math.cos(p)) * 0.85 * amp + fall * 0.5; kx = Math.sin(a) * 23; ky = hip + Math.cos(a) * 23; fx = kx + Math.sin(a - b) * 22; fy = ky + Math.cos(a - b) * 22; }
+    limb([[s * 3, hip], [kx, ky], [fx, fy]], [8, 6.6, 5.6], c); rough(g, [[fx - 6, fy - 1], [fx - 6, fy + 5], [fx + 13, fy + 5], [fx + 12, fy + 1], [fx + 4, fy - 3]], { close: true, fill: "#55555a", w: 1.6, r: 0.8 });
+  };
+  const sleeve = (a: number, c: string, s: number) => { const e = [Math.sin(a) * 20 + s, -84 + Math.cos(a) * 20], h = [e[0] + Math.sin(a + 0.45) * 19, e[1] + Math.cos(a + 0.45) * 19]; rough(g, oval(h[0] + Math.sin(a + 0.5) * 4, h[1] + Math.cos(a + 0.5) * 4, 4.6, 4.2, 8), { close: true, fill: PAPER, w: 1.5, r: 0.8 }); limb([[s, -86], e, h], [6.2, 5.6, 4.8], c); };
+  leg(-1, "#98979a"); sleeve(far - Math.sin(walk) * 0.45 * amp, "#929195", 1);
+  g.save(); g.translate(0, hip); g.rotate(bow); g.translate(0, -hip);
+  const low = sit ? -13 : -40, flap = fall * 9 + Math.sin(t * 2.1) * 0.5, coat = [[-10, -95], [7, -95], [14, -78], [15, -58], [15, low], [-15 - flap, low + 2], [-17, -62], [-15, -84]];
+  rough(g, [[2, -95], [12, -90], [14, -62], [6, -58]], { close: true, fill: "#f2f0ea", w: 1.3 }); rough(g, coat, { close: true, fill: "#b9b7b3", w: 2 }); hatch(g, coat, { gap: 3.6, cross: true, angle: 0.75, w: 0.75 }); // tweed
+  rough(g, [[3, -95], [7, -84], [13, -74], [14, -88], [8, -95]], { close: true, fill: "#f2f0ea", w: 1.3 }); rough(g, [[2, -95], [5, -80], [13, -70]], { w: 2 }); for (const b of [-64, -54]) rough(g, oval(11, b, 1.3, 1.3, 5), { w: 1.3, r: 0.4 }); rough(g, [[-9, -56], [1, -55]], { w: 1.2 }); g.restore();
+  leg(1, "#a9a8a9");
+  const nx = Math.sin(bow) * 46 + 1; g.save(); g.translate(nx, -92); g.rotate(look * 0.32 + 0.03);
+  const dark = "#77767a", skull = [[-13, -2], [-19, -14], [-20, -30], [-14, -42], [2, -46], [14, -42], [18, -32], [19, -27], [27, -19], [25, -16], [18, -15], [19, -6], [12, 4], [0, 5]];
+  rough(g, skull, { close: true, fill: PAPER, w: 1.9 }); hatch(g, [[-13, -2], [-19, -14], [-20, -30], [-8, -30], [-6, 2]], { gap: 3.4, angle: 0.9, w: 0.8 });
+  // Hair, brushed up, with a point; beard from the ear to the chin
+  const hair = [[-19, -22], [-22, -38], [-19, -52], [-8, -58], [1, -66], [6, -57], [16, -52], [16, -42], [4, -42], [-6, -38], [-9, -27]]; rough(g, hair, { close: true, fill: "#a5a4a6", w: 1.8 }); hatch(g, hair, { gap: 2.8, angle: -1.05, w: 1 }); for (let i = 0; i < 6; i++) rough(g, [[-17 + i * 5.6, -45 - i * 0.6], [-17 + i * 6.2, -57 - Math.sin(i * 0.7) * 8]], { w: 1.1, r: 0.8, twice: false });
+  const beard = [[-10, -20], [-4, -17], [2, -11], [12, -14], [20, -14], [20, -8], [22, 3], [14, 12], [4, 10], [-7, 2], [-12, -8]]; rough(g, beard, { close: true, fill: "#97969a", w: 1.6 }); hatch(g, beard, { gap: 2.6, angle: 1.25, w: 1.1, c: "rgba(30,30,33,.62)" }); for (let i = 0; i < 5; i++) rough(g, [[-2 + i * 5, 6], [i * 5, 13 + rnd(i) * 3]], { w: 1, r: 0.7, twice: false });
+  rough(g, fall > 0.3 ? oval(15, -8, 2.6, 3, 6) : [[11, -9], [18, -9.4]], { w: 1.5, c: fall > 0.3 ? PENCIL : PAPER }); rough(g, oval(-9, -23, 3.6, 5.4, 8), { close: true, fill: PAPER, w: 1.4, r: 0.7 });
+  // Heavy eyelids, bags under the eyes, a frown
+  const shut = t % 5.3 < 0.4 && t > 0; if (!shut) { g.fillStyle = PENCIL; g.beginPath(); g.ellipse(12, -25.6 - fall, 1.5, 1.9 + fall, 0, 0, 7); g.fill(); } rough(g, [[7, -27 - fall * 2], [12, shut ? -25.5 : -28 - fall * 2], [16, -26.6 - fall * 2]], { w: 1.8, r: 0.6 }); rough(g, [[8, -21.6], [12, -20.4], [15, -21.4]], { w: 0.9, r: 0.6, twice: false }); rough(g, [[5, -32], [11, -34 - fall * 4], [17, -31 - fall * 4]], { w: 3, c: dark }); for (const q of [-37.5, -40]) rough(g, [[4, q], [14, q + 0.6]], { w: 0.8, r: 0.7, twice: false });
+  g.restore(); sleeve(arm + Math.sin(walk) * 0.45 * amp, "#b1afae", -1); g.restore();
 }
 /** The tortoise from the dialogues. */
 export function tortoise(g: G, x: number, y: number, k = 1, o: { t?: number; up?: number; face?: number; walk?: number } = {}) {
@@ -64,4 +81,15 @@ export function tortoise(g: G, x: number, y: number, k = 1, o: { t?: number; up?
 export function paper(g: G, w: number, h: number) {
   g.fillStyle = PAPER; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(40,40,46,.045)"; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < 90; i++) { const x = rnd(i) * w * 1.2, y = rnd(i + 200) * h, l = 60 + rnd(i + 90) * 190; g.moveTo(x, y); g.lineTo(x - l * 0.7, y + l); } g.stroke();
   const V = g.createRadialGradient(w * 0.55, h * 0.45, Math.min(w, h) * 0.3, w * 0.55, h * 0.5, Math.max(w, h) * 0.72); V.addColorStop(0, "rgba(52,52,60,0)"); V.addColorStop(1, "rgba(52,52,60,.42)"); g.fillStyle = V; g.fillRect(0, 0, w, h);
+}
+
+let lead: HTMLCanvasElement | null = null;
+/** The strokes of a soft pencil over a finished picture: light ones and dark ones, all in one direction, so that flat areas look shaded by hand. */
+export function graphite(g: G, w: number, h: number) {
+  const S = 512;
+  if (!lead) {
+    lead = document.createElement("canvas"); lead.width = lead.height = S; const q = lead.getContext("2d")!; q.lineCap = "round";
+    for (let i = 0; i < 5200; i++) { const x = rnd(i) * S, y = rnd(i + 5000) * S, l = 8 + rnd(i + 9000) * 24, b = (rnd(i + 3000) - 0.5) * 5; q.strokeStyle = i % 2 ? `rgba(255,255,255,${0.02 + rnd(i + 70) * 0.06})` : `rgba(0,0,0,${0.02 + rnd(i + 70) * 0.065})`; q.lineWidth = 0.5 + rnd(i + 800) * 0.8; for (const ox of [0, S, -S]) for (const oy of [0, S, -S]) { if (x + ox < -70 || x + ox > S + 70 || y + oy < -70 || y + oy > S + 70) continue; q.beginPath(); q.moveTo(x + ox, y + oy); q.quadraticCurveTo(x + ox + l * 0.4 + b, y + oy - l * 0.4 + b, x + ox + l * 0.72, y + oy - l * 0.7); q.stroke(); } }
+  }
+  const ox = (boil % 2) * 190, oy = (boil >> 1) * 230; for (let x = -ox; x < w; x += S) for (let y = -oy; y < h; y += S) g.drawImage(lead, x, y);
 }

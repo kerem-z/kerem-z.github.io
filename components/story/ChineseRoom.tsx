@@ -6,7 +6,7 @@ import { Story, Tell, type Step } from "./Story";
 import styles from "./story.module.css";
 
 /** John Searle, who put himself in the room. */
-const JOHN: Look = { skin: "#dcae8d", hair: "#a9a39a", brow: "#4a403a", cut: "receding", top: "#6f6a55", legs: "#3b3a3c", shoes: "#1c1a18", shirt: "#e9e2d0" };
+const JOHN: Look = { skin: "#dcae8d", hair: "#a9a39a", brow: "#4a403a", cut: "receding", top: "#6f6a55", legs: "#3b3a3c", shoes: "#1c1a18", shirt: "#e9e2d0", portrait: { name: "searle", h: 185, x: 6, y: 34 } };
 const LI: Look = { skin: "#e3b894", hair: "#1f1a1c", top: "#a8452a", legs: "#2c2f3a", shoes: "#17151a", coat: true, bob: true, scarf: "#e2b45c" };
 
 type Who = "nobody" | "room" | "john" | "book" | null;
@@ -325,7 +325,7 @@ export function ChineseRoomStory({ children }: { children: React.ReactNode }) {
     <Story
       steps={steps}
       draw={scene}
-      theme={{ "--story-ink": "#f1ead9", "--story-back": "#14161c", "--story-panel": "rgba(20,22,28,.86)" } as React.CSSProperties}
+      theme={{ "--story-ink": "#eaeaea", "--story-back": "#161616", "--story-panel": "rgba(22,22,22,.86)" } as React.CSSProperties}
     >
       {children}
     </Story>

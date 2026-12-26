@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { clamp, dot, ease, film, line, mix, near, rect, rnd, seg, type G } from "../story/art";
 import { Story, Tell, type Step } from "../story/Story";
 import styles from "../story/story.module.css";
+import { face } from "../story/faces";
 import { plate, type Plate } from "./plate";
 
 const INK = "#efe6d6", DIM = "rgba(239,230,214,.5)", AMBER = "#e6ac4e", RED = "#e2674a", GREEN = "#8fc08a";
@@ -14,17 +15,19 @@ type Play = { box: { at: number; from: number } | null; fit: { which: number; at
 
 /* ---------- the people ---------- */
 type Sitter = { plate: Plate; from: number; to: number; color: string };
-const RUSSELL = plate("photo", "/people/russell.webp"), WARM = "#efdcb8";
+/** A pencil portrait instead of dots. It comes up from below. */
+const drawn = (name: string): Plate => (g, x, y, w, h, a) => { g.save(); g.globalAlpha *= a; face(g, name, x + w / 2, y + h + (1 - a) * 26, h); g.restore(); };
+const RUSSELL = drawn("russell"), WARM = "#efdcb8";
 // from and to: the steps during which somebody is in the room. Church and Curry have no photograph that is free to use, so what
 // they wrote stands for them. The student is invented, and has the sign that Lean puts before what is left to prove.
 const ROOM: Sitter[] = [
   { plate: RUSSELL, from: 1, to: 2, color: WARM },
-  { plate: plate("photo", "/people/frege.webp"), from: 3, to: 4, color: WARM },
+  { plate: drawn("frege"), from: 3, to: 4, color: WARM },
   { plate: RUSSELL, from: 5, to: 5, color: WARM },
   { plate: plate("sign", "λ"), from: 6, to: 7, color: "#efe0c4" },
   { plate: plate("sign", "A → B → A"), from: 8, to: 9, color: "#ecdfca" },
-  { plate: plate("photo", "/people/debruijn.webp"), from: 10, to: 11, color: "#e4dfd6" },
-  { plate: plate("photo", "/people/martinlof.webp"), from: 12, to: 13, color: "#d9dde0" },
+  { plate: drawn("debruijn"), from: 10, to: 11, color: "#e4dfd6" },
+  { plate: drawn("martinlof"), from: 12, to: 13, color: "#d9dde0" },
   { plate: plate("sign", "⊢"), from: 15, to: 16, color: "#d3dce4" },
 ];
 /** Steps on which an idea stands in front of the person. */
@@ -241,5 +244,5 @@ export function TypesStory({ children }: { children: React.ReactNode }) {
     { body: <Tell note={<>The Liquid Tensor Experiment, led by Johan Commelin. Scholze asked in December 2020, and it was finished on 14 July 2022.</>}>All these lines stand on other lines, in one library that everybody builds. In 2020 Peter Scholze, who has a Fields Medal, asks them to check a proof that he cannot stop thinking about. One and a half years later the last piece goes in. (Think of Frege. (He had only the post.))</Tell> },
     { body: <Tell>So let us ask the machine the question of 1901. It does not say yes, and it does not say no. It says that the shapes do not fit. (Russell would be happy with this answer. (Then he would ask what is above the last floor.))</Tell> },
   ];
-  return <Story steps={steps} draw={scene} theme={{ "--story-ink": INK, "--story-back": "#1b1814", "--story-panel": "rgba(24,21,18,.86)" } as React.CSSProperties}>{children}</Story>;
+  return <Story steps={steps} draw={scene} theme={{ "--story-ink": "#e6e6e6", "--story-back": "#181818", "--story-panel": "rgba(21,21,21,.86)" } as React.CSSProperties}>{children}</Story>;
 }

@@ -1,4 +1,5 @@
 // Small drawing kit for the scroll stories. Units: a standing person is about 165 high.
+import { face as portrait } from "./faces";
 import { beat, hatch, oval, rough } from "./sketch";
 
 export type G = CanvasRenderingContext2D;
@@ -66,6 +67,8 @@ export type Look = {
   vest?: string;
   pack?: string;
   hat?: string;
+  /** A real person: the name of a pencil portrait, how high it is, and how far it is moved. It turns the way in which the photograph looks. */
+  portrait?: { name: string; h: number; x?: number; y?: number; flip?: boolean };
 };
 export type Pose = "relax" | "flat" | "grip" | "pen" | "point" | "open";
 
@@ -506,8 +509,15 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
   g.translate(1.5, -61);
   g.rotate(nod);
   g.scale(0.245, 0.245);
-  if (look.hat) g.translate(0, 0);
-  head(g, look, t, o.mouth ?? 0);
+  const real = look.portrait;
+  let there = false;
+  if (real) {
+    g.save();
+    g.scale(real.flip ? -1 : 1, 1);
+    there = portrait(g, real.name, (real.x ?? 0) * (real.flip ? -1 : 1), real.y ?? 24, real.h);
+    g.restore();
+  }
+  if (!there) head(g, look, t, o.mouth ?? 0);
   if (look.hat) {
     tube(g, [[-52, -70], [-6, -106], [38, -84]], [30, 46, 26], look.hat, { n: 5 });
     tube(g, [[-54, -62], [-6, -76], [42, -74]], [17, 18, 16], shade(look.hat, 0.25), { n: 4 });

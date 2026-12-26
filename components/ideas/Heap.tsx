@@ -120,5 +120,5 @@ export function HeapStory({ children }: { children: React.ReactNode }) {
     { body: <Tell>A machine that decides has to answer, too. Its form has two boxes. So there is a line somewhere, and close to the line are two people with almost the same life. One of them gets the loan. (The other one asks why. (The honest answer is: one grain.))</Tell> },
     { body: <Tell>{down === null ? "I cannot tell you where the heap ends. I hoped that you would tell me. (You can still go back. (The sand does not mind.))" : `I cannot tell you where the heap ends. I can only tell you where you stopped. It was at ${down}. (This says something about the sand, and something about you. (I do not know how much of each.))`}</Tell> },
   ];
-  return <Story steps={steps} draw={scene} theme={{ "--story-ink": INK, "--story-back": "#f1efe9", "--story-panel": "rgba(236,234,227,.92)" } as React.CSSProperties}>{children}</Story>;
+  return <Story steps={steps} draw={scene} theme={{ "--story-ink": INK, "--story-back": "#efefef", "--story-panel": "rgba(234,234,234,.92)" } as React.CSSProperties}>{children}</Story>;
 }

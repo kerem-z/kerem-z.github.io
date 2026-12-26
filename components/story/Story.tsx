@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { G } from "./art";
-import { sharpen } from "./sketch";
+import { graphite, sharpen } from "./sketch";
 import styles from "./story.module.css";
 
 export type Step = {
@@ -64,11 +64,14 @@ export function Story({
   steps,
   draw,
   theme,
+  color = Infinity,
   children,
 }: {
   steps: Step[];
   draw: (g: G, w: number, h: number, z: number, t: number) => void;
   theme: CSSProperties;
+  /** All pictures are pencil drawings without color. From this step on, color is allowed. */
+  color?: number;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -120,10 +123,18 @@ export function Story({
       g.clearRect(0, 0, w, h);
       sharpen(still ? 0 : ms / 1000);
       paint.current(g, w, h, z, still ? 0 : ms / 1000);
+      if (z < color) {
+        graphite(g, w, h);
+        // Takes every color out. This is faster than a filter on the canvas
+        g.globalCompositeOperation = "saturation";
+        g.fillStyle = "#808080";
+        g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = "source-over";
+      }
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [color]);
 
   return (
     <main>
@@ -133,7 +144,7 @@ export function Story({
           <section
             key={i}
             className={[styles.step, s.kind && styles[s.kind], s.panel && styles.panel].filter(Boolean).join(" ")}
-            style={s.ink ? { color: s.ink } : undefined}
+            style={s.ink ? ({ color: s.ink, "--story-panel": "rgba(24,24,26,.84)" } as CSSProperties) : undefined}
           >
             {s.body ? <div>{s.body}</div> : null}
           </section>

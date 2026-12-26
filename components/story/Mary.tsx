@@ -6,9 +6,9 @@ import { Story, Tell, type Step } from "./Story";
 import styles from "./story.module.css";
 
 const GRAY: Look = { skin: "#d8d8d8", hair: "#3a3a3a", top: "#6b6b6b", legs: "#474747", shoes: "#2a2a2a", dress: true, bun: true, collar: "#ececec" };
-const COLOR: Look = { ...GRAY, skin: "#d9a47e", hair: "#4a2f20", top: "#ddd8c8", legs: "#c98f6b", shoes: "#5a3a28", collar: "#fffdf6" };
+const COLOR: Look = { ...GRAY, skin: "#adadad", hair: "#343434", top: "#d8d8d8", legs: "#999999", shoes: "#404040", collar: "#fdfdfd" };
 /** The philosopher who wrote the story. */
-const FRANK: Look = { skin: "#dcae8d", hair: "#6b5340", cut: "slick", top: "#3f5a6b", legs: "#4b4438", shoes: "#221c18", shirt: "#f1ead9", tie: "#8a2f22" };
+const FRANK: Look = { skin: "#b5b5b5", hair: "#575757", cut: "slick", top: "#555555", legs: "#454545", shoes: "#1d1d1d", shirt: "#eaeaea", tie: "#8a2f22" };
 const FRANK_GRAY: Look = { ...FRANK, skin: "#d2d2d2", hair: "#4e4e4e", top: "#565656", legs: "#3e3e3e", shoes: "#1d1d1d", shirt: "#ededed", tie: "#2b2b2b" };
 const RED = "#d8161c";
 
@@ -156,11 +156,11 @@ function room(g: G, z: number, t: number) {
 
 function outside(g: G, w: number, h: number, z: number, t: number, s: number, cx: number, gy: number) {
   const sky = g.createLinearGradient(0, 0, 0, h * 0.75);
-  sky.addColorStop(0, "#9fcbe0");
-  sky.addColorStop(1, "#f6e7c8");
+  sky.addColorStop(0, "#c3c3c3");
+  sky.addColorStop(1, "#e8e8e8");
   g.fillStyle = sky;
   g.fillRect(0, 0, w, h);
-  dot(g, w * 0.86, h * 0.2, h * 0.05, "#fff3cf");
+  dot(g, w * 0.86, h * 0.2, h * 0.05, "#f3f3f3");
   const hill = (y: number, a: number, c: string, o: number) => {
     g.fillStyle = c;
     g.beginPath();
@@ -169,8 +169,8 @@ function outside(g: G, w: number, h: number, z: number, t: number, s: number, cx
     g.lineTo(w, h);
     g.fill();
   };
-  hill(h * 0.6, h * 0.035, "#a9bd86", 1);
-  hill(h * 0.68, h * 0.03, "#8aa766", 3);
+  hill(h * 0.6, h * 0.035, "#b5b5b5", 1);
+  hill(h * 0.68, h * 0.03, "#9c9c9c", 3);
   // The gray house, with the door still open
   g.save();
   g.translate(cx + 190 * s, h * 0.7);
@@ -191,27 +191,27 @@ function outside(g: G, w: number, h: number, z: number, t: number, s: number, cx
   g.lineTo(-26, 8);
   g.fill();
   g.restore();
-  hill(h * 0.78, h * 0.02, "#6f9150", 5);
+  hill(h * 0.78, h * 0.02, "#858585", 5);
   const poppy = (i: number) => {
     const d = (i + 0.5) / 230;
     const y = mix(h * 0.72, h * 1.02, Math.pow(d, 1.25));
     const k = mix(0.16, 1, d) * s;
     const x = rnd(i + 5) * w;
     const sway = Math.sin(t * 1.3 + x * 0.01 + i) * 4 * k;
-    line(g, [[x, y], [x + sway, y - 34 * k]], "#4f7038", 2.6 * k);
+    line(g, [[x, y], [x + sway, y - 34 * k]], "#656565", 2.6 * k);
     const bx = x + sway;
     const by = y - 38 * k;
     dot(g, bx - 6 * k, by, 8 * k, "#c80f17");
     dot(g, bx + 6 * k, by, 8 * k, "#e0252a");
     dot(g, bx, by + 2.5 * k, 8 * k, RED);
-    dot(g, bx, by, 3 * k, "#2a1414");
+    dot(g, bx, by, 3 * k, "#191919");
   };
   const walk = seg(z, 12.6, 15.4);
   const mx = cx + mix(120, -60, walk) * s;
   const moving = Math.min(1, Math.abs(z - Math.round(z)) * 5) * (z > 12.6 ? 1 : 0);
   for (let i = 0; i < 175; i++) poppy(i);
   person(g, mx, gy, COLOR, { k: s, face: -1, walk: walk * 26, amp: moving * 0.7, reach: moving > 0.4 ? undefined : [40, -66], pose: "open", nod: 0.12, t });
-  cat(g, mx + 74 * s, gy + 5, "#3c3c40", { k: s, face: -1, walk: walk * 30, amp: moving, t });
+  cat(g, mx + 74 * s, gy + 5, "#3c3c3c", { k: s, face: -1, walk: walk * 30, amp: moving, t });
   const frank = seg(z, 13.3, 13.9);
   if (frank > 0) {
     g.globalAlpha = frank;
@@ -373,6 +373,7 @@ export function MaryStory({ children }: { children: React.ReactNode }) {
     <Story
       steps={STEPS}
       draw={scene}
+      color={9.3}
       theme={{ "--story-ink": DARK, "--story-back": "#fff", "--story-panel": "rgba(250,250,250,.88)" } as React.CSSProperties}
     >
       {children}

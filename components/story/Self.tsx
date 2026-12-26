@@ -6,9 +6,9 @@ import { Story, Tell, type Step } from "./Story";
 import styles from "./story.module.css";
 
 /** Kurt Gödel, in Vienna. */
-const KURT: Look = { skin: "#d4d4d4", hair: "#2b2b2b", cut: "slick", top: "#4a4a4a", legs: "#3a3a3a", shoes: "#161616", shirt: "#f1f1f1", tie: "#222222", glasses: true };
+const KURT: Look = { skin: "#d4d4d4", hair: "#2b2b2b", cut: "slick", top: "#4a4a4a", legs: "#3a3a3a", shoes: "#161616", shirt: "#f1f1f1", tie: "#222222", glasses: true, portrait: { name: "godel", h: 190, x: 4, y: 40 } };
 /** Albert Einstein, on the way home. */
-const ALBERT: Look = { skin: "#cfcfcf", hair: "#ececec", cut: "wild", mustache: true, top: "#7d7d7d", legs: "#5c5c5c", shoes: "#222222", shirt: "#dddddd" };
+const ALBERT: Look = { skin: "#cfcfcf", hair: "#ececec", cut: "wild", mustache: true, top: "#7d7d7d", legs: "#5c5c5c", shoes: "#222222", shirt: "#dddddd", portrait: { name: "einstein", h: 185, x: 2, y: 34 } };
 
 type Value = "true" | "false" | null;
 

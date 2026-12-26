@@ -122,7 +122,7 @@ export function HouseStory({ children }: { children: React.ReactNode }) {
     { kind: "title", body: <><h1>The house without a ground floor</h1><Tell>A story about the word “because”. (Please hold on to the page.)</Tell></> },
     { body: <Tell>A man lives in a house, and one evening he asks why the lamp is on. Because of the switch, says the tortoise. And why the switch? Because of the wire. And why the wire? (The tortoise is very patient. (It has done this before, with somebody faster.))</Tell> },
     { body: <Tell>He wants to go down to the last reason, the one that carries the house. So he takes the stairs. Every stair stands on another stair. (He has been walking since the third sentence. (He is not lower. He is only later.))</Tell> },
-    { body: <Tell note={<>The drawing uses the stairs of Lionel and Roger Penrose from 1958. Escher made them into a building in 1960, <i>Ascending and Descending</i>.</>}>On another floor, the reasons are more friendly. This one holds that one, and that one holds the next, and the last one holds the first. Everything here has a reason. (He meets a man with a red scarf. (He finds him a little boring.))</Tell> },
+    { body: <Tell note={<>The drawing uses the stairs of Lionel and Roger Penrose from 1958. Escher made them into a building in 1960, <i>Ascending and Descending</i>.</>}>On another floor, the reasons are more friendly. This one holds that one, and that one holds the next, and the last one holds the first. Everything here has a reason. (He meets a man with the same gray beard. (He finds him a little boring.))</Tell> },
     { body: <Tell>And in one room there is simply a floor. It is there because it is there. One can stand on it, put a table on it, and be happy. (What is under the carpet? (Now look what you have done.))</Tell> },
     { body: <Turn turn={turn} /> },
     { body: <Song mark={mark} /> },
@@ -130,5 +130,5 @@ export function HouseStory({ children }: { children: React.ReactNode }) {
     { body: <Tell>We build a machine that nobody understands. So we build a second machine that explains the first one, with a nice picture. The man looks at the picture for a long time. (Who explains the second machine? (In the picture, somebody is asking this, too.))</Tell> },
     { body: <Tell note={<>Otto Neurath wrote that we are like sailors who must rebuild their ship on the open sea, and can never take it apart in a dock.</>}>In the end he goes out through the small door. The house has no ground floor because it is a boat. You cannot take out all the planks and ask what carries them. But you can stand on some of them and repair one. (The tortoise steers. (Do not ask why.))</Tell> },
   ];
-  return <Story steps={steps} draw={scene} theme={{ "--story-ink": "#232326", "--story-back": "#f1efe9", "--story-panel": "rgba(236,234,227,.92)" } as React.CSSProperties}>{children}</Story>;
+  return <Story steps={steps} draw={scene} theme={{ "--story-ink": "#232323", "--story-back": "#efefef", "--story-panel": "rgba(234,234,234,.92)" } as React.CSSProperties}>{children}</Story>;
 }

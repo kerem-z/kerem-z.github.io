@@ -3,6 +3,7 @@ export type Idea = { slug: string; image: string; title: string; description: st
 
 /** Drafts that can be read. Each one is app/blog/ideas/<slug>/page.tsx. A finished one moves to app/blog/<slug>/ and to blogCards in lib/site.ts. */
 export const IDEAS: Idea[] = [
+  { slug: "what-is-it-like-to-be-a-bat", image: "/thumbs/bat.webp", title: "What is it like to be a bat?", description: "An old man, a visitor, and a question from 1974. In pencil, until somebody turns off the light. Then you have only your voice." },
   { slug: "the-horse-who-could-count", image: "/thumbs/horse.webp", title: "The horse who could count", description: "Clever Hans, and a machine that finds horses in photographs. You choose the experiment, and the horse taps." },
   { slug: "the-tortoise-was-not-convinced", image: "/thumbs/tortoise.webp", title: "The tortoise was not convinced", description: "Lewis Carroll’s story about why a rule is not one more sentence. You write the notebook." },
   { slug: "the-needle-and-the-storm", image: "/thumbs/needle.webp", title: "The needle and the storm", description: "A barometer, a harbor, and the difference between seeing and doing. You hold the needle." },
@@ -33,7 +34,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
   {
     group: "Philosophy",
     items: [
-      { title: "What is it like to be a bat", description: "Nagel’s question on a black page. A click sends out a sound, and the room shows itself only through the echo.", tool: "Web Audio with stereo panning" },
       { title: "The ship that you repaired", description: "The ship of Theseus, one plank for every visit. The page remembers which planks the reader has replaced, and one day none of the old ones is left.", tool: "local storage and scroll-driven CSS animation" },
       { title: "The rabbit in the grass", description: "Somebody points and says “gavagai”. Rabbit? A part of a rabbit? A moment of a rabbit? The reader learns Quine’s language by pointing, and every new example fits all three.", tool: "a pencil meadow in which one can point" },
       { title: "Green until Tuesday", description: "All emeralds so far are green. They are also all grue. Goodman’s riddle with the clock of the reader’s own computer: at a certain moment the page keeps its promise.", tool: "the clock of the visitor and CSS color functions" },

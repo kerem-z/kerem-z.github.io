@@ -34,7 +34,7 @@ export default function Page() {
         ]}
       >
         <p>
-          The dates and the works are real, and so are four of the faces. They are photographs, turned into dots of light; the backgrounds are gone and nothing in the faces was changed. For Alonzo Church and Haskell Curry I found no photograph that is free to use, so you see something that they wrote. The student is invented, so she has no face, only the sign that Lean writes before the thing that is left to prove. The jokes are mine, too.
+          The dates and the works are real, and so are four of the faces. They are photographs, turned into pencil drawings by a small program. The backgrounds are gone. For Alonzo Church and Haskell Curry I found no photograph that is free to use, so you see something that they wrote. The student is invented, so she has no face, only the sign that Lean writes before the thing that is left to prove. The jokes are mine, too.
         </p>
         <p>
           <b>The paradox.</b> Let <i>R</i> be the set of all <i>x</i> with <i>x</i> ∉ <i>x</i>. If every property gives a set, then <i>R</i> ∈ <i>R</i> holds if and only if <i>R</i> ∉ <i>R</i>. In Frege’s system this followed from his Basic Law V. In type theory a predicate on <i>α</i> has the type <i>α</i> → Prop, so <i>s s</i> would need <i>α</i> = (<i>α</i> → Prop), and no simple type is a solution of this.
@@ -46,7 +46,7 @@ export default function Page() {
           <b>The proof.</b> The proof of <i>p</i> ∧ <i>q</i> → <i>q</i> ∧ <i>p</i> and the last example were run in Lean 4.34.1. The error messages are the ones that Lean gives, and I made them shorter. What the machine checks is that the term has the stated type. Whether the statement says what we wanted to say is still our problem.
         </p>
         <p>
-          <b>The photographs.</b> Bertrand Russell, 1907, <a href="https://commons.wikimedia.org/wiki/File:Russell1907-2.jpg">photographer unknown</a>, public domain. Gottlob Frege, about 1905, by <a href="https://commons.wikimedia.org/wiki/File:Gottlob_Frege_(Emil_Tesch).png">Emil Tesch</a>, public domain. N. G. de Bruijn, 1947, from the <a href="https://commons.wikimedia.org/wiki/File:Prof._dr._N._G._de_Bruyn,_1947.jpg">almanac of the students in Delft</a>, listed as public domain. Per Martin-Löf, 2007, by <a href="https://commons.wikimedia.org/wiki/File:Per_Martin-Lof_May_2007_(cropped).jpg">Andrej Bauer</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/si/deed.en">CC BY-SA 2.5 SI</a>; my version with dots has the same licence.
+          <b>The photographs.</b> Bertrand Russell, 1907, <a href="https://commons.wikimedia.org/wiki/File:Russell1907-2.jpg">photographer unknown</a>, public domain. Gottlob Frege, about 1905, by <a href="https://commons.wikimedia.org/wiki/File:Gottlob_Frege_(Emil_Tesch).png">Emil Tesch</a>, public domain. N. G. de Bruijn, 1947, from the <a href="https://commons.wikimedia.org/wiki/File:Prof._dr._N._G._de_Bruyn,_1947.jpg">almanac of the students in Delft</a>, listed as public domain. Per Martin-Löf, 2007, by <a href="https://commons.wikimedia.org/wiki/File:Per_Martin-Lof_May_2007_(cropped).jpg">Andrej Bauer</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/si/deed.en">CC BY-SA 2.5 SI</a>; my pencil version has the same licence.
         </p>
         <p>
           <b>What is missing.</b> Much. Ramsey, Tarski, Gödel, Heyting, Milner, LCF, HOL, Isabelle, Nuprl, Agda, and homotopy type theory would each need a chapter. The order of the chapters is also not exactly the order of the years.

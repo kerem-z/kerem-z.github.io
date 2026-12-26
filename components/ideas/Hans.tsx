@@ -6,7 +6,7 @@ import { Story, Tell, type Step } from "../story/Story";
 import styles from "../story/story.module.css";
 
 /** Wilhelm von Osten, the owner. */
-const WILHELM: Look = { skin: "#d9a987", hair: "#dcd8cf", cut: "receding", mustache: true, top: "#3c3a3f", legs: "#4a4540", shoes: "#1c1815", coat: true };
+const WILHELM: Look = { skin: "#d9a987", hair: "#dcd8cf", cut: "receding", mustache: true, top: "#3c3a3f", legs: "#4a4540", shoes: "#1c1815", coat: true, portrait: { name: "osten", h: 205, x: 4, y: 40 } };
 /** Oskar Pfungst, who asked the better question. */
 const OSKAR: Look = { skin: "#dfb491", hair: "#5a3b25", cut: "slick", mustache: true, top: "#55707a", legs: "#3d3a3a", shoes: "#231b16", shirt: "#f3ecdc", tie: "#8c3626" };
 const PANEL: Look[] = [
@@ -437,7 +437,7 @@ export function HansStory({ children }: { children: React.ReactNode }) {
     { body: <Tell>Wilhelm never believed Oskar. In the evening he goes back into the yard and asks for two and three. Hans looks at him for a long time, and taps five times. (He was right. He was always right about Wilhelm.)</Tell> },
   ];
   return (
-    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#2a2119", "--story-back": "#f6ecd8", "--story-panel": "rgba(246,236,216,.92)" } as React.CSSProperties}>
+    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#222222", "--story-back": "#ededed", "--story-panel": "rgba(237,237,237,.92)" } as React.CSSProperties}>
       {children}
     </Story>
   );

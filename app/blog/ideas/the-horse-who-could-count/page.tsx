@@ -22,6 +22,9 @@ export default function Page() {
         <p>
           The classifier with the text in the corner is the Fisher vector model of Lapuschkin and others, trained on the PASCAL VOC 2007 images. They removed the text from horse images and the score fell. They put it on the image of a car and the answer became “horse”. A deep network trained on the same task did not depend on the text in this way. The heat map in the story is drawn by hand and shows only the idea.
         </p>
+        <p>
+          The face of Wilhelm von Osten is a pencil version of a <a href="https://commons.wikimedia.org/wiki/File:Krall_Wilhelm_von_Osten_2.jpg">photograph by Karl Krall</a>, 1909, public domain. I found no free photograph of Oskar Pfungst, so his face is invented.
+        </p>
       </Notes>
     </HansStory>
   );

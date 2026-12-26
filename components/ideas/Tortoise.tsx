@@ -361,7 +361,7 @@ export function TortoiseStory({ children }: { children: React.ReactNode }) {
     { body: <Tell>Then the sun comes out, and the road gets dry. The tortoise looks at it for a long time. All right, he says. Now I accept Z. (He was never fast.)</Tell> },
   ];
   return (
-    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#1f2a30", "--story-back": "#fbf6e6", "--story-panel": "rgba(251,246,230,.9)" } as React.CSSProperties}>
+    <Story steps={steps} draw={scene} theme={{ "--story-ink": "#282828", "--story-back": "#f6f6f6", "--story-panel": "rgba(246,246,246,.9)" } as React.CSSProperties}>
       {children}
     </Story>
   );
