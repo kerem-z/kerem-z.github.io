@@ -33,6 +33,8 @@ const SHEET: Record<string, { at: [number, number]; name: string; title?: string
   "two-stones-one-bottle": { at: [190, 258], name: "two stones" },
   "who-scored-the-goal": { at: [860, 212], name: "the goal" },
   "the-witness-who-was-always-sure": { at: [690, 176], name: "the witness" },
+  "the-examiner-who-knew-the-answer": { at: [330, 118], name: "the examiner" },
+  "the-demon-at-breakfast": { at: [520, 578], name: "the demon" },
   "the-coin-and-the-long-sleep": { at: [548, 398], name: "the sleep" },
 };
 type Id = keyof typeof SHEET;
@@ -43,6 +45,10 @@ const LINES: [Id, Id, string][] = [
   ["room", "the-horse-who-could-count", "The right answer comes out, and one has to ask how."],
   ["the-horse-who-could-count", "the-shovel-and-the-chicken", "Something works, and the explanation comes from somewhere else."],
   ["the-horse-who-could-count", "the-witness-who-was-always-sure", "Being right is one thing. Knowing it is another one."],
+  ["the-examiner-who-knew-the-answer", "the-horse-who-could-count", "The answer was not where everybody looked for it. It was in the one who asked."],
+  ["the-examiner-who-knew-the-answer", "room", "Is it in there, or does somebody outside put it in?"],
+  ["the-demon-at-breakfast", "two-clocks-on-one-wall", "Two pendulums. One pair finds together, and the other one falls apart."],
+  ["the-demon-at-breakfast", "the-busiest-beaver", "All the rules are known, and one still has to wait and see."],
   ["the-shovel-and-the-chicken", "three-honest-shadows", "A bad explanation that sounds good, and three good ones that do not agree."],
   ["three-honest-shadows", "who-scored-the-goal", "Every fair answer has a question attached."],
   ["the-witness-who-was-always-sure", "the-coin-and-the-long-sleep", "How sure should one be, and who pays for it?"],
