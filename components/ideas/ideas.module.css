@@ -137,3 +137,130 @@
   font-size: 0.95rem;
   font-style: italic;
 }
+
+.atlas {
+  margin: 0;
+}
+
+.sheet {
+  overflow-x: auto;
+}
+
+.sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.line,
+.lineOn {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-linecap: round;
+  stroke-width: 1.1;
+  opacity: 0.38;
+  transition:
+    opacity 0.25s,
+    stroke-width 0.25s;
+}
+
+.lineOn {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  opacity: 1;
+}
+
+.node {
+  cursor: pointer;
+  outline: none;
+}
+
+.node path {
+  fill: var(--bg);
+  stroke: var(--ink-muted);
+  stroke-width: 1.6;
+}
+
+.node text {
+  fill: var(--ink-muted);
+  font-size: 20px;
+  stroke: var(--bg);
+  stroke-width: 6px;
+  paint-order: stroke;
+}
+
+.node[data-near] text,
+.node[data-on] text {
+  fill: var(--ink);
+}
+
+.node[data-near] path,
+.node[data-on] path {
+  stroke: var(--ink);
+}
+
+.node[data-on] path {
+  fill: var(--ink);
+}
+
+.node[data-on] text {
+  font-weight: 600;
+}
+
+.node:focus-visible text {
+  text-decoration: underline;
+}
+
+.atlas figcaption {
+  min-height: 11rem;
+  margin-top: 1rem;
+}
+
+.atlas figcaption > a {
+  font-size: 1.25rem;
+}
+
+.atlas figcaption ul {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas figcaption li {
+  margin: 0.35rem 0;
+  color: var(--ink-muted);
+}
+
+.atlas figcaption button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .sheet svg {
+    width: 42rem;
+  }
+}
+
+.cat {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: none;
+  width: 120px;
+  height: 78px;
+  pointer-events: none;
+}
+
+@media print {
+  .cat {
+    display: none !important;
+  }
+}

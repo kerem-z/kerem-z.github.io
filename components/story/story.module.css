@@ -255,3 +255,80 @@
     min-height: 2.75rem;
   }
 }
+
+/* On paper: the words of the story one after another, with everything in brackets and all notes. The pictures stay on the screen. */
+@media print {
+  .canvas,
+  .outro,
+  .mark,
+  .choices {
+    display: none;
+  }
+
+  :global(body):has(.story) :global(header),
+  :global(body):has(.story) :global(footer),
+  .story label {
+    display: none;
+  }
+
+  .story {
+    background: none !important;
+    color: #000;
+  }
+
+  .step,
+  .title,
+  .story .step > div {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 34rem;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 0 !important;
+    background: none;
+    opacity: 1 !important;
+  }
+
+  .step {
+    margin: 0 0 1rem;
+    break-inside: avoid;
+    color: #000 !important;
+  }
+
+  .step p {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .title h1 {
+    font-size: 26pt;
+    line-height: 1.1;
+  }
+
+  .story[data-live] .step .aside,
+  .story[data-live] .step .late {
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none;
+  }
+
+  .answer {
+    min-height: 0;
+  }
+
+  .fold {
+    display: block;
+    margin-top: 0.4rem;
+  }
+
+  .fold p {
+    font-size: 10pt;
+    opacity: 1;
+  }
+
+  .notes {
+    background: none;
+    color: #000;
+  }
+}

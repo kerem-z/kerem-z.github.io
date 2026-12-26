@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Atlas } from "@/components/ideas/Atlas";
+import { HouseCat } from "@/components/ideas/HouseCat";
 import { IDEAS, NEXT, WORKSHOP } from "@/components/ideas/list";
 import { Thumb } from "@/components/Thumb";
 import styles from "@/components/ideas/ideas.module.css";
@@ -12,12 +14,14 @@ export const metadata: Metadata = {
 
 export default function IdeasPage() {
   return (
+    <>
     <main className={`${article.main} fade-up`}>
       <header className={article.header}>
         <p className="kicker">Blog · ideas</p>
         <h1 className={article.title}>Ideas</h1>
         <p className={article.deck}>Unlisted story drafts, and some that are not written yet.</p>
         <p className={styles.jump}>
+          <a href="#map">How they know each other</a>
           <a href="#stories">Not written yet</a>
           {WORKSHOP.map((w) => (
             <a key={w.id} href={`#${w.id}`}>{w.title}</a>
@@ -36,6 +40,9 @@ export default function IdeasPage() {
           </li>
         ))}
       </ul>
+      <h2 className={styles.head} id="map">How the stories know each other</h2>
+      <p className={styles.lead}>Every line has a reason. (Touch a story, and the reasons are below.)</p>
+      <Atlas />
       <h2 className={styles.head} id="stories">Not written yet</h2>
       {NEXT.map(({ group, items }) => (
         <section key={group}>
@@ -68,5 +75,7 @@ export default function IdeasPage() {
         </section>
       ))}
     </main>
+    <HouseCat />
+    </>
   );
 }
