@@ -14,6 +14,8 @@ export const IDEAS: Idea[] = [
   { slug: "six-arms-one-diary", image: "/thumbs/snow.webp", title: "Six arms, one diary", description: "The arms of a snow crystal look the same, and nothing tells them to. You draw the weather, and the crystal keeps it.", claude: "2026-12-26" },
   { slug: "does-it-hold", image: "/thumbs/loom.webp", title: "Does it hold?", description: "A cloth is a table of zeros and ones, and some tables only look like a cloth. Pull at them. (With a short proof.)", claude: "2026-12-26" },
   { slug: "the-comma-that-nobody-wanted", image: "/thumbs/comma.webp", title: "The comma that nobody wanted", description: "Every piano is a little out of tune, because 3 is odd. You decide who pays, and you can hear it.", claude: "2026-12-26" },
+  { slug: "the-hydra-in-the-garden", image: "/thumbs/hydra.webp", title: "The hydra in the garden", description: "Cut off a head, and many grow. You will win all the same, and ordinary arithmetic cannot prove it. You hold the scissors.", claude: "2026-12-27" },
+  { slug: "two-clocks-on-one-wall", image: "/thumbs/clocks.webp", title: "Two clocks on one wall", description: "Huygens was ill, and his clocks began to agree. You push them, and you choose what they hang from.", claude: "2026-12-27" },
 ];
 
 /** Not written yet. */
@@ -60,7 +62,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
       { title: "The path that was a proof", description: "Two ways from the harbor to the church. Are they the same way? If you can pull one onto the other, that is a proof that they are, and there may be more than one such proof. A walk to homotopy type theory.", tool: "a rope on a pencil landscape with a lake in it" },
       { title: "The hotel is full", description: "Hilbert’s hotel at night, drawn by an unsteady hand. There is always one more room, until a guest arrives with a list that nobody can number.", tool: "a corridor without an end, in one CSS perspective" },
       { title: "The barber’s day off", description: "The barber shaves everybody who does not shave himself. The story follows his beard for one week. It cannot be drawn, and the page tries.", tool: "a pencil drawing that contradicts itself between two frames" },
-      { title: "The hydra in the garden", description: "Cut off a head, and many new ones grow. The gardener wins all the same, whatever he does, and it takes longer than anybody can wait. That he always wins is a theorem, and ordinary arithmetic cannot prove it.", tool: "a pencil hydra that the reader cuts, and a counter that becomes unpleasant" },
       { title: "The busiest beaver", description: "A machine with five states, an empty tape, and one ambition: to work as long as possible and then stop. It needs 47,176,870 steps. To know that no other one does better took decades, a crowd of amateurs, and a proof assistant.", tool: "a tape that runs in the page, and a machine that the reader wires" },
       { title: "What everybody knew already", description: "On an island everybody can see it, and nobody says it. A visitor says it aloud, tells nobody anything new, and some days later everything is different. A story about common knowledge.", tool: "islanders with small thought bubbles inside their thought bubbles" },
       { title: "Two for one", description: "A ball is cut into five pieces, and the pieces are put together to two balls of the same size. The baker is interested. The pieces are not of the kind that a knife can make.", tool: "a tree of rotations that is folded onto a sphere" },
@@ -70,7 +71,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
   {
     group: "Many things at once",
     items: [
-      { title: "Two clocks on one wall", description: "Huygens lies ill in bed in 1665 and looks at his two pendulum clocks. After half an hour they swing together again, always in opposite directions. Nobody told them. The wall did.", tool: "pendulums that hang on a beam, and a beam that can move" },
       { title: "The village with one opinion", description: "Everybody listens only to people who think nearly the same. After some evenings there are two villages, or five, or one. The reader sets how near is near.", tool: "a hundred dots, one slider, and a coffee house" },
       { title: "The lake that did not come back", description: "The lake is clear, and a little more dirt changes nothing, and a little more changes nothing. Then it is green. Taking the same little bit away does not help. A story about points of no return, and about what one could have seen before.", tool: "one equation with a fold in it, drawn as a landscape with a ball" },
     ],
