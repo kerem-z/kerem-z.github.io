@@ -57,3 +57,31 @@
   font-weight: 500;
   letter-spacing: -0.02em;
 }
+
+.group {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.done li {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(5.5rem, 24vw, 9.5rem) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.done img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* The picture is a part of the link */
+.done a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}

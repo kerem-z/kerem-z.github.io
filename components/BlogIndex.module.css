@@ -342,6 +342,7 @@
 
 .progress {
   max-width: 40rem;
+  margin-bottom: 3rem;
 }
 
 .progressTitle {
@@ -447,5 +448,28 @@
 
   .desc {
     display: none;
+  }
+}
+
+/* The posts, and what is in progress on their right. On a small screen it comes first. */
+.columns {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .columns .progress {
+    order: 2;
+    margin: 0;
+  }
+
+  .columns .progressTitle {
+    font-size: 1.5rem;
   }
 }

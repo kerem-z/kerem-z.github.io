@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import { Disagree, Salmon, SameNumber, Untrained } from "@/components/ideas/Xai";
-import { idea } from "@/components/ideas/list";
 import ideas from "@/components/ideas/ideas.module.css";
-import article from "../../../article.module.css";
+import { formatDate } from "@/lib/dates";
+import { blogCards } from "@/lib/site";
+import article from "../../article.module.css";
 
-const { title, description } = idea("what-is-wrong-with-xai-today");
-export const metadata: Metadata = { title, description };
+const post = blogCards.find((p) => p.slug === "what-is-wrong-with-xai-today")!;
+
+export const metadata: Metadata = {
+  title: post.title,
+  description: post.description,
+  openGraph: {
+    type: "article",
+    title: post.title,
+    description: post.description,
+    url: post.href,
+    publishedTime: post.date,
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+};
 
 const arxiv = (id: string, who: string, what: string, year: number) => <>{who}, <a href={`https://arxiv.org/abs/${id}`}>{what}</a>, {year}.</>;
 const REFS: [string, React.ReactNode][] = [
@@ -31,7 +44,8 @@ export default function Page() {
   return (
     <main className={`${article.main} fade-up`}>
       <header className={article.header}>
-        <h1 className={article.title}>{title}</h1>
+        <h1 className={article.title}>{post.title}</h1>
+        <p className={article.meta}><time dateTime={post.date}>{formatDate(post.date)}</time></p>
         <p className={article.deck}>We have many ways to make an explanation, and very few ways to find out that one is false.</p>
       </header>
       <div className="prose">

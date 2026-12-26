@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { TypesStory } from "@/components/ideas/Types";
-import { idea } from "@/components/ideas/list";
 import { Notes } from "@/components/ideas/Notes";
+import { blogCards } from "@/lib/site";
 
-const { title, description } = idea("the-box-that-was-in-itself");
+const post = blogCards.find((p) => p.slug === "the-box-that-was-in-itself")!;
 
-export const metadata: Metadata = { title, description };
+export const metadata: Metadata = {
+  title: post.title,
+  description: post.description,
+  openGraph: {
+    type: "article",
+    title: post.title,
+    description: post.description,
+    url: post.href,
+    publishedTime: post.date,
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function Page() {
   return (

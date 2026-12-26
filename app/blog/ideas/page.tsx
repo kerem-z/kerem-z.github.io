@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IDEAS, NEXT } from "@/components/ideas/list";
+import { Thumb } from "@/components/Thumb";
 import styles from "@/components/ideas/ideas.module.css";
 import article from "../../article.module.css";
 
@@ -17,25 +18,33 @@ export default function IdeasPage() {
         <h1 className={article.title}>Ideas</h1>
         <p className={article.deck}>Unlisted story drafts, and some that are not written yet.</p>
       </header>
-      <ul className={styles.list}>
+      <ul className={`${styles.list} ${styles.done}`}>
         {IDEAS.map((i) => (
           <li key={i.slug}>
-            <Link href={`/blog/ideas/${i.slug}/`}>{i.title}</Link>
-            <p>{i.description}</p>
+            <Thumb src={i.image} />
+            <div>
+              <Link href={`/blog/ideas/${i.slug}/`}>{i.title}</Link>
+              <p>{i.description}</p>
+            </div>
           </li>
         ))}
       </ul>
       <h2 className={styles.head}>Not written yet</h2>
-      <ul className={styles.list}>
-        {NEXT.map((i) => (
-          <li key={i.title}>
-            <b>{i.title}</b>
-            <p>
-              {i.description} Made with {i.tool}.
-            </p>
-          </li>
-        ))}
-      </ul>
+      {NEXT.map(({ group, items }) => (
+        <section key={group}>
+          <h3 className={styles.group}>{group}</h3>
+          <ul className={styles.list}>
+            {items.map((i) => (
+              <li key={i.title}>
+                <b>{i.title}</b>
+                <p>
+                  {i.description} Made with {i.tool}.
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </main>
   );
 }

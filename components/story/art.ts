@@ -1,4 +1,6 @@
 // Small drawing kit for the scroll stories. Units: a standing person is about 165 high.
+import { beat, hatch, oval, rough } from "./sketch";
+
 export type G = CanvasRenderingContext2D;
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -17,6 +19,10 @@ export function rect(g: G, x: number, y: number, w: number, h: number, fill: str
   g.beginPath();
   g.roundRect(x, y, w, h, r);
   g.fill();
+  // The edges are drawn by hand, a little over the corner
+  if (Math.min(Math.abs(w), Math.abs(h)) < 5 || Math.abs(w) > 900) return;
+  const [q, u, b] = rgb(fill);
+  rough(g, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { close: true, w: 1.3, r: Math.min(1.5, Math.min(Math.abs(w), Math.abs(h)) * 0.06), c: shade(fill, q + u + b < 150 ? 0.24 : -0.62), twice: false });
 }
 
 export function line(g: G, pts: number[][], color: string, width: number) {
@@ -118,10 +124,42 @@ function curve(pts: P[], ws: number[]) {
   return out;
 }
 
+/** The colour of the pencil line around bodies and things. */
+const EDGE = "#26211f";
+
+/** The whole shape of a limb in one colour. */
+function ring(g: G, c: [number, number, number][], color: string) {
+  const at = c.map((p, i) => {
+    const a = c[Math.max(0, i - 1)];
+    const b = c[Math.min(c.length - 1, i + 1)];
+    return Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2;
+  });
+  g.fillStyle = color;
+  g.beginPath();
+  const put = (i: number, a: number) => g.lineTo(c[i][0] + (Math.cos(a) * c[i][2]) / 2, c[i][1] + (Math.sin(a) * c[i][2]) / 2);
+  c.forEach((_, i) => put(i, at[i]));
+  const e = c.length - 1;
+  for (let j = 1; j < 6; j++) put(e, at[e] - (j / 6) * Math.PI);
+  for (let i = e; i >= 0; i--) put(i, at[i] + Math.PI);
+  for (let j = 1; j < 6; j++) put(0, at[0] + Math.PI - (j / 6) * Math.PI);
+  g.closePath();
+  g.fill();
+}
+
 /** A limb with a soft shadow on the side away from the light. */
 export function tube(g: G, pts: P[], ws: number[], color: string, o: { dark?: number; light?: number; n?: number } = {}) {
-  const { dark = 0.3, light = 0.02, n = 6 } = o;
+  const { dark = 0.3, light = 0.02 } = o;
+  const full = o.n ?? 6;
+  const n = full > 1 ? 2 : 1;
   const c = curve(pts, ws);
+  if (full > 1) {
+    // Drawn by hand: a dark line around it that is not quite steady
+    const b = beat() * 13;
+    const edge = c.map(([x, y, w], i): [number, number, number] => [x + (rnd(i + b) - 0.5) * 0.9, y + (rnd(i + b + 70) - 0.5) * 0.9, w + 2.3 + (rnd(i + b + 140) - 0.5) * 1.1]);
+    c.splice(0, c.length, ...edge);
+    ring(g, c, EDGE);
+    c.splice(0, c.length, ...curve(pts, ws));
+  }
   const nx: number[] = [];
   const ny: number[] = [];
   c.forEach((_, i) => {
@@ -164,7 +202,8 @@ type Bone = { p: P[]; w: number[]; c?: number };
 
 /** Parts that belong to one body: first all the edges, then all the surfaces, so that no seam is left between them. */
 function flesh(g: G, bones: Bone[], skin: string, depth: number) {
-  for (const [d, s, ox, oy] of [[-0.3, 1, 0, 0], [-0.13, 0.86, 0.1, -0.14], [0.02, 0.66, 0.2, -0.3]])
+  for (const b of bones) ring(g, curve(b.p, b.w.map((v) => v + 1.5)), EDGE);
+  for (const [d, s, ox, oy] of [[-0.12, 1, 0, 0], [0.02, 0.7, 0.2, -0.3]])
     for (const b of bones)
       tube(g, b.p.map(([x, y]) => [x + ox, y + oy]), b.w.map((v) => v * s), shade(skin, (d < 0 ? d * depth : d) + (b.c ?? 0)), { n: 1, light: 0 });
 }
@@ -233,192 +272,62 @@ export function hand(g: G, x: number, y: number, angle: number, side: number, sk
   g.restore();
 }
 
-/** Head in profile, looking to +x. (0, 0) is under the chin; it is about 100 high, so scale it. */
+/** Closes the outline of the current path with a pencil and shades its left side. */
+function pencil(g: G, box: [number, number, number, number], w = 1.5, gap = 3.6) {
+  g.strokeStyle = EDGE;
+  g.lineWidth = w;
+  g.lineJoin = "round";
+  g.stroke();
+  g.save();
+  g.clip();
+  const [x0, y0, x1, y1] = box;
+  hatch(g, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], { gap, angle: 1.15, w: w * 0.5, c: "rgba(20,16,16,.42)" });
+  g.restore();
+}
+
+/** Head in profile, looking to +x, like a quick drawing in a notebook. (0, 0) is under the chin; it is about 100 high, so scale it. */
 export function head(g: G, look: Look, t = 0, mouth = 0) {
   const { skin, hair } = look;
-  const face = () => {
-    g.beginPath();
-    g.moveTo(-31, 24);
-    g.bezierCurveTo(-28, 2, -36, -14, -46, -34);
-    g.bezierCurveTo(-57, -60, -46, -99, -4, -100);
-    g.bezierCurveTo(22, -101, 37, -88, 39, -71);
-    g.bezierCurveTo(40, -65, 38, -61, 37.5, -57);
-    g.bezierCurveTo(41, -50, 47, -42, 50, -37);
-    g.bezierCurveTo(51.5, -33.5, 48, -31.5, 42, -31);
-    g.bezierCurveTo(41, -29, 42, -27, 44, -25);
-    g.bezierCurveTo(46, -23, 44.5, -21, 41, -20.5 - mouth);
-    g.lineTo(38, -20);
-    g.bezierCurveTo(45, -19 + mouth, 45, -15.5 + mouth, 41, -14 + mouth);
-    g.bezierCurveTo(39, -12, 40, -9, 41, -6 + mouth);
-    g.bezierCurveTo(41, 1 + mouth, 33, 4 + mouth, 25, 2 + mouth);
-    g.bezierCurveTo(12, -1, 2, -6, 0, -11);
-    g.bezierCurveTo(-3, 2, -2, 12, 3, 24);
-    g.closePath();
-  };
-  face();
-  const G1 = g.createLinearGradient(-40, -40, 44, -56);
-  G1.addColorStop(0, shade(skin, -0.24));
-  G1.addColorStop(0.42, shade(skin, -0.08));
-  G1.addColorStop(0.75, shade(skin, 0.03));
-  G1.addColorStop(1, shade(skin, 0.12));
-  g.fillStyle = G1;
-  g.fill();
-  g.save();
-  face();
-  g.clip();
-  const spot = (x: number, y: number, r: number, c: string, a: number) => {
-    const s = g.createRadialGradient(x, y, 0, x, y, r);
-    const [q, w, e] = rgb(c);
-    s.addColorStop(0, `rgba(${q},${w},${e},${a})`);
-    s.addColorStop(1, `rgba(${q},${w},${e},0)`);
-    g.fillStyle = s;
-    g.fillRect(x - r, y - r, 2 * r, 2 * r);
-  };
-  const deep = shade(skin, -0.72);
-  spot(-8, 6, 30, deep, 0.42); // under the jaw
-  spot(12, 2, 17, deep, 0.4);
-  spot(29, -57, 12, deep, 0.36); // the eye lies back in the head
-  spot(18, -26, 17, deep, 0.22); // hollow of the cheek
-  spot(20, -42, 15, shade(skin, 0.5), 0.35); // cheekbone
-  spot(39, -28, 5, deep, 0.4);
-  spot(37, -10.5, 6, deep, 0.35);
-  g.restore();
-  // Nose, mouth
-  g.fillStyle = shade(skin, -0.75);
-  g.beginPath();
-  g.ellipse(42.5, -33.6, 2.6, 1.3, -0.3, 0, 7);
-  g.fill();
-  stroke(g, [[39.5, -39], [37.6, -35], [39.5, -32.2]], shade(skin, -0.38), 1.1);
-  g.fillStyle = shade(skin, look.bun || look.bob ? -0.42 : -0.24);
-  g.beginPath();
-  g.moveTo(43.8, -25.4);
-  g.quadraticCurveTo(38, -23.4, 32.5, -19.8);
-  g.quadraticCurveTo(38, -14.2 + mouth, 42.6, -15 + mouth);
-  g.quadraticCurveTo(45.4, -18, 40.5, -20.3);
-  g.quadraticCurveTo(46, -22, 43.8, -25.4);
-  g.fill();
-  stroke(g, [[41.5, -20.4], [32, -19.6]], shade(skin, -0.8), 1.3);
-  if (look.cut) {
-    // Lines of an older face
-    for (const l of [[[22, -83], [30, -84], [37, -81]], [[20, -77], [29, -78.5], [38, -75]], [[36, -31], [31, -25], [30, -17]], [[21, -55], [17, -58], [15, -61]], [[21, -52], [16, -52], [13, -50]]]) stroke(g, l, shade(skin, -0.24), 1);
-  }
-  // Eye: now and then it blinks
-  const blink = t > 0 && t % 4.3 < 0.14;
-  if (!blink) {
-    g.fillStyle = "#eceae4";
-    g.beginPath();
-    g.moveTo(24.5, -54);
-    g.quadraticCurveTo(30, -59.8, 35, -56.6);
-    g.quadraticCurveTo(35.6, -53, 33.6, -51.4);
-    g.quadraticCurveTo(29, -51, 24.5, -54);
-    g.fill();
-    g.fillStyle = "#2b211c";
-    g.beginPath();
-    g.ellipse(33, -54.6, 2.1, 3.4, 0.1, 0, 7);
-    g.fill();
-    dot(g, 33.6, -56, 0.8, "#fff");
-  }
-  stroke(g, blink ? [[24, -53.4], [30, -51.6], [35, -52.4]] : [[23, -54], [28.5, -58.4], [35.6, -57]], shade(skin, -0.88), 1.7);
-  stroke(g, [[25, -61.4], [30, -63], [35, -61]], shade(skin, -0.35), 1);
-  if (look.bun || look.bob) stroke(g, [[34.5, -57], [38.4, -59.4]], "#1b1512", 1.4);
-  tube(g, [[19.5, -66], [29, -71], [38, -67]], look.brow ? [3, 5.4, 3.4] : [1.6, 3, 1.8], look.brow ?? shade(hair, -0.25), { n: 2 });
-  // Hair
-  const G2 = g.createLinearGradient(-50, -30, 26, -104);
-  G2.addColorStop(0, shade(hair, -0.4));
-  G2.addColorStop(0.55, shade(hair, -0.12));
-  G2.addColorStop(0.8, shade(hair, 0.14));
-  G2.addColorStop(1, shade(hair, -0.1));
+  const w = 4;
+  const o = { w, r: 2.2, c: EDGE };
+  const lady = look.bun || look.bob;
+  const nose = lady ? 58 : 68;
   if (look.bun) {
-    const B = g.createRadialGradient(-52, -78, 2, -56, -70, 21);
-    B.addColorStop(0, shade(hair, 0.28));
-    B.addColorStop(1, shade(hair, -0.5));
-    g.fillStyle = B;
+    const b = oval(-58, -72, 18, 19, 10);
+    rough(g, b, { ...o, close: true, fill: shade(hair, 0.06) });
+    hatch(g, b, { gap: 7, w: 2, c: shade(hair, -0.55) });
+  }
+  rough(g, [[-30, 24], [-31, -10], [-48, -38], [-49, -74], [-28, -96], [8, -100], [34, -87], [38, -60], [nose, -39], [43, -31], [44, -22], [39, -18], [43, -8 + mouth], [30, 4 + mouth], [4, -4], [3, 24]], { ...o, fill: skin });
+  hatch(g, [[-30, 24], [-28, -14], [2, -16], [26, 2], [4, -4], [3, 24]], { gap: 7, w: 2, c: shade(skin, -0.5) });
+  // Mouth, eye, brow
+  rough(g, [[42, -18 + mouth * 0.4], [27, -17 + mouth * 0.4]], { ...o, w: 3.4, c: lady ? shade(skin, -0.62) : EDGE });
+  if (t > 0 && t % 4.3 < 0.14) rough(g, [[20, -56], [32, -56]], { ...o, w: 3.4 });
+  else {
+    g.fillStyle = EDGE;
     g.beginPath();
-    g.ellipse(-56, -70, 17, 19, 0.3, 0, 7);
+    g.ellipse(26.5, -56, 4, 6, 0, 0, 7);
     g.fill();
-    for (let i = 0; i < 4; i++) stroke(g, [[-68 + i * 6, -82 + i * 2], [-62 + i * 5, -68], [-66 + i * 6, -56 + i]], shade(hair, i % 2 ? 0.16 : -0.55), 0.9);
+    if (lady) rough(g, [[27, -62], [36, -66]], { ...o, w: 2.6 });
   }
-  g.fillStyle = G2;
-  g.beginPath();
-  if (look.bob) {
-    g.moveTo(38, -78);
-    g.bezierCurveTo(38, -104, 6, -109, -10, -107);
-    g.bezierCurveTo(-58, -104, -66, -62, -58, -28);
-    g.bezierCurveTo(-55, -8, -48, 6, -36, 8);
-    g.bezierCurveTo(-18, 8, -8, -2, -4, -14);
-    g.bezierCurveTo(6, -30, 0, -52, 12, -66);
-    g.bezierCurveTo(20, -76, 30, -78, 38, -78);
-  } else if (look.cut === "receding") {
-    g.moveTo(2, -100);
-    g.bezierCurveTo(-14, -112, -52, -104, -58, -66);
-    g.bezierCurveTo(-62, -40, -60, -20, -50, -4);
-    g.bezierCurveTo(-38, -4, -24, -16, -17, -34);
-    g.bezierCurveTo(-14, -52, -8, -60, 0, -54);
-    g.lineTo(5, -36);
-    g.bezierCurveTo(8, -58, 0, -74, -3, -82);
-    g.bezierCurveTo(-1, -90, 1, -95, 2, -100);
-  } else if (look.cut === "wild") {
-    g.moveTo(24, -94);
-    g.bezierCurveTo(28, -112, 8, -120, -2, -113);
-    g.bezierCurveTo(-14, -128, -38, -122, -42, -108);
-    g.bezierCurveTo(-64, -108, -74, -88, -66, -74);
-    g.bezierCurveTo(-82, -62, -78, -40, -66, -34);
-    g.bezierCurveTo(-72, -16, -58, -4, -46, -8);
-    g.bezierCurveTo(-30, -6, -18, -20, -15, -40);
-    g.bezierCurveTo(-13, -56, -6, -58, 0, -54);
-    g.lineTo(5, -38);
-    g.bezierCurveTo(8, -62, 4, -76, 12, -84);
-    g.bezierCurveTo(16, -90, 20, -92, 24, -94);
-  } else if (look.cut === "slick") {
-    g.moveTo(31, -87);
-    g.bezierCurveTo(30, -110, 0, -116, -20, -108);
-    g.bezierCurveTo(-58, -100, -62, -64, -51, -34);
-    g.bezierCurveTo(-46, -24, -40, -18, -36, -14);
-    g.bezierCurveTo(-26, -20, -17, -32, -15, -42);
-    g.bezierCurveTo(-13, -54, -6, -56, 0, -52);
-    g.lineTo(3, -42);
-    g.bezierCurveTo(4, -64, 8, -76, 14, -82);
-    g.bezierCurveTo(22, -86, 27, -86, 31, -87);
-  } else {
-    g.moveTo(37, -80);
-    g.bezierCurveTo(36, -102, 8, -108, -10, -105);
-    g.bezierCurveTo(-54, -101, -61, -62, -50, -34);
-    g.bezierCurveTo(-46, -24, -40, -18, -36, -14);
-    g.bezierCurveTo(-26, -20, -17, -32, -15, -42);
-    g.bezierCurveTo(-13, -54, -6, -56, 0, -52);
-    if (!look.bun) g.lineTo(3, -40);
-    g.bezierCurveTo(4, -62, 10, -72, 20, -78);
-    g.bezierCurveTo(27, -82, 33, -80, 37, -80);
-  }
-  g.fill();
-  g.save();
-  g.clip();
-  for (let i = 0; i < 15; i++) {
-    const s = i / 14;
-    stroke(g, [0, 0.33, 0.66, 1].map((u) => [mix(34 - s * 6, look.bob ? -46 + s * 40 : -44 + s * 34, u) - Math.sin(u * 3.1) * 7, mix(-86 - s * 4, look.bob ? 4 : -20 - s * 24, u) - Math.sin(u * 3.1) * (46 - s * 38)]), shade(hair, i % 3 ? -0.3 : look.cut === "slick" ? 0.4 : 0.16), 0.8);
-  }
-  g.restore();
-  if (!look.bob) {
-    // Ear
-    const E = g.createRadialGradient(-5, -50, 1, -7, -46, 12);
-    E.addColorStop(0, shade(skin, 0.1));
-    E.addColorStop(1, shade(skin, -0.4));
-    g.fillStyle = E;
-    g.beginPath();
-    g.ellipse(-7, -46, 6.4, 10, -0.18, 0, 7);
-    g.fill();
-    stroke(g, [[-3, -52], [-9, -53], [-10, -45], [-6, -39]], shade(skin, -0.55), 1.2);
-  }
-  if (look.mustache) tube(g, [[43.5, -28], [38, -26], [30, -20]], [3, 5, 1.6], shade(hair, -0.1), { n: 4 });
+  rough(g, [[14, -70], [35, -73]], { ...o, w: look.brow ? 8 : 4.4, c: look.brow ?? shade(hair, -0.3) });
+  if (look.cut && look.cut !== "slick") for (const y of [-82, -77]) rough(g, [[20, y], [34, y + 1]], { ...o, w: 1.8, c: shade(skin, -0.5), twice: false });
+  // Hair
+  const cap: P[] = look.bob
+    ? [[37, -80], [24, -102], [-12, -110], [-46, -96], [-62, -58], [-58, 4], [-30, 8], [-6, -8], [-2, -48], [12, -70]]
+    : look.cut === "receding"
+      ? [[0, -100], [-34, -104], [-58, -76], [-60, -30], [-46, -6], [-22, -22], [-15, -52], [2, -44], [-2, -78]]
+      : look.cut === "wild"
+        ? [[24, -92], [20, -118], [4, -108], [-10, -130], [-22, -112], [-46, -124], [-48, -100], [-78, -96], [-64, -76], [-86, -56], [-64, -46], [-76, -18], [-48, -20], [-38, -4], [-16, -30], [-13, -52], [2, -44], [4, -74]]
+        : look.cut === "slick"
+          ? [[34, -86], [20, -108], [-16, -110], [-48, -94], [-57, -56], [-44, -18], [-20, -28], [-14, -52], [2, -44], [8, -76]]
+          : [[36, -80], [33, -104], [20, -98], [10, -114], [-4, -102], [-22, -112], [-32, -98], [-54, -90], [-52, -72], [-62, -52], [-46, -18], [-20, -26], [-14, -52], [2, -46], [8, -72]];
+  rough(g, cap, { ...o, close: true, fill: hair });
+  hatch(g, cap, { gap: 7.5, angle: look.cut === "slick" ? 0.35 : 1, w: 2, c: shade(hair, rgb(hair)[0] < 90 ? 0.34 : -0.5) });
+  if (!look.bob) rough(g, oval(-7, -46, 7, 10, 9), { ...o, close: true, w: 3, fill: skin });
+  if (look.mustache) rough(g, [[50, -30], [40, -27], [28, -19]], { ...o, w: 8, c: shade(hair, -0.2) });
   if (look.glasses) {
-    g.strokeStyle = "#221d19";
-    g.lineWidth = look.cut === "slick" ? 3 : 1.8;
-    g.beginPath();
-    g.ellipse(33.5, -54, 7.4, 10, 0, 0, 7);
-    g.stroke();
-    g.fillStyle = "rgba(255,255,255,.14)";
-    g.fill();
-    stroke(g, [[28, -56], [-5, -53]], "#221d19", 1.8);
+    rough(g, oval(28, -56, 12, 12, 12), { ...o, close: true, w: look.cut === "slick" ? 5 : 3 });
+    rough(g, [[16, -57], [-5, -53]], { ...o, w: 3 });
   }
 }
 
@@ -510,6 +419,9 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
     g.bezierCurveTo(7, -1, 5, -4, 4, -5);
     g.closePath();
     g.fill();
+    g.strokeStyle = EDGE;
+    g.lineWidth = 1.3;
+    g.stroke();
     stroke(g, [[5, -1.5], [12, 1.4], [15, 3]], shade(look.shoes, 0.35), 1);
     g.restore();
     if (bare) {
@@ -574,11 +486,7 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
   g.translate(0, HIP);
   g.rotate(lean);
   const cloth = (c: string) => {
-    const q = g.createLinearGradient(-17, 0, 18, -6);
-    q.addColorStop(0, shade(c, -0.36));
-    q.addColorStop(0.4, shade(c, -0.06));
-    q.addColorStop(1, shade(c, 0.03));
-    return q;
+    return shade(c, 0.05);
   };
   if (look.pack) {
     const q = g.createLinearGradient(-38, 0, -10, 0);
@@ -589,6 +497,7 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
     g.beginPath();
     g.roundRect(-36, -51, 26, 44, 9);
     g.fill();
+    pencil(g, [-36, -51, -22, -7]);
     stroke(g, [[-35, -30], [-12, -30]], shade(look.pack, -0.5), 1.2);
     rect(g, -37, -24, 9, 14, shade(look.pack, -0.15), 3);
   }
@@ -641,6 +550,7 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
   }
   g.bezierCurveTo(4, -57, -4, -57, -8, -55);
   g.fill();
+  pencil(g, [-18, -56, 1, 10]);
   if (look.shirt) {
     g.fillStyle = look.shirt;
     g.beginPath();
@@ -689,11 +599,7 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
   // Skirt of the dress or of the coat
   if (look.dress || look.coat) {
     const c = look.top;
-    const q = g.createLinearGradient(-24, 0, 30, -4);
-    q.addColorStop(0, shade(c, -0.38));
-    q.addColorStop(0.4, shade(c, -0.07));
-    q.addColorStop(1, shade(c, 0.03));
-    g.fillStyle = q;
+    g.fillStyle = shade(c, 0.05);
     g.beginPath();
     if (sit) {
       g.moveTo(-10, HIP - 15);
@@ -705,6 +611,7 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
       g.quadraticCurveTo(-20, HIP + 4, -10, HIP - 15);
       g.closePath();
       g.fill();
+      pencil(g, [-20, HIP - 16, 20, HIP + 30]);
       [0, 1, 2].forEach((i) => stroke(g, [[8 + i * 12, HIP - 7], [33 + i * 6, HIP + 6], [34 + i * 6, -27]], shade(c, i % 2 ? -0.16 : -0.28), 0.9));
     } else {
       const f = Math.max(L[0].foot[0], L[1].foot[0]);
@@ -718,6 +625,7 @@ export function person(g: G, x: number, y: number, look: Look, o: Act = {}) {
       g.bezierCurveTo(xf - 1, HIP + 24, 15, HIP + 2, 9.5, HIP - 15);
       g.closePath();
       g.fill();
+      pencil(g, [xb, HIP - 16, 0, y1 + 6]);
       for (let i = 0; i < 6; i++) {
         const u = (i + 0.7) / 6;
         const hx = mix(xb, xf, u);
@@ -777,6 +685,7 @@ export function cat(g: G, x: number, y: number, color: string, o: { k?: number; 
     g.bezierCurveTo(11, -8, 12, -18, 12, -26);
     g.bezierCurveTo(11, -31, 8, -33, 3, -32);
     g.fill();
+    pencil(g, [-20, -33, -4, 0], 1.3, 2.6);
     tube(g, [[7, -18], [7.5, -8], [8, -2], [11, -1.4]], [7, 4.6, 3.6, 3.6], color, { n: 4 });
     tube(g, [[-13, -10], [-6, -7], [-3, -1.6], [2, -1.4]], [12, 10, 4, 3.4], color, { n: 4 });
     hx = 8;
@@ -803,6 +712,7 @@ export function cat(g: G, x: number, y: number, color: string, o: { k?: number; 
   g.bezierCurveTo(12.4, 1.8, 10, 4, 7, 4.6);
   g.bezierCurveTo(1, 8, -7, 7, -8, 1);
   g.fill();
+  pencil(g, [-9, -9, -2, 8], 1.2, 2.4);
   ear(-3, shade(color, -0.08));
   g.fillStyle = "#e3dfa8";
   g.beginPath();

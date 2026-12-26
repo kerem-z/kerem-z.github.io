@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { G } from "./art";
+import { sharpen } from "./sketch";
 import styles from "./story.module.css";
 
 export type Step = {
@@ -116,6 +117,7 @@ export function Story({
       cv.style.transform = `translateY(${Math.min(0, end - h)}px)`;
       g.setTransform(d, 0, 0, d, 0, 0);
       g.clearRect(0, 0, w, h);
+      sharpen(still ? 0 : ms / 1000);
       paint.current(g, w, h, z, still ? 0 : ms / 1000);
     };
     raf = requestAnimationFrame(frame);

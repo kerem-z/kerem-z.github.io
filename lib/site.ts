@@ -132,6 +132,7 @@ export type BlogCard = {
 
 /** Parent category → expandable subcategories (for filter UI). */
 export const categoryTree: Record<string, string[]> = {
+  "Explainable AI": ["Philosophy of AI"],
   Philosophy: [
     "Philosophy of mind",
     "Philosophy of cognitive science",
@@ -153,7 +154,30 @@ export const subcategoryTree: Record<string, string[]> = {
   ],
 };
 
+/** A post comes out every second Sunday. */
 export const blogCards: BlogCard[] = [
+  {
+    slug: "what-is-wrong-with-xai-today",
+    title: "What is wrong with XAI today?",
+    description:
+      "We have many ways to make an explanation, and few ways to find out that one is false. An essay with four small experiments that you can break yourself.",
+    href: "/blog/what-is-wrong-with-xai-today/",
+    image: "/thumbs/xai.webp",
+    date: "2026-12-20",
+    categories: ["Explainable AI"],
+    subcategories: ["Philosophy of AI"],
+  },
+  {
+    slug: "the-box-that-was-in-itself",
+    title: "The box that was in itself",
+    description:
+      "A history of types, from Russell's letter to Lean. You move the box, join the functions, and finish a proof. (It takes 125 years.)",
+    href: "/blog/the-box-that-was-in-itself/",
+    image: "/thumbs/types.webp",
+    date: "2026-12-06",
+    categories: ["Type Theory"],
+    subcategories: ["Intuitionistic type theory"],
+  },
   {
     slug: "a-sentence-that-talks-about-itself",
     title: "A sentence that talks about itself",
@@ -161,7 +185,7 @@ export const blogCards: BlogCard[] = [
       "Kurt writes a sentence at night, and the sentence looks back. A story about self-reference. (This one, too.)",
     href: "/blog/a-sentence-that-talks-about-itself/",
     image: "/escher-drawing-hands.jpg",
-    date: "2026-12-26",
+    date: "2026-11-22",
     categories: ["Philosophy"],
     subcategories: ["Philosophy of mind"],
   },
@@ -172,7 +196,7 @@ export const blogCards: BlogCard[] = [
       "John answers letters in a language that he cannot read. A story about Searle's Chinese room. (There is tea.)",
     href: "/blog/shapes-under-the-door/",
     image: "/chinese-room.gif",
-    date: "2026-12-25",
+    date: "2026-11-08",
     categories: ["Philosophy"],
     subcategories: ["Philosophy of AI"],
   },
@@ -183,7 +207,7 @@ export const blogCards: BlogCard[] = [
       "Mary knows every fact about red, and she has never seen it. A story with one color in it. (And a cat.)",
     href: "/blog/what-mary-had-not-seen/",
     image: "/mary-room.svg",
-    date: "2026-12-25",
+    date: "2026-10-25",
     categories: ["Philosophy"],
     subcategories: ["Philosophy of mind"],
   },

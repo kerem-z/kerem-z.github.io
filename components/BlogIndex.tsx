@@ -10,6 +10,7 @@ import {
   subcategoryTree,
   type BlogCard,
 } from "@/lib/site";
+import { Thumb } from "./Thumb";
 import styles from "./BlogIndex.module.css";
 
 type SortMode = "date-desc" | "date-asc";
@@ -126,10 +127,20 @@ export function BlogIndex() {
   const activeParentIndex = activeParent
     ? categories.indexOf(activeParent)
     : -1;
-  const subs = activeParent ? (categoryTree[activeParent] ?? []) : [];
+  // A topic without a post is not shown
+  const tagged = (parent: string, name: string) =>
+    blogCards.some(
+      (p) => p.categories.includes(parent) && p.subcategories?.includes(name),
+    );
+  const subs = activeParent
+    ? (categoryTree[activeParent] ?? []).filter((s) => tagged(activeParent, s))
+    : [];
   const activeSub = hoverSub ?? subcategory;
   const activeSubIndex = activeSub ? subs.indexOf(activeSub) : -1;
-  const leaves = activeSub ? (subcategoryTree[activeSub] ?? []) : [];
+  const leaves =
+    activeParent && activeSub
+      ? (subcategoryTree[activeSub] ?? []).filter((s) => tagged(activeParent, s))
+      : [];
   const show = open || category !== null;
 
   const posts = useMemo(() => {
@@ -415,13 +426,15 @@ export function BlogIndex() {
         )}
       </section>
 
+      <div className={styles.columns}>
+      <OnProgress />
+      <div>
       <ul className={styles.list}>
         {posts.map((post) => (
           <li key={post.slug} className={styles.item}>
             <Link href={post.href} className={styles.card}>
               <span className={styles.media}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={post.image} alt="" />
+                <Thumb src={post.image} />
               </span>
               <span className={styles.body}>
                 <span className={styles.meta}>
@@ -455,7 +468,8 @@ export function BlogIndex() {
       {posts.length === 0 ? (
         <p className={styles.empty}>Nothing in this topic yet.</p>
       ) : null}
-      <OnProgress />
+      </div>
+      </div>
     </main>
   );
 }
@@ -466,7 +480,7 @@ function OnProgress() {
   return (
     <section className={styles.progress} aria-labelledby="on-progress-title">
       <h2 id="on-progress-title" className={styles.progressTitle}>
-        On Progress
+        In progress
       </h2>
       <ul className={styles.progressList}>
         {onProgress.map((item) => (
