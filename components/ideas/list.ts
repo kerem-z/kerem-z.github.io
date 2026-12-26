@@ -16,6 +16,9 @@ export const IDEAS: Idea[] = [
   { slug: "the-comma-that-nobody-wanted", image: "/thumbs/comma.webp", title: "The comma that nobody wanted", description: "Every piano is a little out of tune, because 3 is odd. You decide who pays, and you can hear it.", claude: "2026-12-26" },
   { slug: "the-hydra-in-the-garden", image: "/thumbs/hydra.webp", title: "The hydra in the garden", description: "Cut off a head, and many grow. You will win all the same, and ordinary arithmetic cannot prove it. You hold the scissors.", claude: "2026-12-27" },
   { slug: "two-clocks-on-one-wall", image: "/thumbs/clocks.webp", title: "Two clocks on one wall", description: "Huygens was ill, and his clocks began to agree. You push them, and you choose what they hang from.", claude: "2026-12-27" },
+  { slug: "the-better-hospital", image: "/thumbs/hospital.webp", title: "The better hospital", description: "It is better for the light cases, better for the serious ones, and worse for everybody. You carry the patients, and nobody gets healthier.", claude: "2026-12-27" },
+  { slug: "what-everybody-knew-already", image: "/thumbs/island.webp", title: "What everybody knew already", description: "A visitor says what everybody can see. Some nights later everything is different. You are the visitor.", claude: "2026-12-27" },
+  { slug: "the-lake-that-did-not-come-back", image: "/thumbs/lake.webp", title: "The lake that did not come back", description: "A little more changes nothing, until it does. Then a little less does not help. You have the dirt and the stones.", claude: "2026-12-27" },
 ];
 
 /** Not written yet. */
@@ -51,7 +54,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
       { title: "Two boxes", description: "Newcomb’s problem with a small predictor that runs in the browser. It watches how the reader scrolls, makes its guess, closes the box, and only then asks.", tool: "a small model on the device, with no data sent" },
       { title: "The examination that could not happen", description: "The teacher says: one day next week, and you will not expect it. The class proves that this is impossible, with great care. It is on Wednesday, and nobody expected it.", tool: "a week that the reader crosses out from the end" },
       { title: "Two stones, one bottle", description: "Two children throw. The first stone breaks the bottle, and the second one flies through the place where the bottle was. Without the first stone it would have broken anyway. So what did the first stone do?", tool: "a throw in slow pencil, and a diagram whose arrows can be cut" },
-      { title: "The better hospital", description: "One hospital is better for the light cases and better for the serious cases, and worse for everybody together. The reader moves the patients and finds out how. (After Simpson, and with a question about causes at the end.)", tool: "two hundred small patients who can be carried" },
       { title: "The room that has just appeared", description: "If one waits long enough, chance makes everything, also a brain that remembers a childhood and this page. It is much cheaper than a universe. A short story, for obvious reasons.", tool: "noise that is, for one moment, a room" },
     ],
   },
@@ -63,7 +65,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
       { title: "The hotel is full", description: "Hilbert’s hotel at night, drawn by an unsteady hand. There is always one more room, until a guest arrives with a list that nobody can number.", tool: "a corridor without an end, in one CSS perspective" },
       { title: "The barber’s day off", description: "The barber shaves everybody who does not shave himself. The story follows his beard for one week. It cannot be drawn, and the page tries.", tool: "a pencil drawing that contradicts itself between two frames" },
       { title: "The busiest beaver", description: "A machine with five states, an empty tape, and one ambition: to work as long as possible and then stop. It needs 47,176,870 steps. To know that no other one does better took decades, a crowd of amateurs, and a proof assistant.", tool: "a tape that runs in the page, and a machine that the reader wires" },
-      { title: "What everybody knew already", description: "On an island everybody can see it, and nobody says it. A visitor says it aloud, tells nobody anything new, and some days later everything is different. A story about common knowledge.", tool: "islanders with small thought bubbles inside their thought bubbles" },
       { title: "Two for one", description: "A ball is cut into five pieces, and the pieces are put together to two balls of the same size. The baker is interested. The pieces are not of the kind that a knife can make.", tool: "a tree of rotations that is folded onto a sphere" },
       { title: "Four pencils", description: "Can four colors do for every map? The answer came in 1976, from a computer, and some people were sad about it. The reader draws the map and tries to need a fifth pencil.", tool: "a map that one draws, and a solver that never gets nervous" },
     ],
@@ -72,7 +73,6 @@ export const NEXT: { group: string; items: { title: string; description: string;
     group: "Many things at once",
     items: [
       { title: "The village with one opinion", description: "Everybody listens only to people who think nearly the same. After some evenings there are two villages, or five, or one. The reader sets how near is near.", tool: "a hundred dots, one slider, and a coffee house" },
-      { title: "The lake that did not come back", description: "The lake is clear, and a little more dirt changes nothing, and a little more changes nothing. Then it is green. Taking the same little bit away does not help. A story about points of no return, and about what one could have seen before.", tool: "one equation with a fold in it, drawn as a landscape with a ball" },
     ],
   },
 ];
