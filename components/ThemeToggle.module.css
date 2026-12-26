@@ -79,3 +79,17 @@
     transition: none;
   }
 }
+
+/* A larger area for the finger */
+@media (max-width: 640px) {
+  .toggle {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.4rem;
+  }
+}

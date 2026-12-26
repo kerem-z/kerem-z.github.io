@@ -9,6 +9,7 @@
   z-index: -1;
   width: 100%;
   height: 100vh;
+  height: 100lvh;
 }
 
 .step {
@@ -226,5 +227,25 @@
 @media (prefers-reduced-motion: reduce) {
   .aside {
     transition: none;
+  }
+}
+
+/* A larger area for the finger */
+@media (max-width: 860px) {
+  .mark {
+    position: relative;
+    min-height: 0;
+    padding: 0.2em 0.75em;
+    font-size: 0.62em;
+  }
+
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: -0.9rem -0.6rem;
+  }
+
+  .choices button {
+    min-height: 2.75rem;
   }
 }

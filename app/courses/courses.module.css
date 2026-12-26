@@ -133,6 +133,19 @@
   }
 
   .media img {
-    min-height: 8.5rem;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    object-position: center 14%;
+  }
+
+  .main {
+    padding-top: 2rem;
+  }
+
+  .topic,
+  .meta,
+  .code {
+    font-size: 0.78rem;
   }
 }

@@ -37,3 +37,22 @@
   text-transform: uppercase;
   color: var(--ink-faint);
 }
+
+@media (max-width: 640px) {
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+  }
+
+  .line a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .line .sep {
+    display: none;
+  }
+}

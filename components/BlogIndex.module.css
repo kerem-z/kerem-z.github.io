@@ -134,6 +134,16 @@
   opacity: 0.8;
 }
 
+.hint::before {
+  content: "hover to explore";
+}
+
+@media (hover: none) {
+  .hint::before {
+    content: "tap to explore";
+  }
+}
+
 .trail {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -471,5 +481,94 @@
 
   .columns .progressTitle {
     font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding-top: 1.5rem;
+  }
+
+  .header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1.25rem;
+    margin-bottom: 0;
+  }
+
+  .months {
+    justify-content: flex-start;
+  }
+
+  .sortBtn,
+  .monthBtn,
+  .hub,
+  .trailClear {
+    min-height: 2.75rem;
+    padding-inline: 0.2rem;
+    font-size: 0.8rem;
+  }
+
+  .hint,
+  .trail {
+    font-size: 0.8rem;
+  }
+
+  .map {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .mapHub {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .mapFlow {
+    flex-direction: row;
+    gap: 0.6rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .flowCol {
+    min-height: 0 !important;
+  }
+
+  .flowCol + .flowCol {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--accent);
+  }
+
+  .node {
+    min-height: 2.75rem;
+    font-size: 1.12rem;
+    white-space: normal;
+  }
+
+  .progress {
+    margin-bottom: 1.25rem;
+  }
+
+  .progressTitle {
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+  }
+
+  .meta {
+    gap: 0 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .meta .dot {
+    display: none;
+  }
+
+  .postTitle,
+  .caption {
+    font-size: 1.22rem;
+    line-height: 1.25;
   }
 }

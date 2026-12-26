@@ -36,3 +36,18 @@
   font-size: 0.92rem;
   line-height: 1;
 }
+
+@media (max-width: 640px) {
+  .row {
+    gap: 0;
+  }
+
+  .sep {
+    display: none;
+  }
+
+  .iconLink {
+    box-sizing: content-box;
+    padding: 0.8rem 0.7rem;
+  }
+}

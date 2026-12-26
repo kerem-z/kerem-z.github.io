@@ -269,8 +269,11 @@ export function BlogIndex() {
 
       <section
         className={styles.map}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => {
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setOpen(true);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return;
           if (!category) {
             setOpen(false);
             setHoverParent(null);
@@ -283,12 +286,17 @@ export function BlogIndex() {
             type="button"
             className={styles.hub}
             data-active={!category}
-            onClick={clearFilter}
-            onFocus={() => setOpen(true)}
+            aria-expanded={show}
+            onClick={() => {
+              const opened = show;
+              clearFilter();
+              // A finger opens the topics with a tap, a mouse has opened them already
+              setOpen(!opened || matchMedia("(hover: hover)").matches);
+            }}
           >
             Topics
           </button>
-          {!show && <span className={styles.hint}>hover to explore</span>}
+          {!show && <span className={styles.hint} />}
           {(category || subcategory || leaf) && (
             <span className={styles.trail}>
               {[category, subcategory, leaf].filter(Boolean).join(" / ")}

@@ -58,3 +58,13 @@
 .back a:hover {
   color: var(--accent);
 }
+
+@media (max-width: 640px) {
+  .main {
+    padding-top: 2rem;
+  }
+
+  .meta {
+    font-size: 0.8rem;
+  }
+}

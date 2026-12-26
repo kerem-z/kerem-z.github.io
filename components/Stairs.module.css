@@ -1,4 +1,4 @@
 .stairs { position: absolute; z-index: -1; top: 4.5rem; right: max(-2rem, calc(50% - 50vw)); width: min(35rem, 50vw); aspect-ratio: 560 / 620; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .stairs[data-on] { opacity: 0.86; }
-@media (max-width: 860px) { .stairs { top: 21rem; right: -3rem; width: 21rem; } .stairs[data-on] { opacity: 0.6; } }
+@media (max-width: 860px) { .stairs { top: 21rem; right: 0; width: 19rem; } .stairs[data-on] { opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .stairs { transition: none; } }

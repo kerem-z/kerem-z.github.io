@@ -597,7 +597,7 @@ export function Hike({ title, children }: { title: string; children: ReactNode }
     let raf = 0;
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame);
-      const h = innerHeight;
+      const h = cv.clientHeight;
       const w = document.documentElement.clientWidth;
       const r = el.getBoundingClientRect();
       if (r.bottom < h * 0.92) el.dataset.past = "";

@@ -85,3 +85,26 @@
   position: absolute;
   inset: 0;
 }
+
+@media (max-width: 640px) {
+  .done li {
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  .done img {
+    margin-top: 0.35rem;
+  }
+
+  .list a,
+  .list b {
+    font-size: 1.22rem;
+    line-height: 1.25;
+  }
+
+  .list p {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}

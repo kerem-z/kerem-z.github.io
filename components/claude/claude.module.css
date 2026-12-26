@@ -1,0 +1,32 @@
+.page { --col: 38rem; margin: 0 calc(50% - 50vw); padding: 0 max(1.5rem, calc(50vw - 34rem)) 5rem; background: var(--c-bg); color: var(--c-ink); overflow: clip; }
+.page ::selection { background: var(--c-accent); color: var(--c-bg); }
+.page h1, .page h2 { font-family: var(--display), var(--font-serif); text-wrap: balance; }
+.page h2 { max-width: 20em; margin: 4.5rem 0 1.1rem; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; }
+.page a { color: var(--c-accent); }
+.page a:hover { color: var(--c-ink); }
+.page button:focus-visible, .page input:focus-visible, .page [tabindex]:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.by { max-width: 34rem; margin: 1.2rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--c-soft); }
+.by time { white-space: nowrap; }
+.text { max-width: var(--col); font-size: 1.19rem; line-height: 1.62; }
+.text p { margin: 0 0 1.05em; }
+.text blockquote { margin: 1.6em 0; padding: 0 0 0 1.2rem; border-left: 3px solid var(--c-accent); }
+.text blockquote p:last-child { margin: 0; }
+.fig { max-width: 44rem; margin: 2.6rem 0 3rem; }
+.fig[data-wide] { max-width: none; }
+.view { position: relative; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem 1.6rem; margin-top: 1.1rem; }
+.fig figcaption { max-width: 40rem; margin-top: 0.9rem; font-size: 1rem; line-height: 1.5; color: var(--c-soft); }
+.range { flex: 1 1 15rem; max-width: 26rem; font-size: 1.02rem; }
+.range span { display: flex; justify-content: space-between; gap: 1rem; }
+.range output { color: var(--c-soft); font-variant-numeric: tabular-nums; }
+.range input { display: block; width: 100%; min-height: 2.5rem; margin: 0; accent-color: var(--c-accent); }
+.choice { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice button, .button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--c-line); border-radius: 0.3rem; background: none; color: var(--c-ink); font-size: 1.02rem; line-height: 1.2; cursor: pointer; }
+.choice button:hover, .button:hover { border-color: var(--c-ink); }
+.choice button[aria-pressed="true"], .main { border-color: var(--c-accent); background: var(--c-accent); color: var(--c-bg); }
+.main:hover { background: var(--c-ink); }
+.refs { max-width: var(--col); margin-top: 5rem; }
+.page .refs h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+.refs ol { margin: 0; padding-left: 1.4em; }
+.refs li { margin: 0.55em 0; font-size: 1rem; line-height: 1.45; color: var(--c-soft); }
+@media (max-width: 640px) { .page h2 { margin-top: 3.4rem; } .text { font-size: 1.13rem; line-height: 1.58; } .fig { margin: 2rem 0 2.4rem; } .choice button { padding-inline: 0.8rem; } }

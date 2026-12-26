@@ -1,0 +1,25 @@
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; min-height: min(44rem, calc(100svh - 3.8rem)); padding: 2rem 0; }
+.top h1 { margin: 0; font-size: clamp(3.4rem, 7.6vw, 6.4rem); font-weight: 200; line-height: 0.94; letter-spacing: -0.035em; }
+.top h1 + p { max-width: 24em; margin: 1.4rem 0 0; font-size: 1.32rem; line-height: 1.42; }
+.hero { position: relative; }
+.hero canvas, .lab canvas { display: block; width: 100%; aspect-ratio: 1; }
+.hero button { position: absolute; right: 0; bottom: 0; }
+.hero button:disabled { border-color: transparent; color: var(--c-soft); cursor: default; }
+.lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+.pad { font-size: 1rem; color: var(--c-soft); }
+.pad svg { display: block; width: 100%; height: 13rem; margin: 0.3rem 0; background: var(--c-panel); touch-action: none; cursor: crosshair; }
+.area { fill: var(--c-accent); opacity: 0.16; }
+.line { fill: none; stroke: var(--c-accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.now { stroke: var(--c-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.six > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.six svg { display: block; width: 100%; background: var(--c-panel); }
+.six p { margin: 1.1rem 0 0; line-height: 1.3; color: var(--c-soft); }
+.six b { display: block; color: var(--c-ink); font-size: 3rem; font-weight: 200; font-family: var(--display); line-height: 1; }
+.cards { display: grid; gap: 0.8rem; }
+.cards button { padding: 0; border: 2px solid var(--c-line); background: var(--c-panel); cursor: pointer; }
+.cards button:hover:enabled { border-color: var(--c-ink); }
+.cards button:disabled { cursor: default; opacity: 0.55; }
+.cards button[data-right] { border-color: var(--c-accent); opacity: 1; }
+.cards button[data-wrong] { border-style: dashed; border-color: var(--c-ink); }
+.cards svg { display: block; width: 100%; height: 5rem; }
+@media (max-width: 760px) { .top { grid-template-columns: 1fr; gap: 0.5rem; min-height: 0; padding-top: 1.5rem; } .hero { order: -1; width: min(100%, 23rem); margin: 0 auto; } .lab { grid-template-columns: 1fr; gap: 1rem; } .lab canvas { width: min(100%, 24rem); margin: 0 auto; } .pad svg { height: 8rem; } .six > div { grid-template-columns: repeat(3, 1fr); } .six p { display: flex; align-items: baseline; gap: 0.7rem; } .cards svg { height: 3.6rem; } }

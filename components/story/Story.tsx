@@ -89,7 +89,8 @@ export function Story({
     let raf = 0;
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame);
-      const h = innerHeight;
+      // The height of the canvas (100lvh) does not change when a phone hides its address bar
+      const h = cv.clientHeight;
       const w = document.documentElement.clientWidth;
       const end = el.getBoundingClientRect().bottom;
       if (end < 0) {

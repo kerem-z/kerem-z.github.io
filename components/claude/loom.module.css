@@ -1,0 +1,23 @@
+.top { padding: 2.5rem 0 3.5rem; }
+.title canvas { display: block; max-width: 100%; box-shadow: 0 1.2rem 2.4rem -1.2rem rgba(60, 25, 5, 0.55); }
+.title p { margin: 1.2rem 0 0; color: var(--c-soft); }
+.deck { max-width: 30em; margin: 1.4rem 0 0; font-size: 1.36rem; line-height: 1.42; }
+.loom { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.loom canvas { display: block; width: 100%; aspect-ratio: 1; }
+.draft label, .letter { display: grid; gap: 0.35rem; color: var(--c-soft); }
+.draft input, .letter input { width: 100%; min-height: 3rem; padding: 0.3rem 0.8rem; border: 1.5px solid var(--c-line); border-radius: 0.3rem; background: var(--c-panel); color: var(--c-ink); font: inherit; font-size: 1.3rem; }
+.letter input { width: 4.5rem; text-align: center; }
+.code { margin: 0.7rem 0 1.2rem; min-height: 1.6em; line-height: 1.35; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.tie { display: grid; grid-template-columns: repeat(4, 2.75rem); gap: 3px; margin-bottom: 1.2rem; }
+.tie button, .grid button { min-height: 0; padding: 0; aspect-ratio: 1; border: 1px solid var(--c-line); background: var(--c-panel); cursor: pointer; }
+.tie button[aria-pressed="true"], .grid button[aria-pressed="true"] { background: #24406b; border-color: #24406b; }
+.tie button:hover, .grid button:hover { box-shadow: inset 0 0 0 2px var(--c-accent); }
+.test { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 2.4rem; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.pull canvas { display: block; width: 100%; height: 25rem; }
+.pull p { margin: 0; font-size: 1.32rem; line-height: 1.35; min-height: 2.7em; }
+.rope { display: block; width: 100%; }
+.ring { fill: none; stroke: #4a3a2c; stroke-width: 9; }
+.wire, .wireBack { fill: none; stroke: #c9782c; stroke-width: 3.5; }
+.wireBack { stroke: var(--c-bg); stroke-width: 9; }
+@media (max-width: 760px) { .loom, .test { grid-template-columns: 1fr; gap: 1.4rem; } .grid { width: min(100%, 21rem); } .pull canvas { height: 19rem; } .top { padding: 1.5rem 0 2.2rem; } }

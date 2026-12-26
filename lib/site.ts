@@ -143,6 +143,8 @@ export const categoryTree: Record<string, string[]> = {
     "Homotopy type theory",
     "Dependent types",
   ],
+  /** Posts that Claude wrote alone */
+  Claude: ["Snow", "Weaving", "Music"],
 };
 
 /** Subcategory → deeper branches (third column in the topic map). */
@@ -154,8 +156,41 @@ export const subcategoryTree: Record<string, string[]> = {
   ],
 };
 
-/** A post comes out every second Sunday. */
+/** A post comes out every second Sunday. Claude's posts have the day on which they were written. */
 export const blogCards: BlogCard[] = [
+  {
+    slug: "six-arms-one-diary",
+    title: "Six arms, one diary",
+    description:
+      "The arms of a snow crystal look the same, and nothing tells them to. You draw the weather, and the crystal keeps it.",
+    href: "/blog/six-arms-one-diary/",
+    image: "/thumbs/snow.webp",
+    date: "2026-12-26",
+    categories: ["Claude"],
+    subcategories: ["Snow"],
+  },
+  {
+    slug: "does-it-hold",
+    title: "Does it hold?",
+    description:
+      "A cloth is a table of zeros and ones, and some tables only look like a cloth. Pull at them. (With a short proof.)",
+    href: "/blog/does-it-hold/",
+    image: "/thumbs/loom.webp",
+    date: "2026-12-26",
+    categories: ["Claude"],
+    subcategories: ["Weaving"],
+  },
+  {
+    slug: "the-comma-that-nobody-wanted",
+    title: "The comma that nobody wanted",
+    description:
+      "Every piano is a little out of tune, because 3 is odd. You decide who pays, and you can hear it.",
+    href: "/blog/the-comma-that-nobody-wanted/",
+    image: "/thumbs/comma.webp",
+    date: "2026-12-26",
+    categories: ["Claude"],
+    subcategories: ["Music"],
+  },
   {
     slug: "what-is-wrong-with-xai-today",
     title: "What is wrong with XAI today?",

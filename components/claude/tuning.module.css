@@ -1,0 +1,39 @@
+.top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: center; min-height: min(44rem, calc(100svh - 3.8rem)); padding: 2rem 0; }
+.top h1 { margin: 0; font-size: clamp(3.3rem, 7.4vw, 6.2rem); font-weight: 500; line-height: 0.96; letter-spacing: -0.03em; }
+.top h1 + p { max-width: 23em; margin: 1.5rem 0 0; font-size: 1.32rem; line-height: 1.42; }
+.star { text-align: center; }
+.star svg { display: block; width: 100%; margin-bottom: 0.6rem; }
+.rim { fill: none; stroke: var(--c-line); stroke-width: 1.5; }
+.ray { stroke: var(--c-ink); stroke-width: 1.8; stroke-dasharray: 1; animation: ray 0.35s ease-out; }
+.ray[data-last], .gap { stroke: var(--c-accent); stroke-width: 3; }
+.gap { fill: none; stroke-width: 6; }
+@keyframes ray { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.dot { fill: var(--c-ink); }
+.end { fill: var(--c-accent); }
+.plot { display: block; width: 100%; overflow: visible; }
+.plot text { fill: var(--c-ink); font-family: var(--font-serif); font-size: 17px; }
+.guide { stroke: var(--c-line); stroke-width: 1.5; }
+.curve { fill: none; stroke: var(--c-ink); stroke-width: 3; stroke-linejoin: round; }
+.debt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.6rem; align-items: center; }
+.wheel { position: relative; aspect-ratio: 1; max-width: 31rem; }
+.wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arc { fill: none; stroke-width: 5; stroke-linecap: round; }
+.wheel button { position: absolute; display: grid; place-content: center; width: 17%; min-height: 0; aspect-ratio: 1; padding: 0; translate: -50% -50%; border: 3px solid; border-radius: 50%; background: var(--c-panel); color: var(--c-ink); line-height: 1.05; cursor: pointer; }
+.wheel button:hover, .wheel button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-bg); }
+.wheel b { font-size: 1.25rem; font-weight: 500; }
+.wheel small { font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.wheel p { position: absolute; inset: 0; margin: auto; width: 34%; height: fit-content; text-align: center; font-size: 1.08rem; line-height: 1.3; }
+.bars { margin: 0; padding: 0; list-style: none; }
+.bars button { display: grid; grid-template-columns: 4.4rem 1fr 3.4rem; align-items: center; gap: 0.6rem; width: 100%; min-height: 2.15rem; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-size: 1.05rem; cursor: pointer; }
+.bars button:hover { background: var(--c-panel); }
+.bars i { position: relative; height: 0.85rem; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--c-soft) 0, var(--c-soft) calc(50% + 1px), transparent 0); }
+.bars em { position: absolute; top: 0; bottom: 0; transition: width 0.4s; }
+.bars b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.hint { margin: 0.8rem 0 0; color: var(--c-soft); font-size: 1rem; }
+.fifth { stroke: var(--c-accent); stroke-width: 4; }
+.third { stroke: var(--c-ink); stroke-width: 4; }
+.key { display: flex; gap: 1.4rem; margin: 0.4rem 0 0; }
+.key span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.45rem; background: var(--c-ink); }
+.key span[data-k="5"]::before { background: var(--c-accent); }
+@media (max-width: 760px) { .top { grid-template-columns: 1fr; gap: 1.4rem; min-height: 0; padding-top: 1.8rem; } .debt { grid-template-columns: 1fr; gap: 1.6rem; } .bars button { min-height: 2.6rem; } .wheel b { font-size: 1.1rem; } .wheel small { font-size: 0.78rem; } .plot text { font-size: 29px; } }
+@media (prefers-reduced-motion: reduce) { .ray { animation: none; } .bars em { transition: none; } }

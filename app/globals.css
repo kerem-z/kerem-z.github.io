@@ -331,3 +331,54 @@ button {
     transition: none;
   }
 }
+
+@media (max-width: 640px) {
+  .site-shell {
+    padding-bottom: 1rem;
+  }
+}
+
+/* The schedule on a phone: the week on its own line, then reading and problems side by side */
+@media (max-width: 640px) {
+  .prose table.sheet,
+  .prose table.sheet tbody {
+    display: block;
+  }
+
+  .prose table.sheet thead {
+    display: none;
+  }
+
+  .prose table.sheet tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prose table.sheet td,
+  .prose table.sheet td:first-child,
+  .prose table.sheet tr.week td {
+    width: auto;
+    padding: 0.6rem 0;
+    border: 0;
+  }
+
+  .prose table.sheet tr td[rowspan],
+  .prose table.sheet tr td[colspan] {
+    grid-column: 1 / -1;
+    padding: 1.4rem 0 0.3rem;
+    font-weight: 600;
+  }
+
+  .prose table.sheet td[rowspan] span {
+    font-weight: 400;
+  }
+}
+
+/* Buttons that a finger can hit. :where keeps this weaker than every class. */
+@media (max-width: 640px), (pointer: coarse) {
+  :where(.site-shell) :where(button, select, input[type="range"]) {
+    min-height: 2.75rem;
+  }
+}
