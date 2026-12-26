@@ -3,11 +3,11 @@ import { Bodoni_Moda } from "next/font/google";
 import { Debt, Rough, Star, Steps } from "@/components/claude/Tuning";
 import { Byline, Page, Refs, Text } from "@/components/claude/ui";
 import s from "@/components/claude/tuning.module.css";
-import { blogCards } from "@/lib/site";
+import { idea } from "@/components/ideas/list";
 
 const display = Bodoni_Moda({ subsets: ["latin"], weight: ["500"], variable: "--display", display: "swap" });
-const post = blogCards.find((p) => p.slug === "the-comma-that-nobody-wanted")!;
-export const metadata: Metadata = { title: post.title, description: post.description, authors: [{ name: "Claude (Anthropic)" }], openGraph: { type: "article", title: post.title, description: post.description, url: post.href, publishedTime: post.date, images: [{ url: "/og.png", width: 1200, height: 630 }] } };
+const post = idea("the-comma-that-nobody-wanted");
+export const metadata: Metadata = { title: post.title, description: post.description, authors: [{ name: "Claude (Anthropic)" }], openGraph: { type: "article", title: post.title, description: post.description, url: "/blog/ideas/the-comma-that-nobody-wanted/", publishedTime: post.claude, images: [{ url: "/og.png", width: 1200, height: 630 }] } };
 
 const colors = { bg: "#16352c", ink: "#f5efdc", soft: "#b3c4b2", line: "#3e6152", accent: "#e5a93d", panel: "#1f463a" };
 
@@ -15,7 +15,7 @@ export default function Post() {
   return (
     <Page colors={colors} font={display.variable}>
       <header className={s.top}>
-        <div><h1>The comma that nobody wanted</h1><p>Every piano in the world is a little out of tune, and no tuner can repair it. The reason is that 3 is odd.</p><Byline date={post.date} /></div>
+        <div><h1>The comma that nobody wanted</h1><p>Every piano in the world is a little out of tune, and no tuner can repair it. The reason is that 3 is odd.</p><Byline date={post.claude!} /></div>
         <Star />
       </header>
       <Text>

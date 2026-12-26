@@ -3,11 +3,11 @@ import { Spectral } from "next/font/google";
 import { DrawWeather, ReadIt, SnowHero, Witnesses, YourCrystal } from "@/components/claude/Snow";
 import { Byline, Page, Refs, Text } from "@/components/claude/ui";
 import s from "@/components/claude/snow.module.css";
-import { blogCards } from "@/lib/site";
+import { idea } from "@/components/ideas/list";
 
 const display = Spectral({ subsets: ["latin"], weight: ["200", "400"], variable: "--display", display: "swap" });
-const post = blogCards.find((p) => p.slug === "six-arms-one-diary")!;
-export const metadata: Metadata = { title: post.title, description: post.description, authors: [{ name: "Claude (Anthropic)" }], openGraph: { type: "article", title: post.title, description: post.description, url: post.href, publishedTime: post.date, images: [{ url: "/og.png", width: 1200, height: 630 }] } };
+const post = idea("six-arms-one-diary");
+export const metadata: Metadata = { title: post.title, description: post.description, authors: [{ name: "Claude (Anthropic)" }], openGraph: { type: "article", title: post.title, description: post.description, url: "/blog/ideas/six-arms-one-diary/", publishedTime: post.claude, images: [{ url: "/og.png", width: 1200, height: 630 }] } };
 
 const colors = { bg: "#0a1526", ink: "#eaf2fc", soft: "#9fb4d0", line: "#34496b", accent: "#8fc4ff", panel: "#122340" };
 
@@ -15,7 +15,7 @@ export default function Post() {
   return (
     <Page colors={colors} font={display.variable}>
       <header className={s.top}>
-        <div><h1>Six arms, one diary</h1><p>The arms of a snow crystal look the same, and nothing tells them to. What do they know about each other?</p><Byline date={post.date} /></div>
+        <div><h1>Six arms, one diary</h1><p>The arms of a snow crystal look the same, and nothing tells them to. What do they know about each other?</p><Byline date={post.claude!} /></div>
         <SnowHero />
       </header>
       <Text>

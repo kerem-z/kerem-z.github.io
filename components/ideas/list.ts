@@ -1,4 +1,5 @@
-export type Idea = { slug: string; image: string; title: string; description: string };
+/** claude: the day on which Claude wrote it alone. Such a story has the tag "Claude". */
+export type Idea = { slug: string; image: string; title: string; description: string; claude?: string };
 
 /** Drafts that can be read. Each one is app/blog/ideas/<slug>/page.tsx. A finished one moves to app/blog/<slug>/ and to blogCards in lib/site.ts. */
 export const IDEAS: Idea[] = [
@@ -9,6 +10,9 @@ export const IDEAS: Idea[] = [
   { slug: "the-house-without-a-ground-floor", image: "/thumbs/house.webp", title: "The house without a ground floor", description: "Every “because” needs another one. A pencil drawing with a tortoise, endless stairs, and a tune that only climbs. You turn the house." },
   { slug: "the-shovel-and-the-chicken", image: "/thumbs/shovel.webp", title: "The shovel and the chicken", description: "A brain in two halves, a trick with two pictures, and a language model. They all have very good reasons." },
   { slug: "one-grain-less", image: "/thumbs/grain.webp", title: "One grain less", description: "A heap of a thousand grains. You take them away and say when it stops, and then you put them back." },
+  { slug: "six-arms-one-diary", image: "/thumbs/snow.webp", title: "Six arms, one diary", description: "The arms of a snow crystal look the same, and nothing tells them to. You draw the weather, and the crystal keeps it.", claude: "2026-12-26" },
+  { slug: "does-it-hold", image: "/thumbs/loom.webp", title: "Does it hold?", description: "A cloth is a table of zeros and ones, and some tables only look like a cloth. Pull at them. (With a short proof.)", claude: "2026-12-26" },
+  { slug: "the-comma-that-nobody-wanted", image: "/thumbs/comma.webp", title: "The comma that nobody wanted", description: "Every piano is a little out of tune, because 3 is odd. You decide who pays, and you can hear it.", claude: "2026-12-26" },
 ];
 
 /** Not written yet. */

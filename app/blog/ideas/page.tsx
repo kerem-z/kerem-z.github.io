@@ -24,6 +24,7 @@ export default function IdeasPage() {
             <Thumb src={i.image} />
             <div>
               <Link href={`/blog/ideas/${i.slug}/`}>{i.title}</Link>
+              {i.claude && <span className={styles.tag}>Claude</span>}
               <p>{i.description}</p>
             </div>
           </li>
