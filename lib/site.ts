@@ -159,8 +159,7 @@ export const blogCards: BlogCard[] = [
   {
     slug: "what-is-it-like-to-be-a-bat",
     title: "What is it like to be a bat?",
-    description:
-      "An old man, a visitor, and a question from 1974. In pencil, until somebody turns off the light. Then you have only your voice.",
+    description: "On Nagel's bat. (Nobody asked the bat.)",
     href: "/blog/what-is-it-like-to-be-a-bat/",
     image: "/thumbs/bat.webp",
     date: "2026-12-20",
@@ -170,10 +169,9 @@ export const blogCards: BlogCard[] = [
   {
     slug: "the-box-that-was-in-itself",
     title: "The box that was in itself",
-    description:
-      "A history of types, from Russell's letter to Lean. You move the box, join the functions, and finish a proof. (It takes 125 years.)",
+    description: "On Russell's paradox. (Frege had just finished his book.)",
     href: "/blog/the-box-that-was-in-itself/",
-    image: "/thumbs/types.webp",
+    image: "/thumbs/xai.webp",
     date: "2026-12-06",
     categories: ["Type Theory"],
     subcategories: ["Intuitionistic type theory"],
@@ -181,8 +179,7 @@ export const blogCards: BlogCard[] = [
   {
     slug: "a-sentence-that-talks-about-itself",
     title: "A sentence that talks about itself",
-    description:
-      "Kurt writes a sentence at night, and the sentence looks back. A story about self-reference. (This one, too.)",
+    description: "On self-reference. (This sentence will outlive you.)",
     href: "/blog/a-sentence-that-talks-about-itself/",
     image: "/escher-drawing-hands.jpg",
     date: "2026-11-22",
@@ -192,8 +189,7 @@ export const blogCards: BlogCard[] = [
   {
     slug: "shapes-under-the-door",
     title: "Shapes under the door",
-    description:
-      "John answers letters in a language that he cannot read. A story about Searle's Chinese room. (There is tea.)",
+    description: "On the Chinese room argument. (They pay him in tea.)",
     href: "/blog/shapes-under-the-door/",
     image: "/chinese-room.gif",
     date: "2026-11-08",
@@ -203,8 +199,7 @@ export const blogCards: BlogCard[] = [
   {
     slug: "what-mary-had-not-seen",
     title: "What Mary had not seen",
-    description:
-      "Mary knows every fact about red, and she has never seen it. A story with one color in it. (And a cat.)",
+    description: "On the knowledge argument. (We do not talk about who locked the door.)",
     href: "/blog/what-mary-had-not-seen/",
     image: "/mary-room.svg",
     date: "2026-10-25",
