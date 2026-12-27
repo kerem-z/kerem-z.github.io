@@ -5,10 +5,20 @@ import { Stamp } from "@/components/essay/Stamp";
 import { Disagree, Salmon, SameNumber, Untrained } from "@/components/ideas/Xai";
 import ideas from "@/components/ideas/ideas.module.css";
 import { formatDate } from "@/lib/dates";
-import { blogCards } from "@/lib/site";
 import article from "../../article.module.css";
 
-const post = blogCards.find((p) => p.slug === "what-is-wrong-with-xai-today")!;
+/** Not on the site: Next.js makes no page from a folder that starts with "_". To publish, rename the folder and move this card to blogCards. */
+const post = {
+  slug: "what-is-wrong-with-xai-today",
+  title: "What is wrong with XAI today?",
+  description:
+    "We have many ways to make an explanation, and few ways to find out that one is false. An essay with five small experiments that you can break yourself.",
+  href: "/blog/what-is-wrong-with-xai-today/",
+  image: "/thumbs/xai.webp",
+  date: "2026-12-20",
+  categories: ["Explainable AI"],
+  subcategories: ["Philosophy of AI"],
+};
 
 export const metadata: Metadata = {
   title: post.title,

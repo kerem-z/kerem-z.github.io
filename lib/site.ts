@@ -157,15 +157,15 @@ export const subcategoryTree: Record<string, string[]> = {
 /** A post comes out every second Sunday. */
 export const blogCards: BlogCard[] = [
   {
-    slug: "what-is-wrong-with-xai-today",
-    title: "What is wrong with XAI today?",
+    slug: "what-is-it-like-to-be-a-bat",
+    title: "What is it like to be a bat?",
     description:
-      "We have many ways to make an explanation, and few ways to find out that one is false. An essay with five small experiments that you can break yourself.",
-    href: "/blog/what-is-wrong-with-xai-today/",
-    image: "/thumbs/xai.webp",
+      "An old man, a visitor, and a question from 1974. In pencil, until somebody turns off the light. Then you have only your voice.",
+    href: "/blog/what-is-it-like-to-be-a-bat/",
+    image: "/thumbs/bat.webp",
     date: "2026-12-20",
-    categories: ["Explainable AI"],
-    subcategories: ["Philosophy of AI"],
+    categories: ["Philosophy"],
+    subcategories: ["Philosophy of mind"],
   },
   {
     slug: "the-box-that-was-in-itself",

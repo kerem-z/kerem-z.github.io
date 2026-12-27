@@ -6,13 +6,13 @@ import { rnd } from "../story/art";
 import { IDEAS } from "./list";
 import styles from "./ideas.module.css";
 
-/** The stories on one sheet, laid out by hand. The first four are not drafts; they are on the blog. */
+/** The stories on one sheet, laid out by hand. The first five are not drafts; they are on the blog. */
 const SHEET: Record<string, { at: [number, number]; name: string; title?: string; href?: string; under?: boolean }> = {
   mary: { at: [120, 70], name: "Mary", title: "What Mary had not seen", href: "/blog/what-mary-had-not-seen/" },
   room: { at: [330, 58], name: "the room", title: "Shapes under the door", href: "/blog/shapes-under-the-door/" },
   self: { at: [560, 262], name: "the sentence", title: "A sentence that talks about itself", href: "/blog/a-sentence-that-talks-about-itself/", under: true },
   box: { at: [735, 300], name: "the box", title: "The box that was in itself", href: "/blog/the-box-that-was-in-itself/", under: true },
-  "what-is-it-like-to-be-a-bat": { at: [62, 168], name: "the bat" },
+  "what-is-it-like-to-be-a-bat": { at: [62, 168], name: "the bat", title: "What is it like to be a bat?", href: "/blog/what-is-it-like-to-be-a-bat/" },
   "the-horse-who-could-count": { at: [470, 104], name: "the horse" },
   "the-shovel-and-the-chicken": { at: [640, 62], name: "the shovel" },
   "three-honest-shadows": { at: [800, 100], name: "three shadows" },

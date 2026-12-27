@@ -3,7 +3,6 @@ export type Idea = { slug: string; image: string; title: string; description: st
 
 /** Drafts that can be read. Each one is app/blog/ideas/<slug>/page.tsx. A finished one moves to app/blog/<slug>/ and to blogCards in lib/site.ts. */
 export const IDEAS: Idea[] = [
-  { slug: "what-is-it-like-to-be-a-bat", image: "/thumbs/bat.webp", title: "What is it like to be a bat?", description: "An old man, a visitor, and a question from 1974. In pencil, until somebody turns off the light. Then you have only your voice." },
   { slug: "the-horse-who-could-count", image: "/thumbs/horse.webp", title: "The horse who could count", description: "Clever Hans, and a machine that finds horses in photographs. You choose the experiment, and the horse taps." },
   { slug: "the-tortoise-was-not-convinced", image: "/thumbs/tortoise.webp", title: "The tortoise was not convinced", description: "Lewis Carroll’s story about why a rule is not one more sentence. You write the notebook." },
   { slug: "the-needle-and-the-storm", image: "/thumbs/needle.webp", title: "The needle and the storm", description: "A barometer, a harbor, and the difference between seeing and doing. You hold the needle." },
